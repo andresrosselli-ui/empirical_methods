@@ -1,3 +1,0 @@
-Natural Earth (public domain), via world-atlas and sane-topojson npm packages.
-russia.geojson: country outline. rivers.geojson: Volga, Ob, Lena, Amur segments.
-Crimea (a separate polygon in Natural Earth's 'Russia') was removed: it is internationally recognized as part of Ukraine and the data are from 2011.

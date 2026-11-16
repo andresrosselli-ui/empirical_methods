@@ -1,0 +1,522 @@
+{
+  "outcomes": [
+    {
+      "key": "logprot",
+      "label": "Log number of protesters, Dec 2011",
+      "mean": 0.77346,
+      "mean_protesters": 676.880953,
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 1.248939,
+            "se": 0.270801
+          },
+          "ols": {
+            "b": 0.949857,
+            "se": 0.102488
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 1.391825,
+            "se": 0.719574
+          },
+          "ols": {
+            "b": 0.328153,
+            "se": 0.087929
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 1.509104,
+            "se": 0.838967
+          },
+          "ols": {
+            "b": 0.319842,
+            "se": 0.085617
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 1.828243,
+            "se": 0.859316
+          },
+          "ols": {
+            "b": 0.378852,
+            "se": 0.09939
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 1.91093,
+            "se": 0.929847
+          },
+          "ols": {
+            "b": 0.376681,
+            "se": 0.098325
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 2.013284,
+            "se": 0.894923
+          },
+          "ols": {
+            "b": 0.393434,
+            "se": 0.102505
+          }
+        }
+      ]
+    },
+    {
+      "key": "dumprot",
+      "label": "Protest in Dec 2011 (0/1)",
+      "mean": 0.1344,
+      "mean_protesters": {},
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 0.23898,
+            "se": 0.048892
+          },
+          "ols": {
+            "b": 0.155848,
+            "se": 0.01738
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.342043,
+            "se": 0.145631
+          },
+          "ols": {
+            "b": 0.055871,
+            "se": 0.018682
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.378513,
+            "se": 0.178644
+          },
+          "ols": {
+            "b": 0.054268,
+            "se": 0.017918
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.45439,
+            "se": 0.179285
+          },
+          "ols": {
+            "b": 0.062382,
+            "se": 0.018565
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.465928,
+            "se": 0.19025
+          },
+          "ols": {
+            "b": 0.059936,
+            "se": 0.017796
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.478528,
+            "se": 0.181955
+          },
+          "ols": {
+            "b": 0.064767,
+            "se": 0.01829
+          }
+        }
+      ]
+    },
+    {
+      "key": "statusquo1_07",
+      "label": "United Russia, 2007",
+      "mean": 0.63294,
+      "mean_protesters": {},
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 0.001949,
+            "se": 0.014909
+          },
+          "ols": {
+            "b": -0.016894,
+            "se": 0.00764
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.040547,
+            "se": 0.05022
+          },
+          "ols": {
+            "b": -0.02209,
+            "se": 0.026927
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.123973,
+            "se": 0.072289
+          },
+          "ols": {
+            "b": -0.011666,
+            "se": 0.025696
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.074012,
+            "se": 0.054619
+          },
+          "ols": {
+            "b": -0.015609,
+            "se": 0.013764
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.054953,
+            "se": 0.057712
+          },
+          "ols": {
+            "b": -0.02044,
+            "se": 0.012972
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.02226,
+            "se": 0.045164
+          },
+          "ols": {
+            "b": -0.030439,
+            "se": 0.009965
+          }
+        }
+      ]
+    },
+    {
+      "key": "statusquo1_08",
+      "label": "Medvedev, 2008",
+      "mean": 0.682234,
+      "mean_protesters": {},
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 0.029638,
+            "se": 0.018268
+          },
+          "ols": {
+            "b": -0.005354,
+            "se": 0.00649
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.121456,
+            "se": 0.05614
+          },
+          "ols": {
+            "b": 0.004553,
+            "se": 0.02305
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.19228,
+            "se": 0.085033
+          },
+          "ols": {
+            "b": 0.004115,
+            "se": 0.020956
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.153582,
+            "se": 0.073407
+          },
+          "ols": {
+            "b": 0.002242,
+            "se": 0.012595
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.142683,
+            "se": 0.079528
+          },
+          "ols": {
+            "b": -0.003344,
+            "se": 0.0111
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.118288,
+            "se": 0.068834
+          },
+          "ols": {
+            "b": -0.014076,
+            "se": 0.008937
+          }
+        }
+      ]
+    },
+    {
+      "key": "statusquo1_11",
+      "label": "United Russia, 2011",
+      "mean": 0.448012,
+      "mean_protesters": {},
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 0.041181,
+            "se": 0.033521
+          },
+          "ols": {
+            "b": -0.018572,
+            "se": 0.013047
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.172779,
+            "se": 0.124016
+          },
+          "ols": {
+            "b": -0.04324,
+            "se": 0.041856
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.377105,
+            "se": 0.183625
+          },
+          "ols": {
+            "b": -0.02456,
+            "se": 0.035069
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.290903,
+            "se": 0.146778
+          },
+          "ols": {
+            "b": -0.027629,
+            "se": 0.019818
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.256728,
+            "se": 0.153196
+          },
+          "ols": {
+            "b": -0.035028,
+            "se": 0.017742
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.197827,
+            "se": 0.128333
+          },
+          "ols": {
+            "b": -0.04543,
+            "se": 0.014061
+          }
+        }
+      ]
+    },
+    {
+      "key": "statusquo1_12",
+      "label": "Putin, 2012",
+      "mean": 0.632486,
+      "mean_protesters": {},
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 0.014333,
+            "se": 0.020036
+          },
+          "ols": {
+            "b": -0.014019,
+            "se": 0.006898
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.081346,
+            "se": 0.070672
+          },
+          "ols": {
+            "b": -0.015673,
+            "se": 0.024406
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.166591,
+            "se": 0.091232
+          },
+          "ols": {
+            "b": -0.002937,
+            "se": 0.021493
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.150209,
+            "se": 0.078391
+          },
+          "ols": {
+            "b": -0.008121,
+            "se": 0.011884
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.152006,
+            "se": 0.088085
+          },
+          "ols": {
+            "b": -0.010552,
+            "se": 0.011464
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.114235,
+            "se": 0.072966
+          },
+          "ols": {
+            "b": -0.019638,
+            "se": 0.008021
+          }
+        }
+      ]
+    },
+    {
+      "key": "statusquo1_16",
+      "label": "United Russia, 2016",
+      "mean": 0.48863,
+      "mean_protesters": {},
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 0.031161,
+            "se": 0.025432
+          },
+          "ols": {
+            "b": -0.009343,
+            "se": 0.010903
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.133483,
+            "se": 0.0838
+          },
+          "ols": {
+            "b": -0.007904,
+            "se": 0.036712
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.30065,
+            "se": 0.135966
+          },
+          "ols": {
+            "b": 0.002058,
+            "se": 0.030553
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.204957,
+            "se": 0.095579
+          },
+          "ols": {
+            "b": 0.008683,
+            "se": 0.018716
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.213875,
+            "se": 0.109147
+          },
+          "ols": {
+            "b": 0.007291,
+            "se": 0.018886
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.134462,
+            "se": 0.072272
+          },
+          "ols": {
+            "b": 0.002237,
+            "se": 0.011731
+          }
+        }
+      ]
+    }
+  ]
+}

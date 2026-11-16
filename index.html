@@ -14,8 +14,10 @@
     <nav>
       <a href="#overview">Overview</a>
       <a href="#data">Data &amp; Method</a>
-      <a href="#results">Results</a>
       <a href="#map">Map</a>
+      <a href="#crowd">OLS vs IV</a>
+      <a href="#ballots">Elections</a>
+      <a href="#results">Tables</a>
       <a href="#figures">Figures</a>
       <a href="#evaluation">Evaluation</a>
       <a href="#extension">Extension</a>
@@ -31,7 +33,8 @@
       <h1>Social Media and Protest Participation: Evidence from Russia</h1>
       <p class="lede">Enikolopov, Makarin &amp; Petrova (2020), <em>Econometrica</em>.
         Does social media penetration increase protest participation? We replicate the
-        paper's main results and present them interactively.</p>
+        paper's main results and present them interactively. The running theme: why a simple
+        comparison (OLS) understates the effect, and how an instrument (IV) fixes it.</p>
       <p class="authors">[Your Name 1] · [Your Name 2] · [Your Name 3] · [Your Name 4]</p>
     </div>
     <p class="photo-credit">Photo: Moscow protest, December 2011. [Add photographer &amp; license]</p>
@@ -67,30 +70,60 @@
     </div>
   </section>
 
-  <!-- ===================================================== RESULTS -->
-  <section id="results">
+  <!-- ===================================================== MAP -->
+  <section id="map">
     <div class="wrap">
-      <h2>Main Results</h2>
+      <h2>Russia's Cities</h2>
+      <p>The 625 cities in the paper's sample. Look at the protests, at how different the cities are,
+        and at the instrument: where the VK founder's fellow students came from. Hover over a city for details.
+        Moscow and St Petersburg are marked for orientation but are not in the sample.</p>
+      <div class="map-controls">
+        <div class="pill-row" id="map-modes">
+          <button type="button" class="pill" data-mode="outcomes">Protests &amp; VK</button>
+          <button type="button" class="pill" data-mode="characteristics">City characteristics</button>
+          <button type="button" class="pill" data-mode="instrument">The instrument</button>
+        </div>
+        <div class="pill-row" id="map-mode-controls"></div>
+      </div>
+      <div id="russia-map"></div>
+      <div class="map-footer">
+        <div id="map-legend" class="legend"></div>
+        <div class="pill-row small" id="map-views"><span class="control-label">Zoom:</span></div>
+      </div>
+      <p id="map-caption" class="map-caption"></p>
+    </div>
+  </section>
+
+  <!-- ===================================================== OLS vs IV: CROWD -->
+  <section id="crowd" class="alt">
+    <div class="wrap">
+      <h2>OLS vs IV: How Many More Protesters?</h2>
+      <p>Cities with many VK users differ from other cities in many ways. OLS compares them directly, so
+        those differences contaminate the estimate. IV only uses the part of VK use that comes from the
+        founder's fellow students. Switch between <strong>OLS</strong> and <strong>IV</strong>, and add
+        controls, to see how the predicted crowd changes.</p>
+      <div class="effect-panel" id="crowd-panel"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== BALLOTS -->
+  <section id="ballots">
+    <div class="wrap">
+      <h2>Ballot Boxes: Did VK Change the Pro-Government Vote?</h2>
+      <p>The same comparison for elections: the vote share of the pro-government party or candidate
+        (United Russia in parliamentary elections, Medvedev and Putin in presidential ones).</p>
+      <div class="effect-panel" id="ballot-panel"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== RESULTS -->
+  <section id="results" class="alt">
+    <div class="wrap">
+      <h2>Full Regression Tables</h2>
       <p>Our replication of the paper's tables, produced by <code>R/Replication_code.Rmd</code>
         (exported with <code>R/export_for_website.R</code>).</p>
       <div class="table-tabs" id="table-tabs"></div>
       <div id="table-container" class="table-container"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================== MAP -->
-  <section id="map" class="alt">
-    <div class="wrap">
-      <h2>Interactive Map</h2>
-      <p>The 625 cities in the paper's sample. Hover over a city for details; choose what the circles show.
-        Moscow and St Petersburg are marked for orientation but are not part of the sample.</p>
-      <div class="map-controls">
-        <label>Show:
-          <select id="map-variable"></select>
-        </label>
-      </div>
-      <div id="russia-map"></div>
-      <div id="map-legend" class="legend"></div>
     </div>
   </section>
 
@@ -143,5 +176,6 @@
 <script src="vendor/d3/d3.min.js"></script>
 <script src="js/tables.js"></script>
 <script src="js/map.js"></script>
+<script src="js/effects.js"></script>
 </body>
 </html>

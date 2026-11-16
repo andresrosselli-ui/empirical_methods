@@ -114,10 +114,23 @@ fix <- okato %in% names(lon_full_degrees)
 lon_deg[fix] <- lon_full_degrees[okato[fix]]
 data$lon_map <- lon_deg + as.numeric(data$lon_minutes) / 60
 data$lat_map <- as.numeric(data$lat_degree) + as.numeric(data$lat_minutes) / 60
-stopif_far <- data$lon_map < 19 | data$lon_map > 180
+# Two cities have corrupted latitudes in the dataset (e.g. "17 deg 77 min"); use their real positions.
+lat_fix <- c("28414" = 57 + 35 / 60,      # Vyshnij Volochek
+             "60251501" = 47 + 31 / 60)   # Semikarakorsk
+data$lat_map[okato %in% names(lat_fix)] <- lat_fix[okato[okato %in% names(lat_fix)]]
+stopif_far <- data$lon_map < 19 | data$lon_map > 180 | data$lat_map < 41 | data$lat_map > 75
 if (any(stopif_far)) warning("Implausible longitudes for: ", paste(data$city_name_eng[stopif_far], collapse = ", "))
 
-map_vars <- c("vk_share", "logvk", "dumprot", "n_ave", "logprot", "pop")
+# Extra city characteristics for the map.
+data$wage_city <- exp(data$logwage11)                                   # city average wage, 2011 (rubles)
+age_groups <- c("lA20_24_y2010", "lA25_29_y2010", "lA30_34_y2010", "lA35_39_y2010",
+                "lA40_44_y2010", "lA45_49_y2010", "lA50_more_y2010")
+adults <- rowSums(exp(as.matrix(as.data.frame(data)[, age_groups])))
+data$young_share <- (exp(data$lA20_24_y2010) + exp(data$lA25_29_y2010)) / adults  # share of adults aged 20-29
+
+map_vars <- c("vk_share", "logvk", "dumprot", "n_ave", "logprot", "pop",
+              "wage_city", "educ", "young_share", "ef2010", "ip_2011", "University_exists",
+              "SPbSU1", "SPbSU2", "SPbSU3")
 features <- lapply(seq_len(nrow(data)), function(i) {
   props <- c(list(city = as.character(data$city_name_eng[i])),
              lapply(setNames(map_vars, map_vars), function(v) unname(round(as.numeric(data[[v]][i]), 4))))
@@ -129,4 +142,42 @@ features <- lapply(seq_len(nrow(data)), function(i) {
 write_json(list(type = "FeatureCollection", features = features),
            "data/cities.geojson", auto_unbox = TRUE, digits = NA)
 
-message("Done: wrote ", length(tabs), " tables and ", length(features), " cities.")
+# --- 4. OLS vs IV as controls are added step by step ------------------------------------
+# Same estimators and clustered standard errors as Table II/III (IV: HC0, OLS: HC1, clustered by
+# region). The last two steps reproduce Table II/III columns (1)/(5) and (4)/(8).
+ladder <- list(
+  list(label = "No controls",              rhs = ""),
+  list(label = "+ Population",             rhs = "+pop_control"),
+  list(label = "+ Geography & wages",      rhs = "+pop_control+ac+disttopiter+disttomoscow+city2+logwage11"),
+  list(label = "+ Age & education",        rhs = "+pop_control+ac+disttopiter+disttomoscow+city2+logwage11+age_control+educ_control+educ2002"),
+  list(label = "+ University, internet, ethnicity", rhs = paste0("+", base_rhs)),
+  list(label = "+ Past election results",  rhs = paste0("+", base_rhs, "+elect_03"))
+)
+effect_outcomes <- list(
+  logprot       = list(label = "Log number of protesters, Dec 2011", weighted = FALSE),
+  dumprot       = list(label = "Protest in Dec 2011 (0/1)",          weighted = FALSE),
+  statusquo1_07 = list(label = "United Russia, 2007",  weighted = TRUE),
+  statusquo1_08 = list(label = "Medvedev, 2008",       weighted = TRUE),
+  statusquo1_11 = list(label = "United Russia, 2011",  weighted = TRUE),
+  statusquo1_12 = list(label = "Putin, 2012",          weighted = TRUE),
+  statusquo1_16 = list(label = "United Russia, 2016",  weighted = TRUE)
+)
+est <- function(m, type) list(b = unname(coef(m)["logvk"]), se = unname(cl_se(m, type)["logvk"]))
+effects <- lapply(names(effect_outcomes), function(y) {
+  o <- effect_outcomes[[y]]
+  d <- data
+  d$y_out <- d[[y]]
+  d$w <- if (o$weighted) d$logpop else 1
+  specs <- lapply(ladder, function(l) {
+    iv  <- ivreg(as.formula(paste("y_out ~ logvk+logspbsu1+logspbsu3", l$rhs,
+                                  "| logspbsu2+logspbsu1+logspbsu3", l$rhs)), data = d, weights = w)
+    ols <- lm(as.formula(paste("y_out ~ logvk+logspbsu1+logspbsu3", l$rhs)), data = d, weights = w)
+    list(controls = l$label, iv = est(iv, "HC0"), ols = est(ols, "HC1"))
+  })
+  list(key = y, label = o$label, mean = mean(data[[y]]),
+       mean_protesters = if (y == "logprot") mean(data$n_ave[data$dumprot == 1]) else NULL,
+       specs = specs)
+})
+write_json(list(outcomes = effects), "data/effects.json", auto_unbox = TRUE, digits = 6, pretty = TRUE)
+
+message("Done: wrote ", length(tabs), " tables, ", length(features), " cities and the OLS-vs-IV ladder.")
