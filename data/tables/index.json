@@ -1,0 +1,6 @@
+{
+  "tables": [
+    { "file": "main.json", "tab": "Main result" },
+    { "file": "first_stage.json", "tab": "First stage" }
+  ]
+}

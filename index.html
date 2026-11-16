@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Media and Protest Participation: Evidence from Russia — Replication</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">VK &amp; Protests — Replication</a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#data">Data &amp; Method</a>
+      <a href="#results">Results</a>
+      <a href="#map">Map</a>
+      <a href="#figures">Figures</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#extension">Extension</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Empirical Methods · Replication project</p>
+      <h1>Social Media and Protest Participation: Evidence from Russia</h1>
+      <p class="lede">Enikolopov, Makarin &amp; Petrova (2020), <em>Econometrica</em>.
+        Does social media penetration increase protest participation? We replicate the
+        paper's main results and present them interactively.</p>
+      <p class="authors">[Your Name 1] · [Your Name 2] · [Your Name 3] · [Your Name 4]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== OVERVIEW -->
+  <section id="overview">
+    <div class="wrap">
+      <h2>Overview</h2>
+      <div class="cards">
+        <div class="card"><h3>Question</h3><p>[Does the spread of VKontakte (VK) cause higher protest participation in the 2011–2012 Russian protest wave?]</p></div>
+        <div class="card"><h3>Identification</h3><p>[IV: VK penetration instrumented with the home-city origin of students who studied at the same university as VK's founder.]</p></div>
+        <div class="card"><h3>Main finding</h3><p>[Summarise the headline coefficient once replicated.]</p></div>
+        <div class="card"><h3>Our replication</h3><p>[Did the numbers match? One sentence.]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== DATA & METHOD -->
+  <section id="data" class="alt">
+    <div class="wrap">
+      <h2>Data &amp; Method</h2>
+      <h3>Data</h3>
+      <p>[Unit of observation, sample of cities, sources for protests, VK users, controls.]</p>
+      <h3>Empirical strategy</h3>
+      <div class="equation">
+        Protest<sub>c</sub> = β · VK penetration<sub>c</sub> + γ′X<sub>c</sub> + ε<sub>c</sub>
+      </div>
+      <div class="equation">
+        VK penetration<sub>c</sub> = π · Instrument<sub>c</sub> + δ′X<sub>c</sub> + u<sub>c</sub>
+      </div>
+      <p>[Explain the instrument, the exclusion restriction and why it is plausible.]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== RESULTS -->
+  <section id="results">
+    <div class="wrap">
+      <h2>Main Results</h2>
+      <p>Tables are loaded from JSON files in <code>data/tables/</code>, so you can
+        regenerate them from your Stata/R output without touching the HTML.</p>
+      <div class="table-tabs" id="table-tabs"></div>
+      <div id="table-container" class="table-container"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== MAP -->
+  <section id="map" class="alt">
+    <div class="wrap">
+      <h2>Interactive Map</h2>
+      <p>Scroll or use +/− to zoom; click a city for details. Choose which variable sizes and colours the circles.</p>
+      <div class="map-controls">
+        <label>Variable:
+          <select id="map-variable"></select>
+        </label>
+        <span id="map-note" class="note"></span>
+      </div>
+      <div id="russia-map"></div>
+      <div id="map-legend" class="legend"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== FIGURES -->
+  <section id="figures">
+    <div class="wrap">
+      <h2>Figures</h2>
+      <p>Static figures exported from your replication code (PNG/SVG) go in <code>assets/figures/</code>.</p>
+      <div class="figure-grid">
+        <figure>
+          <div class="placeholder">Figure 1 placeholder<br><small>assets/figures/figure1.png</small></div>
+          <figcaption><strong>Figure 1.</strong> [Caption: what is plotted and which figure of the paper it replicates.]</figcaption>
+        </figure>
+        <figure>
+          <div class="placeholder">Figure 2 placeholder<br><small>assets/figures/figure2.png</small></div>
+          <figcaption><strong>Figure 2.</strong> [Caption.]</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== EVALUATION -->
+  <section id="evaluation" class="alt">
+    <div class="wrap">
+      <h2>Critical Evaluation</h2>
+      <h3>Threats to internal validity</h3>
+      <p>[Text.]</p>
+      <h3>Overall assessment</h3>
+      <p>[Text.]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== EXTENSION -->
+  <section id="extension">
+    <div class="wrap">
+      <h2>Extension &amp; Robustness</h2>
+      <p>[Text, plus extension table/figure.]</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Paper: Enikolopov, R., Makarin, A., &amp; Petrova, M. (2020). Social Media and Protest Participation: Evidence from Russia. <em>Econometrica</em>, 88(4), 1479–1514.</p>
+    <p>Map tiles © OpenStreetMap contributors © CARTO. Map library: Leaflet.</p>
+  </div>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/map.js"></script>
+</body>
+</html>
