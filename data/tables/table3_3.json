@@ -1,0 +1,39 @@
+{
+  "title": "Table III. Vote share for United Russia, 2011",
+  "columns": [" ", "(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)", "(8)"],
+  "body": [
+    ["Log (number of VK users), June 2011", "0.257", "0.217", "0.259", "0.198", "-0.035", "-0.039", "-0.031", "-0.045"],
+    ["", "[0.153]", "[0.132]", "[0.147]", "[0.128]", "[0.018]", "[0.017]", "[0.017]", "[0.014]"],
+    ["Weak IV robust 95% CI", "(0.06; 1.28)", "(0.04; 1.03)", "(0.07; 1.11)", "(0.03; 0.96)", "", "", "", ""],
+    ["Log (SPbSU students), one cohort younger than VK founder", "-0.006", "-0.000", "-0.004", "-0.003", "-0.003", "0.002", "-0.003", "-0.001"],
+    ["", "[0.015]", "[0.014]", "[0.016]", "[0.013]", "[0.012]", "[0.010]", "[0.012]", "[0.011]"],
+    ["Log (SPbSU students), one cohort older than VK founder", "-0.003", "0.003", "-0.003", "-0.005", "0.024", "0.026", "0.020", "0.016"],
+    ["", "[0.020]", "[0.017]", "[0.018]", "[0.016]", "[0.012]", "[0.011]", "[0.011]", "[0.011]"],
+    ["Observations", "625", "625", "625", "625", "625", "625", "625", "625"],
+    ["Mean of the dependent variable", "0.448", "0.448", "0.448", "0.448", "0.448", "0.448", "0.448", "0.448"],
+    ["SD of the dependent variable", "0.167", "0.167", "0.167", "0.167", "0.167", "0.167", "0.167", "0.167"],
+    ["Population controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Age cohort controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Education controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Other controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Electoral controls, 1995", "", "Yes", "", "", "", "Yes", "", ""],
+    ["Electoral controls, 1999", "", "", "Yes", "", "", "", "Yes", ""],
+    ["Electoral controls, 2003", "", "", "", "Yes", "", "", "", "Yes"],
+    ["Kleibergen-Paap F-statistic", "6.442", "6.619", "7.242", "6.902", "", "", "", ""]
+  ],
+  "notes": "Regressions weighted by log population. Standard errors clustered at the region level in brackets. Columns (1)-(4): IV, instrumenting log VK users with log SPbSU students from the VK founder's cohort; columns (5)-(8): OLS.",
+  "header_groups": [
+    {
+      "label": "",
+      "span": 1
+    },
+    {
+      "label": "IV",
+      "span": 4
+    },
+    {
+      "label": "OLS",
+      "span": 4
+    }
+  ]
+}

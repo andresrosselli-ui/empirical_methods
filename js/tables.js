@@ -28,22 +28,12 @@
     table.appendChild(thead);
 
     const tbody = el("tbody");
-    (spec.rows || []).forEach(row => {
-      const tr = el("tr");
-      tr.appendChild(el("td", {}, row.label));
-      row.coef.forEach(v => tr.appendChild(el("td", {}, v)));
-      tbody.appendChild(tr);
-      if (row.se) {
-        const trSe = el("tr", { class: "se" });
-        trSe.appendChild(el("td", {}, ""));
-        row.se.forEach(v => trSe.appendChild(el("td", {}, v)));
-        tbody.appendChild(trSe);
-      }
-    });
-    (spec.stats || []).forEach((s, i) => {
-      const tr = el("tr", { class: i === 0 ? "stat stats-start" : "stat" });
-      tr.appendChild(el("td", {}, s.label));
-      s.values.forEach(v => tr.appendChild(el("td", {}, v)));
+    // Rows come as arrays of strings. A row whose first cell is empty holds standard errors;
+    // a line is drawn above "Observations" to separate coefficients from summary rows.
+    (spec.body || []).forEach(cells => {
+      const cls = cells[0] === "" ? "se" : cells[0] === "Observations" ? "stats-start" : "";
+      const tr = el("tr", cls ? { class: cls } : {});
+      cells.forEach(v => tr.appendChild(el("td", {}, v)));
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);

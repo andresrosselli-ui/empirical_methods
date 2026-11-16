@@ -1,0 +1,334 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+ 
+
+```{r}
+setwd("C:/Users/andre/Documents/Andrés/Uni/HS 2026/Empirical Methods/PS3&4/replication_test")
+library(haven)
+library(fixest)
+library(ggplot2)
+library(ivreg)
+library(sandwich)
+library(lmtest)
+
+data <- read_dta("socialmedia_data_main.dta")
+write.csv(data, file = "your_file.csv")
+vars<-names(data)
+```
+
+
+```{r}
+#first stage regression replication
+
+make_group <- function(vars) as.matrix(data[, vars])
+
+data$pop_control  <- make_group(c("pop", "pop_2", "pop_3", "pop_4", "pop_5"))
+data$age_control  <- make_group(c("lA20_24_y2010", "lA25_29_y2010", "lA30_34_y2010", "lA35_39_y2010",
+                                  "lA40_44_y2010", "lA45_49_y2010", "lA50_more_y2010"))
+data$educ_control <- make_group(c("he2010_A20_24", "he2010_A25_29", "he2010_A30_34", "he2010_A35_39",
+                                  "he2010_A40_44", "he2010_A45_49", "he2010_A50_more"))
+
+data$other_control <- make_group(c("University_exists", "ip_2011", "logok2014", "ef2010"))
+
+data$elect_95 <- as.matrix(data[, c("yabloko_95", "communists_95", "statusquo_95", "ldpr_95", "turnout_95")])
+data$elect_99 <- as.matrix(data[, c("yabloko_99", "communists_99", "statusquo_99", "ldpr_99", "turnout_99")])
+data$elect_03 <- as.matrix(data[, c("yabloko_03", "communists_03", "statusquo_03", "ldpr_03", "turnout_03")])
+
+first_stage <- lm(logvk ~ logspbsu2 + logspbsu1 + logspbsu3 +
+                    pop_control + age_control + educ_control + other_control, data = data)
+
+reg1<-lm(logvk~logspbsu2+logspbsu1+logspbsu3,data)
+
+reg2<-lm(logvk~logspbsu2+logspbsu1+logspbsu3+pop_control,data)
+
+reg3<-lm(logvk~logspbsu2+logspbsu1+logspbsu3+ac+pop_control,data)
+       
+reg4<-lm(logvk~logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+pop_control+age_control+educ_control,data)
+
+reg5<-lm(logvk~logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002,data)
+  
+reg6<-lm(logvk~logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_95,data)
+
+reg7<-lm(logvk~logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_99,data)
+
+reg8<-lm(logvk~logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_03,data)
+
+
+reg8$coefficients[2:4]
+
+
+```
+
+```{r}
+#IV regression on probability of protest
+iv1<-ivreg(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002, data=data)
+
+iv2<-ivreg(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_95|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002+elect_95, data=data)
+
+iv3<-ivreg(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_99|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002+elect_99, data=data)
+
+iv4<-ivreg(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_03|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002+elect_03, data=data)
+
+
+#ols regressions on probability of protest
+
+
+model1<-lm(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002,data)
+  
+model2<-lm(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_95,data)
+
+model3<-lm(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_99,data)
+
+model4<-lm(dumprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_03,data)
+
+
+
+```
+```{r}
+#
+
+#IV regression on number of protesters
+iv1_protesters<-ivreg(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002, data=data)
+
+iv2_protesters<-ivreg(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_95|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002+elect_95, data=data)
+
+iv3_protesters<-ivreg(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_99|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002+elect_99, data=data)
+
+iv4_protesters<-ivreg(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_03|
+logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+other_control+pop_control+age_control+educ_control+educ2002+elect_03, data=data)
+
+
+#ols regressions on number of protesters
+
+
+model1_protesters<-lm(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002,data)
+  
+model2_protesters<-lm(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_95,data)
+
+model3_protesters<-lm(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_99,data)
+
+model4_protesters<-lm(logprot~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_03,data)
+
+sapply(list(iv1_protesters=iv1_protesters, iv2_protesters=iv2_protesters, iv3_protesters=iv3_protesters, iv4_protesters=iv4_protesters,
+            model1_protesters=model1_protesters, model2_protesters=model2_protesters, model3_protesters=model3_protesters, model4_protesters=model4_protesters),
+       function(m) coef(m)[2:4])
+
+
+
+
+```
+```{r}
+ggplot(data, aes(x = logvk, y = logprot, colour = factor(dumprot))) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(aes(group = 1), method = "loess", colour = "black") +
+  scale_colour_manual(values = c("0" = "#9ecae1", "1" = "#08306b"),
+                      labels = c("No protest", "Protest")) +
+  labs(x = "Log (number of VK users), June 2011",
+       y = "Log (number of protesters), Dec 2011",
+       colour = NULL) +
+  theme_minimal()
+```
+
+```{r}
+outcomes <- c(UR_2007 = "statusquo1_07", Medvedev_2008 = "statusquo1_08", UR_2011 = "statusquo1_11",
+              Putin_2012 = "statusquo1_12", UR_2016 = "statusquo1_16")
+
+voting_results <- list()
+
+#here we have to add population weights
+
+for (o in names(outcomes)) {
+  data$y_out <- data[[outcomes[o]]]
+
+  iv1_voting<-ivreg(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002|
+  logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+  other_control+pop_control+age_control+educ_control+educ2002, data=data, weights=logpop)
+
+  iv2_voting<-ivreg(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_95|
+  logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+  other_control+pop_control+age_control+educ_control+educ2002+elect_95, data=data, weights=logpop)
+
+  iv3_voting<-ivreg(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_99|
+  logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+  other_control+pop_control+age_control+educ_control+educ2002+elect_99, data=data, weights=logpop)
+
+  iv4_voting<-ivreg(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_03|
+  logspbsu2+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+
+  other_control+pop_control+age_control+educ_control+educ2002+elect_03, data=data, weights=logpop)
+
+  model1_voting<-lm(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002,data, weights=logpop)
+
+  model2_voting<-lm(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_95,data, weights=logpop)
+
+  model3_voting<-lm(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_99,data, weights=logpop)
+
+  model4_voting<-lm(y_out~logvk+logspbsu1+logspbsu3+ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002+elect_03,data, weights=logpop)
+
+  voting_results[[o]] <- list(iv1_voting=iv1_voting, iv2_voting=iv2_voting, iv3_voting=iv3_voting, iv4_voting=iv4_voting,
+                              model1_voting=model1_voting, model2_voting=model2_voting, model3_voting=model3_voting, model4_voting=model4_voting)
+}
+
+lapply(voting_results, function(res) sapply(res, function(m) coef(m)[2:4]))
+
+```
+
+
+```{r}
+library(car)
+library(knitr)
+
+cl_vcov <- function(m, type = "HC1") vcovCL(m, cluster = data$okato_reg, type = type)
+cl_se   <- function(m, type = "HC1") sqrt(diag(cl_vcov(m, type)))
+
+base_rhs <- "ac+disttopiter+disttomoscow+city2+logwage11+other_control+pop_control+age_control+educ_control+educ2002"
+elect <- c("", "+elect_95", "+elect_99", "+elect_03")
+
+yes <- function(label, cols, n = 8) { r <- rep("", n); r[cols] <- "Yes"; c(label, r) }
+f3  <- function(x, d = 3) formatC(x, format = "f", digits = d)
+
+paper_table <- function(models, coef_map, se_list, fmt = 3, rows = list(), ar_row = NULL, r2 = FALSE) {
+  out <- list()
+  for (v in names(coef_map)) {
+    est <- sapply(models, function(m) { b <- coef(m)[v]; if (is.na(b)) "" else f3(b, fmt) })
+    se  <- mapply(function(m, s) { x <- s[v]; if (is.na(x)) "" else paste0("[", f3(x, fmt), "]") }, models, se_list)
+    out[[length(out) + 1]] <- c(coef_map[[v]], est)
+    out[[length(out) + 1]] <- c("", se)
+    if (!is.null(ar_row) && v == names(coef_map)[1]) out[[length(out) + 1]] <- ar_row
+  }
+  out <- c(out, list(c("Observations", sapply(models, nobs))), rows)
+  if (r2) out <- c(out, list(c("R-squared", sapply(models, function(m) f3(summary(m)$r.squared, 4)))))
+  df <- as.data.frame(do.call(rbind, out), stringsAsFactors = FALSE)
+  names(df) <- c(" ", paste0("(", seq_along(models), ")"))
+  df
+}
+
+kp_f <- function(extra = "", weighted = FALSE) {
+  w <- if (weighted) data$logpop else rep(1, nrow(data))
+  m <- lm(as.formula(paste("logvk ~ logspbsu2+logspbsu1+logspbsu3+", base_rhs, extra)), data = data, weights = w)
+  f3((coef(m)["logspbsu2"] / cl_se(m)["logspbsu2"])^2)
+}
+
+ar_ci <- function(y, extra = "", weighted = FALSE, grid) {
+  d <- data
+  w <- if (weighted) d$logpop else rep(1, nrow(d))
+  f <- as.formula(paste("y_tilde ~ logspbsu2+logspbsu1+logspbsu3+", base_rhs, extra))
+  keep <- sapply(grid, function(b0) {
+    d$y_tilde <- d[[y]] - b0 * d$logvk
+    m <- lm(f, data = d, weights = w)
+    coeftest(m, vcov = cl_vcov(m, "HC0"))["logspbsu2", 4] > 0.05
+  })
+  sprintf("(%.2f; %.2f)", min(grid[keep]), max(grid[keep]))
+}
+
+spec_models <- function(y, weighted = FALSE) {
+  d <- data
+  d$y_out <- d[[y]]
+  d$w <- if (weighted) d$logpop else 1
+  ivs <- lapply(elect, function(e) ivreg(as.formula(paste("y_out ~ logvk+logspbsu1+logspbsu3+", base_rhs, e,
+                                                         "| logspbsu2+logspbsu1+logspbsu3+", base_rhs, e)),
+                                         data = d, weights = w))
+  ols <- lapply(elect, function(e) lm(as.formula(paste("y_out ~ logvk+logspbsu1+logspbsu3+", base_rhs, e)),
+                                      data = d, weights = w))
+  c(ivs, ols)
+}
+
+spec_ses <- function(models) c(lapply(models[1:4], cl_se, type = "HC0"), lapply(models[5:8], cl_se, type = "HC1"))
+
+spec_rows <- function(y, weighted = FALSE) list(
+  c("Mean of the dependent variable", rep(f3(mean(data[[y]])), 8)),
+  c("SD of the dependent variable", rep(f3(sd(data[[y]])), 8)),
+  yes("Population controls", 1:8),
+  yes("Age cohort controls", 1:8),
+  yes("Education controls", 1:8),
+  yes("Other controls", 1:8),
+  yes("Electoral controls, 1995", c(2, 6)),
+  yes("Electoral controls, 1999", c(3, 7)),
+  yes("Electoral controls, 2003", c(4, 8)),
+  c("Kleibergen-Paap F-statistic", sapply(elect, kp_f, weighted = weighted), rep("", 4))
+)
+
+ar_line <- function(y, grid, weighted = FALSE)
+  c("Weak IV robust 95% CI", sapply(elect, function(e) ar_ci(y, e, weighted, grid)), rep("", 4))
+
+main_coefs <- c(logvk = "Log (number of VK users), June 2011",
+                logspbsu1 = "Log (SPbSU students), one cohort younger than VK founder",
+                logspbsu3 = "Log (SPbSU students), one cohort older than VK founder")
+```
+```{r}
+fs_models <- list(reg1, reg2, reg3, reg4, reg5, reg6, reg7, reg8)
+
+fs_coefs <- c(logspbsu2 = "Log (SPbSU students), same 5-year cohort as VK founder",
+              logspbsu1 = "Log (SPbSU students), one cohort younger than VK founder",
+              logspbsu3 = "Log (SPbSU students), one cohort older than VK founder",
+              ac = "Regional center",
+              disttopiter = "Distance to Saint Petersburg, km",
+              disttomoscow = "Distance to Moscow, km",
+              city2 = "Rayon center (county seat)",
+              logwage11 = "Log (average wage), city-level, 2011",
+              other_controlUniversity_exists = "Presence of a university in a city, 2011",
+              other_controlip_2011 = "Internet penetration, region-level, 2011",
+              other_controllogok2014 = "Log (number of Odnoklassniki users), 2014",
+              other_controlef2010 = "Ethnic fractionalization, 2010")
+
+p_eq <- function(h) sapply(fs_models, function(m) f3(linearHypothesis(m, h, vcov. = cl_vcov(m))[2, "Pr(>F)"]))
+
+rows_I <- list(
+  c("Mean of the dependent variable", rep(f3(mean(data$logvk)), 8)),
+  c("SD of the dependent variable", rep(f3(sd(data$logvk)), 8)),
+  yes("Population controls", 2:8),
+  yes("Age cohort controls", 4:8),
+  yes("Education controls", 4:8),
+  yes("Electoral controls, 1995", 6),
+  yes("Electoral controls, 1999", 7),
+  yes("Electoral controls, 2003", 8),
+  c("p-value, equality of all three cohorts", p_eq(c("logspbsu2 = logspbsu1", "logspbsu2 = logspbsu3"))),
+  c("p-value, equality of Durov's and younger cohort", p_eq("logspbsu2 = logspbsu1")),
+  c("p-value, equality of Durov's and older cohort", p_eq("logspbsu2 = logspbsu3"))
+)
+
+table_I <- paper_table(fs_models, fs_coefs, lapply(fs_models, cl_se), fmt = 4, rows = rows_I, r2 = TRUE)
+kable(table_I, caption = "Table I. Determinants of VK penetration in 2011 (first stage regression)")
+```
+```{r}
+panelA <- spec_models("dumprot")
+table_IIA <- paper_table(panelA, main_coefs, spec_ses(panelA), rows = spec_rows("dumprot"),
+                         ar_row = ar_line("dumprot", seq(-1, 3, by = 0.01)))
+kable(table_IIA, caption = "Table II, Panel A. Probability of protests, Dec 2011. Columns (1)-(4) IV, (5)-(8) OLS")
+
+panelB <- spec_models("logprot")
+table_IIB <- paper_table(panelB, main_coefs, spec_ses(panelB), rows = spec_rows("logprot"),
+                         ar_row = ar_line("logprot", seq(-1, 10, by = 0.02)))
+kable(table_IIB, caption = "Table II, Panel B. Log number of protesters, Dec 2011. Columns (1)-(4) IV, (5)-(8) OLS")
+
+outcomes <- c("United Russia, 2007" = "statusquo1_07", "Medvedev, 2008" = "statusquo1_08",
+              "United Russia, 2011" = "statusquo1_11", "Putin, 2012" = "statusquo1_12",
+              "United Russia, 2016" = "statusquo1_16")
+
+tables_III <- list()
+for (o in names(outcomes)) {
+  y <- outcomes[[o]]
+  m <- spec_models(y, weighted = TRUE)
+  tables_III[[o]] <- paper_table(m, main_coefs, spec_ses(m), rows = spec_rows(y, weighted = TRUE),
+                                 ar_row = ar_line(y, seq(-0.5, 2, by = 0.01), weighted = TRUE))
+  print(kable(tables_III[[o]], caption = paste("Table III. Voting share for", o, "(population weights). Columns (1)-(4) IV, (5)-(8) OLS")))
+}
+```
+

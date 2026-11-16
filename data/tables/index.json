@@ -1,6 +1,36 @@
 {
   "tables": [
-    { "file": "main.json", "tab": "Main result" },
-    { "file": "first_stage.json", "tab": "First stage" }
+    {
+      "file": "table1.json",
+      "tab": "Table I: First stage"
+    },
+    {
+      "file": "table2a.json",
+      "tab": "Table II A: Protest occurrence"
+    },
+    {
+      "file": "table2b.json",
+      "tab": "Table II B: Number of protesters"
+    },
+    {
+      "file": "table3_1.json",
+      "tab": "Table III: United Russia, 2007"
+    },
+    {
+      "file": "table3_2.json",
+      "tab": "Table III: Medvedev, 2008"
+    },
+    {
+      "file": "table3_3.json",
+      "tab": "Table III: United Russia, 2011"
+    },
+    {
+      "file": "table3_4.json",
+      "tab": "Table III: Putin, 2012"
+    },
+    {
+      "file": "table3_5.json",
+      "tab": "Table III: United Russia, 2016"
+    }
   ]
 }

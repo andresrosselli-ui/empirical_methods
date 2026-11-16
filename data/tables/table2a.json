@@ -1,0 +1,39 @@
+{
+  "title": "Table II, Panel A. Probability of protests, December 2011",
+  "columns": [" ", "(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)", "(8)"],
+  "body": [
+    ["Log (number of VK users), June 2011", "0.466", "0.451", "0.458", "0.479", "0.060", "0.057", "0.055", "0.065"],
+    ["", "[0.190]", "[0.179]", "[0.176]", "[0.182]", "[0.018]", "[0.018]", "[0.019]", "[0.018]"],
+    ["Weak IV robust 95% CI", "(0.19; 1.59)", "(0.19; 1.46)", "(0.20; 1.31)", "(0.22; 1.46)", "", "", "", ""],
+    ["Log (SPbSU students), one cohort younger than VK founder", "0.027", "0.026", "0.028", "0.030", "0.029", "0.028", "0.026", "0.030"],
+    ["", "[0.025]", "[0.024]", "[0.025]", "[0.025]", "[0.021]", "[0.020]", "[0.021]", "[0.020]"],
+    ["Log (SPbSU students), one cohort older than VK founder", "-0.033", "-0.029", "-0.028", "-0.026", "0.003", "0.005", "0.003", "0.007"],
+    ["", "[0.031]", "[0.029]", "[0.028]", "[0.030]", "[0.018]", "[0.017]", "[0.017]", "[0.018]"],
+    ["Observations", "625", "625", "625", "625", "625", "625", "625", "625"],
+    ["Mean of the dependent variable", "0.134", "0.134", "0.134", "0.134", "0.134", "0.134", "0.134", "0.134"],
+    ["SD of the dependent variable", "0.341", "0.341", "0.341", "0.341", "0.341", "0.341", "0.341", "0.341"],
+    ["Population controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Age cohort controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Education controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Other controls", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"],
+    ["Electoral controls, 1995", "", "Yes", "", "", "", "Yes", "", ""],
+    ["Electoral controls, 1999", "", "", "Yes", "", "", "", "Yes", ""],
+    ["Electoral controls, 2003", "", "", "", "Yes", "", "", "", "Yes"],
+    ["Kleibergen-Paap F-statistic", "6.554", "6.779", "7.591", "7.031", "", "", "", ""]
+  ],
+  "notes": "Dependent variable: indicator for a protest in the city. Standard errors clustered at the region level in brackets. Columns (1)-(4): IV, instrumenting log VK users with log SPbSU students from the VK founder's cohort; columns (5)-(8): OLS.",
+  "header_groups": [
+    {
+      "label": "",
+      "span": 1
+    },
+    {
+      "label": "IV",
+      "span": 4
+    },
+    {
+      "label": "OLS",
+      "span": 4
+    }
+  ]
+}

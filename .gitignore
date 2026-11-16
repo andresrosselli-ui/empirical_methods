@@ -1,0 +1,3 @@
+# Raw replication data (download from the paper's replication package)
+data/raw/*.dta
+.Rhistory
