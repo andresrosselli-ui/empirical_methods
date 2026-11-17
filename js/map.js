@@ -70,9 +70,9 @@
   let mode = "outcomes", varKey = "dumprot", cohort = "SPbSU2";
 
   Promise.all([
-    d3.json("data/geo/russia.geojson"), d3.json("data/geo/neighbours.geojson"),
-    d3.json("data/geo/lakes.geojson"), d3.json("data/geo/rivers.geojson"),
-    d3.json("data/cities.geojson"), d3.json("data/tables/table1.json"),
+    loadData("data/geo/russia.geojson"), loadData("data/geo/neighbours.geojson"),
+    loadData("data/geo/lakes.geojson"), loadData("data/geo/rivers.geojson"),
+    loadData("data/cities.geojson"), loadData("data/tables/table1.json"),
   ]).then(([russia, neighbours, lakes, rivers, cities, table1]) => {
     // Conic projection centred on Russia (central meridian 100°E, as on Russian national maps).
     const projection = d3.geoConicEqualArea().rotate([-100, 0]).parallels([52, 68])
@@ -270,7 +270,7 @@
     placeSymbols();
     setMode("outcomes");
   }).catch(err => {
-    legendEl.innerHTML = '<span class="note">Could not load map data — open the site through a local server (see README).</span>';
+    legendEl.innerHTML = '<span class="note">Could not load map data. Re-run Rscript R/export_for_website.R to rebuild data/site_data.js.</span>';
     console.error(err);
   });
 

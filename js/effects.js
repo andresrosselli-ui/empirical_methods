@@ -11,7 +11,7 @@
   const fmtInt = v => d3.format(",")(Math.round(v));
   const pp = v => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + " pp";
 
-  d3.json("data/effects.json").then(data => {
+  loadData("data/effects.json").then(data => {
     const byKey = Object.fromEntries(data.outcomes.map(o => [o.key, o]));
 
     makePanel(document.getElementById("crowd-panel"), {
@@ -32,7 +32,7 @@
     }, byKey);
   }).catch(err => {
     document.querySelectorAll(".effect-panel").forEach(el => {
-      el.innerHTML = '<p class="note">Could not load data/effects.json — open the site through a local server (see README).</p>';
+      el.innerHTML = '<p class="note">Could not load data/effects.json. Re-run Rscript R/export_for_website.R to rebuild data/site_data.js.</p>';
     });
     console.error(err);
   });

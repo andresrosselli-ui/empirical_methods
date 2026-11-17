@@ -44,9 +44,9 @@
 
   async function init() {
     try {
-      const index = await (await fetch(BASE + "index.json")).json();
+      const index = await loadData(BASE + "index.json");
       const specs = await Promise.all(
-        index.tables.map(t => fetch(BASE + t.file).then(r => r.json()))
+        index.tables.map(t => loadData(BASE + t.file))
       );
       index.tables.forEach((t, i) => {
         const btn = el("button", { type: "button" }, t.tab);
@@ -60,9 +60,8 @@
       tabsEl.querySelector("button")?.click();
     } catch (err) {
       containerEl.innerHTML =
-        '<p class="note">Could not load tables. If you opened index.html directly from disk, ' +
-        'run a local server instead: <code>python3 -m http.server</code> and open ' +
-        '<code>http://localhost:8000</code>.</p>';
+        '<p class="note">Could not load tables. Re-run <code>Rscript R/export_for_website.R</code> ' +
+        'to rebuild <code>data/site_data.js</code>.</p>';
       console.error(err);
     }
   }
