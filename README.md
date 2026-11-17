@@ -7,7 +7,14 @@ Plain HTML/CSS/JavaScript. No build step, no frameworks.
 
 ## Run it locally
 
-Just double-click `index.html`. All data is bundled in `data/site_data.js`, so no server is needed.
+**Easiest:** double-click `standalone.html`. It is the whole site in one file (works even straight
+out of a ZIP, or sent by email).
+
+Or extract the whole folder (on Windows: right-click the ZIP → *Extract All*) and double-click
+`index.html`. Opening `index.html` from inside the ZIP shows an unstyled page, because Windows
+copies only that one file.
+
+After changing the site, rebuild the single file with `python3 tools/build_standalone.py`.
 (A local server also works: `python3 -m http.server 8000`, then open <http://localhost:8000>.)
 
 ## Structure
