@@ -77,18 +77,21 @@
       <p>The 625 cities in the paper's sample. Look at the protests, at how different the cities are,
         and at the instrument: where the VK founder's fellow students came from. Hover over a city for details.
         Moscow and St Petersburg are marked for orientation but are not in the sample.</p>
-      <div class="map-controls">
-        <div class="pill-row" id="map-modes">
-          <button type="button" class="pill" data-mode="outcomes">Protests &amp; VK</button>
-          <button type="button" class="pill" data-mode="characteristics">City characteristics</button>
-          <button type="button" class="pill" data-mode="instrument">The instrument</button>
+      <div class="map-stage" id="map-stage">
+        <div id="russia-map"></div>
+        <div class="map-overlay top-left">
+          <div class="pill-row" id="map-modes">
+            <button type="button" class="pill" data-mode="outcomes">Protests &amp; VK</button>
+            <button type="button" class="pill" data-mode="characteristics">City characteristics</button>
+            <button type="button" class="pill" data-mode="instrument">The instrument</button>
+          </div>
+          <div class="pill-row sub" id="map-mode-controls"></div>
         </div>
-        <div class="pill-row" id="map-mode-controls"></div>
-      </div>
-      <div id="russia-map"></div>
-      <div class="map-footer">
-        <div id="map-legend" class="legend"></div>
-        <div class="pill-row small" id="map-views"><span class="control-label">Zoom:</span></div>
+        <div class="map-overlay top-right">
+          <div class="pill-row small" id="map-views"></div>
+          <button type="button" class="pill fs-btn" id="map-fullscreen" title="Full screen">⛶</button>
+        </div>
+        <div class="map-overlay bottom-left"><div id="map-legend" class="legend"></div></div>
       </div>
       <p id="map-caption" class="map-caption"></p>
     </div>

@@ -21,18 +21,18 @@
   // type: "binary", "count" (bubble area) or "quantile" (5 colour classes)
   const VARIABLES = {
     outcomes: {
-      dumprot:  { label: "Protest in December 2011", type: "binary", names: ["Protest", "No protest"] },
-      n_ave:    { label: "Number of protesters, December 2011", type: "count" },
-      vk_share: { label: "VK users per capita, June 2011", type: "quantile", f: fmt.pct },
+      dumprot:  { label: "Protest in December 2011", short: "Protest yes/no", type: "binary", names: ["Protest", "No protest"] },
+      n_ave:    { label: "Number of protesters, December 2011", short: "Protesters", type: "count" },
+      vk_share: { label: "VK users per capita, June 2011", short: "VK users", type: "quantile", f: fmt.pct },
     },
     characteristics: {
-      pop:               { label: "Population, 2010", type: "quantile", f: fmt.k },
-      wage_city:         { label: "Average monthly wage, 2011", type: "quantile", f: fmt.rub },
-      educ:              { label: "Adults with higher education, 2010", type: "quantile", f: fmt.pct },
-      young_share:       { label: "Share of adults aged 20–29, 2010", type: "quantile", f: fmt.pct },
-      ef2010:            { label: "Ethnic fractionalization, 2010", type: "quantile", f: fmt.dec },
-      ip_2011:           { label: "Internet penetration (region), 2011", type: "quantile", f: fmt.pct },
-      University_exists: { label: "City has a university", type: "binary", names: ["University", "No university"] },
+      pop:               { label: "Population, 2010", short: "Population", type: "quantile", f: fmt.k },
+      wage_city:         { label: "Average monthly wage, 2011", short: "Wage", type: "quantile", f: fmt.rub },
+      educ:              { label: "Adults with higher education, 2010", short: "Higher education", type: "quantile", f: fmt.pct },
+      young_share:       { label: "Share of adults aged 20–29, 2010", short: "Aged 20–29", type: "quantile", f: fmt.pct },
+      ef2010:            { label: "Ethnic fractionalization, 2010", short: "Ethnic mix", type: "quantile", f: fmt.dec },
+      ip_2011:           { label: "Internet penetration (region), 2011", short: "Internet", type: "quantile", f: fmt.pct },
+      University_exists: { label: "City has a university", short: "University", type: "binary", names: ["University", "No university"] },
     },
   };
   const COHORTS = {
@@ -143,7 +143,7 @@
       }
       feats.forEach(d => { d.r = radius(d); });
       drawCities(feats, fill);
-      legendEl.innerHTML = legend;
+      legendEl.innerHTML = `<strong>${spec.label}</strong> ` + legend;
       captionEl.innerHTML = mode === "characteristics"
         ? "Cities differ a lot. If these differences also drive both VK use and protests, a simple OLS comparison is biased. That is why the paper needs an instrument."
         : "";
@@ -246,10 +246,8 @@
         Object.entries(COHORTS).forEach(([key, c]) => modeControls.appendChild(
           button(c.label, key === cohort, () => { cohort = key; buildModeControls(); drawInstrument(); })));
       } else {
-        const sel = document.createElement("select");
-        Object.entries(VARIABLES[mode]).forEach(([key, v]) => sel.add(new Option(v.label, key, false, key === varKey)));
-        sel.addEventListener("change", () => { varKey = sel.value; drawVariable(); });
-        modeControls.appendChild(sel);
+        Object.entries(VARIABLES[mode]).forEach(([key, v]) => modeControls.appendChild(
+          button(v.short || v.label, key === varKey, () => { varKey = key; buildModeControls(); drawVariable(); })));
       }
     }
     function setMode(m) {
@@ -310,4 +308,9 @@
     for (let x = -18; x <= 18; x += 4) statues += `M${x},-11 V-13 `;
     g.append("path").attr("class", "lm palace-cols").attr("d", statues);
   }
+  document.getElementById("map-fullscreen").addEventListener("click", () => {
+    const stage = document.getElementById("map-stage");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
+  });
 })();

@@ -114,9 +114,19 @@ table.reg tbody tr:hover td { background: #eef3fb; }
 
 /* ---------- OLS vs IV panels ---------- */
 .effect-panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
-.effect-controls { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin: 1rem 0; align-items: flex-end; }
-.effect-controls .control { display: flex; flex-direction: column; gap: 0.35rem; min-width: 200px; }
-.effect-controls input[type=range] { width: 240px; accent-color: var(--accent); }
+.effect-controls { display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0; }
+.control-row { display: flex; flex-direction: column; gap: 0.35rem; }
+.step-track input[type=range] {
+  width: calc(100% - 100% / var(--n)); margin: 0 0 0 calc(50% / var(--n)); accent-color: var(--accent);
+}
+.step-ticks { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+.step-tick {
+  background: none; border: 0; font: inherit; font-size: 0.8rem; line-height: 1.25;
+  color: #9aa3b2; text-align: center; cursor: pointer; padding: 0.2rem 0.25rem;
+}
+.step-tick.on { color: var(--text); }
+.step-tick.current { color: var(--accent); font-weight: 600; }
+.x-range { width: 320px; max-width: 100%; accent-color: var(--accent); }
 .est-toggle { display: flex; gap: 0.4rem; }
 .est-toggle .pill { min-width: 64px; font-weight: 600; }
 .effect-viz svg { display: block; width: 100%; height: auto; max-height: 460px; }
@@ -172,30 +182,36 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--border); padding: 1.5rem 0; font-size: 0.85rem; color: var(--muted); }
 
+/* ---------- map overlays & fullscreen ---------- */
+.map-stage { position: relative; }
+.map-overlay {
+  position: absolute; z-index: 5; display: flex; flex-direction: column; gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(4px);
+  border: 1px solid var(--border); border-radius: 10px; padding: 0.45rem 0.55rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); max-width: 48%;
+}
+.map-overlay.top-left { top: 0.6rem; left: 0.6rem; }
+.map-overlay.top-right { top: 0.6rem; right: 0.6rem; flex-direction: row; align-items: center; }
+.map-overlay.bottom-left { bottom: 0.6rem; left: 0.6rem; pointer-events: none; }
+.map-overlay .legend { margin: 0; font-size: 0.78rem; }
+.pill-row.sub .pill { font-size: 0.78rem; padding: 0.18rem 0.6rem; }
+.fs-btn { padding: 0.15rem 0.5rem; font-size: 1rem; line-height: 1; }
+.map-tooltip { z-index: 10; }
+
+#russia-map { background: #cfe3f5; }
+#russia-map svg { max-height: calc(100vh - 110px); margin: 0 auto; }
+
+.map-stage:fullscreen { background: #cfe3f5; }
+.map-stage:fullscreen #russia-map { height: 100%; border: 0; border-radius: 0; }
+.map-stage:fullscreen #russia-map svg { width: 100%; height: 100%; max-height: none; }
+
 @media (max-width: 700px) {
   .hero h1 { font-size: 1.8rem; }
   .brand { display: none; }
-  #russia-map { position: relative; background: #fff; border-radius: var(--radius); border: 1px solid var(--border); }
-#russia-map svg { display: block; width: 100%; height: auto; }
-#russia-map { overflow: hidden; }
-#russia-map path, #russia-map .city { vector-effect: non-scaling-stroke; }
-#russia-map .country { stroke-width: 0.9; }
-#russia-map .neighbour { stroke-width: 0.5; }
-#russia-map .lake { stroke: #9fc2e3; stroke-width: 0.5; }
-#russia-map .arc { fill: none; stroke-linecap: round; }
-#russia-map .river { fill: none; stroke-width: 1.2; stroke-linejoin: round; }
-#russia-map .city { stroke: #fff; stroke-width: 0.5; fill-opacity: 0.85; cursor: pointer; }
-#russia-map .city:hover { stroke: #1d2330; stroke-width: 1.2; }
-#russia-map .lm { stroke: #3b4252; stroke-width: 0.9; stroke-linejoin: round; }
-#russia-map .kremlin-wall { fill: #f3d6d1; }
-#russia-map .palace { fill: #d6e8da; }
-#russia-map .palace-cols { fill: none; stroke-width: 0.6; }
-#russia-map .landmark-label { font-size: 11px; font-weight: 600; text-anchor: middle; fill: #3b4252; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
-.map-tooltip {
-  position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--border);
-  border-radius: 6px; padding: 0.45rem 0.65rem; font-size: 0.82rem; line-height: 1.45;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); transition: opacity 0.1s;
-}
+  .map-overlay { position: static; max-width: none; box-shadow: none; margin-bottom: 0.5rem; }
+  .map-stage { display: flex; flex-direction: column; }
+  .map-overlay.top-left, .map-overlay.top-right { order: -1; }   /* controls above the map, legend below */
+  .map-overlay.bottom-left { margin: 0.5rem 0 0; }
 }
 
 </style>
@@ -271,18 +287,21 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
       <p>The 625 cities in the paper's sample. Look at the protests, at how different the cities are,
         and at the instrument: where the VK founder's fellow students came from. Hover over a city for details.
         Moscow and St Petersburg are marked for orientation but are not in the sample.</p>
-      <div class="map-controls">
-        <div class="pill-row" id="map-modes">
-          <button type="button" class="pill" data-mode="outcomes">Protests &amp; VK</button>
-          <button type="button" class="pill" data-mode="characteristics">City characteristics</button>
-          <button type="button" class="pill" data-mode="instrument">The instrument</button>
+      <div class="map-stage" id="map-stage">
+        <div id="russia-map"></div>
+        <div class="map-overlay top-left">
+          <div class="pill-row" id="map-modes">
+            <button type="button" class="pill" data-mode="outcomes">Protests &amp; VK</button>
+            <button type="button" class="pill" data-mode="characteristics">City characteristics</button>
+            <button type="button" class="pill" data-mode="instrument">The instrument</button>
+          </div>
+          <div class="pill-row sub" id="map-mode-controls"></div>
         </div>
-        <div class="pill-row" id="map-mode-controls"></div>
-      </div>
-      <div id="russia-map"></div>
-      <div class="map-footer">
-        <div id="map-legend" class="legend"></div>
-        <div class="pill-row small" id="map-views"><span class="control-label">Zoom:</span></div>
+        <div class="map-overlay top-right">
+          <div class="pill-row small" id="map-views"></div>
+          <button type="button" class="pill fs-btn" id="map-fullscreen" title="Full screen">⛶</button>
+        </div>
+        <div class="map-overlay bottom-left"><div id="map-legend" class="legend"></div></div>
       </div>
       <p id="map-caption" class="map-caption"></p>
     </div>
@@ -1366,18 +1385,18 @@ window.loadData = function (path) {
   // type: "binary", "count" (bubble area) or "quantile" (5 colour classes)
   const VARIABLES = {
     outcomes: {
-      dumprot:  { label: "Protest in December 2011", type: "binary", names: ["Protest", "No protest"] },
-      n_ave:    { label: "Number of protesters, December 2011", type: "count" },
-      vk_share: { label: "VK users per capita, June 2011", type: "quantile", f: fmt.pct },
+      dumprot:  { label: "Protest in December 2011", short: "Protest yes/no", type: "binary", names: ["Protest", "No protest"] },
+      n_ave:    { label: "Number of protesters, December 2011", short: "Protesters", type: "count" },
+      vk_share: { label: "VK users per capita, June 2011", short: "VK users", type: "quantile", f: fmt.pct },
     },
     characteristics: {
-      pop:               { label: "Population, 2010", type: "quantile", f: fmt.k },
-      wage_city:         { label: "Average monthly wage, 2011", type: "quantile", f: fmt.rub },
-      educ:              { label: "Adults with higher education, 2010", type: "quantile", f: fmt.pct },
-      young_share:       { label: "Share of adults aged 20–29, 2010", type: "quantile", f: fmt.pct },
-      ef2010:            { label: "Ethnic fractionalization, 2010", type: "quantile", f: fmt.dec },
-      ip_2011:           { label: "Internet penetration (region), 2011", type: "quantile", f: fmt.pct },
-      University_exists: { label: "City has a university", type: "binary", names: ["University", "No university"] },
+      pop:               { label: "Population, 2010", short: "Population", type: "quantile", f: fmt.k },
+      wage_city:         { label: "Average monthly wage, 2011", short: "Wage", type: "quantile", f: fmt.rub },
+      educ:              { label: "Adults with higher education, 2010", short: "Higher education", type: "quantile", f: fmt.pct },
+      young_share:       { label: "Share of adults aged 20–29, 2010", short: "Aged 20–29", type: "quantile", f: fmt.pct },
+      ef2010:            { label: "Ethnic fractionalization, 2010", short: "Ethnic mix", type: "quantile", f: fmt.dec },
+      ip_2011:           { label: "Internet penetration (region), 2011", short: "Internet", type: "quantile", f: fmt.pct },
+      University_exists: { label: "City has a university", short: "University", type: "binary", names: ["University", "No university"] },
     },
   };
   const COHORTS = {
@@ -1488,7 +1507,7 @@ window.loadData = function (path) {
       }
       feats.forEach(d => { d.r = radius(d); });
       drawCities(feats, fill);
-      legendEl.innerHTML = legend;
+      legendEl.innerHTML = `<strong>${spec.label}</strong> ` + legend;
       captionEl.innerHTML = mode === "characteristics"
         ? "Cities differ a lot. If these differences also drive both VK use and protests, a simple OLS comparison is biased. That is why the paper needs an instrument."
         : "";
@@ -1591,10 +1610,8 @@ window.loadData = function (path) {
         Object.entries(COHORTS).forEach(([key, c]) => modeControls.appendChild(
           button(c.label, key === cohort, () => { cohort = key; buildModeControls(); drawInstrument(); })));
       } else {
-        const sel = document.createElement("select");
-        Object.entries(VARIABLES[mode]).forEach(([key, v]) => sel.add(new Option(v.label, key, false, key === varKey)));
-        sel.addEventListener("change", () => { varKey = sel.value; drawVariable(); });
-        modeControls.appendChild(sel);
+        Object.entries(VARIABLES[mode]).forEach(([key, v]) => modeControls.appendChild(
+          button(v.short || v.label, key === varKey, () => { varKey = key; buildModeControls(); drawVariable(); })));
       }
     }
     function setMode(m) {
@@ -1655,6 +1672,11 @@ window.loadData = function (path) {
     for (let x = -18; x <= 18; x += 4) statues += `M${x},-11 V-13 `;
     g.append("path").attr("class", "lm palace-cols").attr("d", statues);
   }
+  document.getElementById("map-fullscreen").addEventListener("click", () => {
+    const stage = document.getElementById("map-stage");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
+  });
 })();
 
 </script>
@@ -1706,10 +1728,15 @@ window.loadData = function (path) {
     el.innerHTML = `
       <div class="pill-row outcome-tabs"></div>
       <div class="effect-controls">
-        <div class="control"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
-        <div class="control"><span class="control-label">Controls: <strong class="step-label"></strong></span>
-          <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="${state.step}"></div>
-        <div class="control"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
+        <div class="control-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
+        <div class="control-row">
+          <span class="control-label">Controls added (cumulative)</span>
+          <div class="step-track" style="--n:${steps.length}">
+            <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="${state.step}">
+            <div class="step-ticks">${steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
+          </div>
+        </div>
+        <div class="control-row"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
           <input type="range" class="x-range" min="10" max="100" step="10" value="${state.x * 100}"></div>
       </div>
       <div class="effect-viz"></div>
@@ -1727,6 +1754,7 @@ window.loadData = function (path) {
     });
     el.querySelector(".step-range").addEventListener("input", e => { state.step = +e.target.value; update(); });
     el.querySelector(".x-range").addEventListener("input", e => { state.x = e.target.value / 100; update(); });
+    el.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { state.step = +t.dataset.i; update(); }));
 
     const viz = d3.select(el.querySelector(".effect-viz"));
     const ladder = d3.select(el.querySelector(".ladder"));
@@ -1740,7 +1768,10 @@ window.loadData = function (path) {
 
       tabs.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.outcome));
       estEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.est === state.est));
-      el.querySelector(".step-label").textContent = steps[state.step];
+      el.querySelectorAll(".step-tick").forEach((t, i) => {
+        t.classList.toggle("on", i <= state.step);
+        t.classList.toggle("current", i === state.step);
+      });
       el.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
       el.querySelector(".step-range").value = state.step;
 

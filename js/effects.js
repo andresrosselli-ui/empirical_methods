@@ -45,10 +45,15 @@
     el.innerHTML = `
       <div class="pill-row outcome-tabs"></div>
       <div class="effect-controls">
-        <div class="control"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
-        <div class="control"><span class="control-label">Controls: <strong class="step-label"></strong></span>
-          <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="${state.step}"></div>
-        <div class="control"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
+        <div class="control-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
+        <div class="control-row">
+          <span class="control-label">Controls added (cumulative)</span>
+          <div class="step-track" style="--n:${steps.length}">
+            <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="${state.step}">
+            <div class="step-ticks">${steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
+          </div>
+        </div>
+        <div class="control-row"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
           <input type="range" class="x-range" min="10" max="100" step="10" value="${state.x * 100}"></div>
       </div>
       <div class="effect-viz"></div>
@@ -66,6 +71,7 @@
     });
     el.querySelector(".step-range").addEventListener("input", e => { state.step = +e.target.value; update(); });
     el.querySelector(".x-range").addEventListener("input", e => { state.x = e.target.value / 100; update(); });
+    el.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { state.step = +t.dataset.i; update(); }));
 
     const viz = d3.select(el.querySelector(".effect-viz"));
     const ladder = d3.select(el.querySelector(".ladder"));
@@ -79,7 +85,10 @@
 
       tabs.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.outcome));
       estEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.est === state.est));
-      el.querySelector(".step-label").textContent = steps[state.step];
+      el.querySelectorAll(".step-tick").forEach((t, i) => {
+        t.classList.toggle("on", i <= state.step);
+        t.classList.toggle("current", i === state.step);
+      });
       el.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
       el.querySelector(".step-range").value = state.step;
 
