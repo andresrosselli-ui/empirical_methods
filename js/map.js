@@ -329,7 +329,9 @@
       });
       const obstacles = [...document.querySelectorAll("#map-stage .map-overlay")].map(o => {
         const r = o.getBoundingClientRect();
-        return { x: r.left - rr.left, y: r.top - rr.top, w: r.width, h: r.height, weight: 0.5 };
+        // keep the controls usable; the legend (display only) may be covered if needed
+        const weight = o.classList.contains("bottom-left") ? 0.2 : 4;
+        return { x: r.left - rr.left, y: r.top - rr.top, w: r.width, h: r.height, weight };
       });
       const docked = RW < DOCK_BELOW;
       dock.classList.toggle("active", docked && pins.length > 0);
@@ -350,38 +352,71 @@
         return;
       }
 
-      const placed = [], lines = [];
       const overlap = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
                                 Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+      // Greedy placement in a given order; with at most 3 boxes all 6 orders are tried and the best kept.
+      const visible = [];
       pins.forEach((entry, i) => {
-        const [ax, ay] = anchors[i];
-        const el = entry.box.node();
+        const [ax, ay] = anchors[i], el = entry.box.node();
         if (ax < 0 || ay < 0 || ax > RW || ay > RH) { el.style.display = "none"; return; }
         el.style.display = "";
-        const w = el.offsetWidth, h = el.offsetHeight;
-        const cands = [
-          [ax + GAP, ay - h / 2], [ax - GAP - w, ay - h / 2], [ax - w / 2, ay - GAP - h], [ax - w / 2, ay + GAP],
-          [ax + GAP, ay - h - GAP / 2], [ax + GAP, ay + GAP / 2], [ax - GAP - w, ay - h - GAP / 2], [ax - GAP - w, ay + GAP / 2],
-        ];
-        let best = null;
-        cands.forEach(([x0, y0], ci) => {
-          const r = { x: Math.max(M, Math.min(RW - w - M, x0)), y: Math.max(M, Math.min(RH - h - M, y0)), w, h };
-          let score = ci * 0.01;
-          placed.forEach(b => { score += overlap(r, b) * 2; });
-          obstacles.forEach(b => { score += overlap(r, b) * b.weight; });
-          dots.forEach(([px, py]) => { if (px > r.x && px < r.x + w && py > r.y && py < r.y + h) score += 60; });
-          anchors.forEach(([px, py]) => {                // never cover a pinned city's dot
-            if (px > r.x - 4 && px < r.x + w + 4 && py > r.y - 4 && py < r.y + h + 4) score += 1e6;
-          });
-          if (!best || score < best.score) best = { ...r, score };
-        });
-        placed.push(best);
-        el.style.left = best.x + "px";
-        el.style.top = best.y + "px";
-        // leader line from the dot to the nearest point of the box
-        const ex = Math.max(best.x, Math.min(ax, best.x + w)), ey = Math.max(best.y, Math.min(ay, best.y + h));
-        lines.push([ax, ay, ex, ey]);
+        visible.push({ el, ax, ay, w: el.offsetWidth, h: el.offsetHeight });
       });
+      function placeAll(order) {
+        const placed = [], lines = [];
+        let total = 0;
+        order.forEach(v => {
+          const { ax, ay, w, h } = v;
+          const cands = [
+            [ax + GAP, ay - h / 2], [ax - GAP - w, ay - h / 2], [ax - w / 2, ay - GAP - h], [ax - w / 2, ay + GAP],
+            [ax + GAP, ay - h - GAP / 2], [ax + GAP, ay + GAP / 2], [ax - GAP - w, ay - h - GAP / 2], [ax - GAP - w, ay + GAP / 2],
+          ];
+          // fallback spots on a grid over the whole map, used when the 8 spots next to the city are taken
+          for (let gx = M; gx <= RW - w - M; gx += 40) for (let gy = M; gy <= RH - h - M; gy += 40) cands.push([gx, gy]);
+          let best = null;
+          cands.forEach(([x0, y0], ci) => {
+            const r = { x: Math.max(M, Math.min(RW - w - M, x0)), y: Math.max(M, Math.min(RH - h - M, y0)), w, h };
+            // prefer the 8 spots next to the city, then grid spots close to it
+            let score = ci < 8 ? ci * 0.01 : 50 + Math.hypot(r.x + w / 2 - ax, r.y + h / 2 - ay) * 6;
+            placed.forEach(b => { score += overlap(r, b) * 1000; });   // boxes must not overlap each other
+            obstacles.forEach(b => { score += overlap(r, b) * b.weight; });
+            dots.forEach(([px, py]) => { if (px > r.x && px < r.x + w && py > r.y && py < r.y + h) score += 8; });
+            // a connecting line must not run under another box, and this box must not cover earlier lines
+            const ex = Math.max(r.x, Math.min(ax, r.x + w)), ey = Math.max(r.y, Math.min(ay, r.y + h));
+            placed.forEach(b => { if (segmentHitsBox([ax, ay, ex, ey], b)) score += 1e5; });
+            lines.forEach(l => { if (segmentHitsBox(l, r)) score += 1e5; });
+            anchors.forEach(([px, py]) => {                // never cover a pinned city's dot
+              if (px > r.x - 4 && px < r.x + w + 4 && py > r.y - 4 && py < r.y + h + 4) score += 1e6;
+            });
+            if (!best || score < best.score) best = { ...r, score };
+          });
+          total += best.score;
+          placed.push(best);
+          v.pos = v.pos || new Map();
+          v.pos.set(order, best);
+          lines.push([ax, ay, Math.max(best.x, Math.min(ax, best.x + w)), Math.max(best.y, Math.min(ay, best.y + h))]);
+        });
+        return { total, lines };
+      }
+      const perms = a => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(p => [x, ...p])));
+      let bestLayout = null;
+      perms(visible).forEach(order => {
+        const res = placeAll(order);
+        if (!bestLayout || res.total < bestLayout.total) bestLayout = { ...res, order };
+      });
+      const lines = bestLayout ? bestLayout.lines : [];
+      if (bestLayout) bestLayout.order.forEach(v => {
+        const p = v.pos.get(bestLayout.order);
+        v.el.style.left = p.x + "px";
+        v.el.style.top = p.y + "px";
+      });
+      function segmentHitsBox([x1, y1, x2, y2], b) {
+        for (let t = 0.05; t < 0.96; t += 0.05) {
+          const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+          if (x > b.x + 1 && x < b.x + b.w - 1 && y > b.y + 1 && y < b.y + b.h - 1) return true;
+        }
+        return false;
+      }
       pinLines.attr("width", RW).attr("height", RH).selectAll("line").data(lines).join("line")
         .attr("x1", l => l[0]).attr("y1", l => l[1]).attr("x2", l => l[2]).attr("y2", l => l[3]);
     }

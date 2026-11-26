@@ -34,7 +34,10 @@ h3 { font-weight: 500; }
 .subtitle { margin-top: -0.4rem; color: var(--muted); font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
 /* Buttons and pills use the display font; numbers in charts and tables line up. */
 button, .pill, .site-header nav a { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.02em; }
-svg text, .legend, .map-tooltip, .pin-box, .effect-summary { font-variant-numeric: var(--nums); }
+.tick text, .thermo-axis text { font-variant-numeric: var(--nums); font-family: var(--font-body); }
+.legend { font-variant-numeric: lining-nums; }
+svg text { font-variant-numeric: lining-nums; }
+.map-tooltip, .pin-box, .effect-summary, .qz { font-variant-numeric: lining-nums; }
 .c-ols { color: var(--ols); }
 .c-iv { color: var(--iv); }
 .tip { font-size: 0.9rem; color: var(--muted); margin-top: -0.4rem; }
@@ -287,11 +290,11 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
 .pin-lines { position: absolute; inset: 0; overflow: visible; }
 .pin-lines line { stroke: #1d2330; stroke-width: 1.2; }
 .pin-box {
-  position: absolute; width: 210px; pointer-events: auto; background: #fff; border: 1px solid #1d2330;
+  position: absolute; width: 200px; pointer-events: auto; background: #fff; border: 1px solid #1d2330;
   border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); overflow: hidden;
   font-size: 0.8rem; line-height: 1.45;
 }
-.pin-photo img { display: block; width: 100%; height: auto; max-height: 130px; object-fit: cover; background: var(--bg-alt); }
+.pin-photo img { display: block; width: 100%; height: auto; max-height: 100px; object-fit: cover; background: var(--bg-alt); }
 .pin-body { padding: 0.45rem 0.6rem 0.5rem; }
 .pin-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1rem; padding-right: 1.4rem; }
 .pin-credit { display: block; margin-top: 0.25rem; font-size: 0.68rem; color: var(--muted); }
@@ -324,7 +327,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
 .thermo-axis line { stroke: #9aa3b2; }
 .thermo-axis text { font-size: 12px; fill: var(--muted); text-anchor: end; }
 .thermo-labels path { fill: none; stroke: #9aa3b2; stroke-width: 1; }
-.thermo-labels text { font-size: 15px; fill: var(--text); }
+.thermo-labels text { font-size: 15px; fill: var(--text); font-variant-numeric: lining-nums; }
 .thermo-labels .pred text { font-weight: 600; font-size: 17px; }
 .thermo-labels .ci text { fill: var(--muted); font-size: 13px; font-style: italic; }
 
