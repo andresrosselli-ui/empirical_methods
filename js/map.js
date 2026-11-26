@@ -1,5 +1,6 @@
 // Map of Russia drawn as SVG with d3 (no free zoom; preset views only).
 // Modes: "outcomes" (protests, VK), "characteristics" (city covariates), "instrument" (SPbSU student routes).
+// Hover a city for a tooltip; click (or tap) to pin up to 3 info boxes with a Wikipedia photo.
 // City data: data/cities.geojson, written by R/export_for_website.R.
 // Geography: data/geo/*.geojson, written by tools/build_geo.js.
 (function () {
@@ -75,8 +76,11 @@
   Promise.all([
     loadData("data/geo/russia.geojson"), loadData("data/geo/neighbours.geojson"),
     loadData("data/geo/lakes.geojson"), loadData("data/geo/rivers.geojson"),
-    loadData("data/cities.geojson"), loadData("data/tables/table1.json"),
-  ]).then(([russia, neighbours, lakes, rivers, cities, table1]) => {
+    loadData("data/cities.geojson"), loadData("data/tables/table1.json"), loadData("data/city_wiki.json"),
+  ]).then(([russia, neighbours, lakes, rivers, cities, table1, wiki]) => {
+    // English names and Wikipedia titles (data/city_wiki.json, built by tools/build_city_wiki.py)
+    const nameOf = p => (wiki[p.city] && wiki[p.city].name) || p.city;
+    const titleOf = p => wiki[p.city] && wiki[p.city].title;
     // Conic projection centred on Russia (central meridian 100°E, as on Russian national maps).
     const projection = d3.geoConicEqualArea().rotate([-100, 0]).parallels([52, 68])
       .fitExtent([[10, 10], [W - 10, H - 10]], russia);
@@ -201,16 +205,17 @@
       gCities.selectAll("circle").data(feats, d => d.properties.city + d.geometry.coordinates).join("circle")
         .attr("class", "city")
         .attr("transform", d => `translate(${xy(d)})`)
-        .on("mousemove", showTip).on("click", showTip).on("mouseleave", () => tooltip.style("opacity", 0))
+        .on("mousemove", showTip).on("mouseleave", () => tooltip.style("opacity", 0))
         .order()
         .transition().duration(400)
         .attr("fill", fill).attr("r", d => d.r / k);
+      markPinned();
+      pins.forEach(fillBox);
+      layoutPins();
     }
 
-    function showTip(event, d) {
-      const p = d.properties;
-      const [x, y] = d3.pointer(event, root.node());
-      const lines = mode === "instrument"
+    function infoLines(p) {
+      return mode === "instrument"
         ? [`Students at SPbSU — Durov's cohort: ${p.SPbSU2}, younger: ${p.SPbSU1}, older: ${p.SPbSU3}`,
            `VK users per capita: ${fmt.pct(p.vk_share)}`]
         : mode === "characteristics"
@@ -219,9 +224,188 @@
              `University: ${p.University_exists ? "yes" : "no"}`]
           : [`Population: ${fmt.int(p.pop * 1000)}`, `VK users per capita: ${fmt.pct(p.vk_share)}`,
              `Protest Dec 2011: ${p.dumprot ? "yes, ~" + fmt.int(p.n_ave) + " people" : "no"}`];
-      tooltip.html(`<strong>${p.city}</strong><br>${lines.join("<br>")}`)
+    }
+
+    function showTip(event, d) {
+      if (pins.some(pin => pin.d === d)) return;        // pinned box already shows this city
+      const p = d.properties;
+      const [x, y] = d3.pointer(event, root.node());
+      tooltip.html(`<strong>${nameOf(p)}</strong><br>${infoLines(p).join("<br>")}`)
         .style("left", Math.min(x + 14, root.node().clientWidth - 230) + "px").style("top", y - 10 + "px").style("opacity", 1);
     }
+
+    // ---------- pinned info boxes (click / tap a city; max 3) ----------
+    const MAX_PINS = 3;
+    const pins = [];                                     // [{ d, box }]
+    const pinLayer = root.append("div").attr("class", "pin-layer");
+    const pinLines = pinLayer.append("svg").attr("class", "pin-lines");
+    // On narrow maps (phones) the boxes do not fit next to their cities: they are docked in a row
+    // under the map instead, and numbered markers on the map show which box belongs to which city.
+    const DOCK_BELOW = 560;
+    const dock = document.createElement("div");
+    dock.className = "pin-dock";
+    root.node().insertAdjacentElement("afterend", dock);
+    const photoCache = new Map();                        // Wikipedia title -> Promise<{src, page} | null>
+
+    function photoFor(title) {
+      if (!title) return Promise.resolve(null);
+      if (!photoCache.has(title)) {
+        const url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g, "_"));
+        // Api-User-Agent: Wikimedia asks browser scripts to identify themselves (generic, no personal data).
+        photoCache.set(title, fetch(url, { headers: { "Api-User-Agent": "VK-protests-replication-site/1.0 (educational)" } })
+          .then(r => (r.ok ? r.json() : null))
+          .then(j => (j && j.thumbnail ? { src: j.thumbnail.source, page: j.content_urls && j.content_urls.desktop.page } : null))
+          .catch(() => null));                           // offline or blocked: box without a photo
+      }
+      return photoCache.get(title);
+    }
+
+    function fillBox(pin) {
+      const p = pin.d.properties;
+      pin.box.select(".pin-name").text(nameOf(p));
+      pin.box.select(".pin-info").html(infoLines(p).join("<br>"));
+    }
+
+    function pin(d) {
+      if (pins.some(x => x.d === d)) return;
+      if (pins.length >= MAX_PINS) clearPins();
+      tooltip.style("opacity", 0);
+      const box = pinLayer.append("div").attr("class", "pin-box");
+      box.append("button").attr("type", "button").attr("class", "pin-close").attr("aria-label", "Close").text("✕")
+        .on("click", ev => { ev.stopPropagation(); unpin(d); });
+      const photo = box.append("div").attr("class", "pin-photo").property("hidden", true);
+      const body = box.append("div").attr("class", "pin-body");
+      body.append("span").attr("class", "pin-num");
+      body.append("strong").attr("class", "pin-name");
+      body.append("div").attr("class", "pin-info");
+      const credit = body.append("a").attr("class", "pin-credit").attr("target", "_blank").attr("rel", "noopener")
+        .text("Photo: Wikipedia").property("hidden", true);
+      const entry = { d, box };
+      pins.push(entry);
+      fillBox(entry);
+      markPinned();
+      layoutPins();
+      photoFor(titleOf(d.properties)).then(ph => {
+        if (!ph || !pins.includes(entry)) return;
+        const img = photo.append("img").attr("alt", "Photo of " + nameOf(d.properties)).attr("src", ph.src);
+        img.on("load", () => { photo.property("hidden", false); credit.property("hidden", false); layoutPins(); })
+          .on("error", () => photo.remove());
+        if (ph.page) credit.attr("href", ph.page);
+      });
+    }
+    function unpin(d) {
+      const i = pins.findIndex(x => x.d === d);
+      if (i < 0) return;
+      pins[i].box.remove();
+      pins.splice(i, 1);
+      markPinned();
+      layoutPins();
+    }
+    function clearPins() {
+      pins.splice(0).forEach(x => x.box.remove());
+      markPinned();
+      layoutPins();
+    }
+    function markPinned() {
+      gCities.selectAll("circle.city").classed("pinned", d => pins.some(x => x.d === d));
+      gCities.selectAll("circle.pinned").raise();
+    }
+
+    // Place each box next to its city, avoiding other boxes, pinned cities and the map controls.
+    function layoutPins() {
+      const rootEl = root.node(), rr = rootEl.getBoundingClientRect();
+      const ctm = zoomLayer.node().getScreenCTM();
+      const RW = rootEl.clientWidth, RH = rootEl.clientHeight, M = 6, GAP = 16;
+      const toLocal = c => {
+        const [px, py] = projection(c);
+        return [ctm.a * px + ctm.c * py + ctm.e - rr.left, ctm.b * px + ctm.d * py + ctm.f - rr.top];
+      };
+      const anchors = pins.map(x => toLocal(x.d.geometry.coordinates));
+      // other visible cities: covering them is allowed but penalised, so boxes prefer empty areas
+      const dots = [];
+      gCities.selectAll("circle.city").each(function (d) {
+        const [x, y] = toLocal(d.geometry.coordinates);
+        if (x >= 0 && y >= 0 && x <= RW && y <= RH) dots.push([x, y]);
+      });
+      const obstacles = [...document.querySelectorAll("#map-stage .map-overlay")].map(o => {
+        const r = o.getBoundingClientRect();
+        return { x: r.left - rr.left, y: r.top - rr.top, w: r.width, h: r.height, weight: 0.5 };
+      });
+      const docked = RW < DOCK_BELOW;
+      dock.classList.toggle("active", docked && pins.length > 0);
+      pins.forEach((entry, i) => {
+        const el = entry.box.node(), target = docked ? dock : pinLayer.node();
+        if (el.parentNode !== target) target.appendChild(el);
+        entry.box.select(".pin-num").text(i + 1);
+      });
+      const markers = docked ? anchors.map(([x, y], i) => ({ x, y, n: i + 1 })).filter(m => m.x >= 0 && m.y >= 0 && m.x <= RW && m.y <= RH) : [];
+      pinLines.attr("width", RW).attr("height", RH).selectAll("g.pin-marker").data(markers).join(enter => {
+        const g = enter.append("g").attr("class", "pin-marker");
+        g.append("circle").attr("r", 8); g.append("text").attr("dy", "0.35em");
+        return g;
+      }).attr("transform", m => `translate(${m.x + 9},${m.y - 9})`).select("text").text(m => m.n);
+      if (docked) {
+        pins.forEach(x => { const el = x.box.node(); el.style.display = ""; el.style.left = el.style.top = ""; });
+        pinLines.selectAll("line").remove();
+        return;
+      }
+
+      const placed = [], lines = [];
+      const overlap = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+                                Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+      pins.forEach((entry, i) => {
+        const [ax, ay] = anchors[i];
+        const el = entry.box.node();
+        if (ax < 0 || ay < 0 || ax > RW || ay > RH) { el.style.display = "none"; return; }
+        el.style.display = "";
+        const w = el.offsetWidth, h = el.offsetHeight;
+        const cands = [
+          [ax + GAP, ay - h / 2], [ax - GAP - w, ay - h / 2], [ax - w / 2, ay - GAP - h], [ax - w / 2, ay + GAP],
+          [ax + GAP, ay - h - GAP / 2], [ax + GAP, ay + GAP / 2], [ax - GAP - w, ay - h - GAP / 2], [ax - GAP - w, ay + GAP / 2],
+        ];
+        let best = null;
+        cands.forEach(([x0, y0], ci) => {
+          const r = { x: Math.max(M, Math.min(RW - w - M, x0)), y: Math.max(M, Math.min(RH - h - M, y0)), w, h };
+          let score = ci * 0.01;
+          placed.forEach(b => { score += overlap(r, b) * 2; });
+          obstacles.forEach(b => { score += overlap(r, b) * b.weight; });
+          dots.forEach(([px, py]) => { if (px > r.x && px < r.x + w && py > r.y && py < r.y + h) score += 60; });
+          anchors.forEach(([px, py]) => {                // never cover a pinned city's dot
+            if (px > r.x - 4 && px < r.x + w + 4 && py > r.y - 4 && py < r.y + h + 4) score += 1e6;
+          });
+          if (!best || score < best.score) best = { ...r, score };
+        });
+        placed.push(best);
+        el.style.left = best.x + "px";
+        el.style.top = best.y + "px";
+        // leader line from the dot to the nearest point of the box
+        const ex = Math.max(best.x, Math.min(ax, best.x + w)), ey = Math.max(best.y, Math.min(ay, best.y + h));
+        lines.push([ax, ay, ex, ey]);
+      });
+      pinLines.attr("width", RW).attr("height", RH).selectAll("line").data(lines).join("line")
+        .attr("x1", l => l[0]).attr("y1", l => l[1]).attr("x2", l => l[2]).attr("y2", l => l[3]);
+    }
+
+    // Click / tap on the map: pin the nearest city if close enough, otherwise clear all pins.
+    let lastPointer = "mouse";
+    svg.on("pointerdown", ev => { lastPointer = ev.pointerType || "mouse"; });
+    svg.on("click", ev => {
+      const ctm = zoomLayer.node().getScreenCTM();
+      const touch = (ev.pointerType || lastPointer) === "touch";
+      let best = null;
+      gCities.selectAll("circle.city").each(function (d) {
+        const [px, py] = projection(d.geometry.coordinates);
+        const sx = ctm.a * px + ctm.c * py + ctm.e, sy = ctm.b * px + ctm.d * py + ctm.f;
+        const dist = Math.hypot(sx - ev.clientX, sy - ev.clientY);
+        const reach = touch ? 22 : Math.max(6, (d.r / k) * ctm.a + 3);
+        if (dist <= reach && (!best || dist < best.dist)) best = { d, dist };
+      });
+      if (best) pin(best.d); else clearPins();
+    });
+    // Re-place boxes whenever the map changes size (window resize, fullscreen, the phone dock appearing).
+    if ("ResizeObserver" in window) new ResizeObserver(() => layoutPins()).observe(root.node());
+    else window.addEventListener("resize", () => layoutPins());
+    document.addEventListener("fullscreenchange", () => requestAnimationFrame(() => requestAnimationFrame(layoutPins)));
 
     // ---------- preset zoom views ----------
     function zoomTo(view) {
@@ -238,6 +422,8 @@
         ty = H / 2 - k * (y0 + y1) / 2;
       }
       const t = d3.transition().duration(900).ease(d3.easeCubicInOut);
+      pinLayer.classed("moving", true);
+      t.on("end.pins", () => { layoutPins(); pinLayer.classed("moving", false); });
       zoomLayer.transition(t).attr("transform", `translate(${tx},${ty}) scale(${k})`);
       placeSymbols(t);
       document.querySelectorAll("#map-views button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
