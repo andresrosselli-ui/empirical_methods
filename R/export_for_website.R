@@ -103,7 +103,7 @@ lon_full_degrees <- c(
   "30401" = 158, "30402" = 158, "30535" = 158,                                               # Kamchatka
   "44401" = 150,                                                                             # Magadan
   "64401" = 142, "64415" = 142, "64420" = 141, "64425" = 142, "64430" = 143, "64440" = 142,  # Sakhalin
-  "76401" = 113, "76209501" = 115, "76221501" = 118, "76236501" = 108,                       # Zabaykalsky
+  "76401" = 113, "76209501" = 116, "76221501" = 118, "76236501" = 108,                       # Zabaykalsky
   "81401" = 107, "81420" = 109,                                                              # Buryatia
   "98401" = 129, "98227501" = 114,                                                           # Yakutia
   "99401" = 132                                                                              # Jewish AO
@@ -187,7 +187,7 @@ write_json(list(outcomes = effects), "data/effects.json", auto_unbox = TRUE, dig
 # --- 5. Bundle every data file into data/site_data.js ----------------------------------
 # Lets the site work when index.html is opened by double-clicking (no local server needed).
 bundle_files <- c(list.files("data/tables", pattern = "\\.json$", full.names = TRUE),
-                  "data/cities.geojson", "data/effects.json",
+                  "data/cities.geojson", "data/effects.json", "data/city_wiki.json",
                   list.files("data/geo", pattern = "\\.geojson$", full.names = TRUE))
 entries <- vapply(bundle_files, function(f) {
   paste0(toJSON(f, auto_unbox = TRUE), ":", paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n"))
