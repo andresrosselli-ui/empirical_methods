@@ -4,12 +4,15 @@
 // Geography: data/geo/*.geojson, written by tools/build_geo.js.
 (function () {
   const W = 1000, H = 560;
+  // Neutral base map so that only the data carries colour:
+  // red = protests, blue scale = city characteristics, orange = student routes, gold = excluded outliers.
   const C = {
-    sea: "#cfe3f5", green: "#dcebd0", tan: "#efe5c6", russia: "#ffffff",
-    border: "#b9c2b0", russiaBorder: "#8f99a8", river: "#6fa6d6",
-    grey: "#c9ced8", arc: "#d9622b",
+    sea: "#e4ecf2", green: "#ebe9e3", tan: "#ebe9e3", russia: "#fcfbf8",
+    border: "#d3cfc6", russiaBorder: "#9c978c", river: "#a8c3da",
+    grey: "#c3c6cc", arc: "#d9622b", protest: "#b8322a",
   };
-  const BLUE = ["#dbe7f6", "#a9c6ea", "#6f9fd8", "#3a73bf", "#1d4c94"];
+  const BLUE = ["#e2ecf5", "#b3cde3", "#7aa6cf", "#3f78b5", "#1c4a86"];
+  const OUTLIER_KEY = ' <span class="ring"></span> Moscow &amp; St Petersburg (outliers, not in sample)';
   const fmt = {
     pct: v => Math.round(v * 100) + "%",
     int: v => d3.format(",")(Math.round(v)),
@@ -42,7 +45,7 @@
   };
   const VIEWS = {
     all:     { label: "All Russia", box: null },
-    europe:  { label: "European Russia", box: [[27, 42], [60, 69]] },
+    europe:  { label: "Europe", box: [[27, 42], [60, 69]] },
     siberia: { label: "Urals & Siberia", box: [[58, 49], [112, 70]] },
     east:    { label: "Far East", box: [[110, 42], [163, 64]] },
   };
@@ -52,8 +55,8 @@
     [39.8, 43.6, 0.9], [41.2, 43.3, 1.1], [42.5, 43.2, 1.4], [43.9, 42.9, 1.2], [45.3, 42.6, 1], [46.7, 42.0, 0.9],
   ];
   const LANDMARKS = [
-    { name: "Moscow", lonlat: [37.62, 55.75], draw: kremlin },
-    { name: "St Petersburg", lonlat: [30.31, 59.94], draw: winterPalace },
+    { name: "Moscow", lonlat: [37.62, 55.75] },
+    { name: "St Petersburg", lonlat: [30.31, 59.94] },
   ];
   const SPB = [30.31, 59.94];
 
@@ -98,8 +101,9 @@
     const landmarks = gLand.selectAll("g").data(LANDMARKS).join("g");
     landmarks.each(function (l) {
       const g = d3.select(this).append("g").attr("class", "landmark-inner");
-      l.draw(g);
-      g.append("text").attr("class", "landmark-label").attr("y", 12).text(l.name);
+      g.append("circle").attr("class", "outlier-ring").attr("r", 6);
+      g.append("circle").attr("class", "outlier-core").attr("r", 2);
+      g.append("text").attr("class", "landmark-label").attr("y", -10).text(l.name);
     });
 
     const xy = d => projection(d.geometry.coordinates);
@@ -121,15 +125,15 @@
       const val = d => d.properties[varKey];
 
       if (spec.type === "binary") {
-        fill = d => (val(d) ? BLUE[4] : C.grey);
+        fill = d => (val(d) ? (mode === "outcomes" ? C.protest : BLUE[4]) : C.grey);
         radius = d => (val(d) ? 4 : 2.5);
         feats.sort((a, b) => val(a) - val(b));
         const n = feats.filter(val).length;
-        legend = `${dot(BLUE[4])} ${spec.names[0]} (${n} cities) ${dot(C.grey)} ${spec.names[1]} (${feats.length - n})`;
+        legend = `${dot(mode === "outcomes" ? C.protest : BLUE[4])} ${spec.names[0]} (${n} cities) ${dot(C.grey)} ${spec.names[1]} (${feats.length - n})`;
       } else if (spec.type === "count") {
         const max = d3.max(feats, val);
         const r = d3.scaleSqrt().domain([0, max]).range([0, 22]);
-        fill = d => (val(d) > 0 ? BLUE[3] : C.grey);
+        fill = d => (val(d) > 0 ? C.protest : C.grey);
         radius = d => (val(d) > 0 ? Math.max(2.5, r(val(d))) : 1.5);
         feats.sort((a, b) => val(b) - val(a));
         legend = `Circle area ∝ number of protesters (largest: ${fmt.int(max)}). Grey: no protest.`;
@@ -143,7 +147,7 @@
       }
       feats.forEach(d => { d.r = radius(d); });
       drawCities(feats, fill);
-      legendEl.innerHTML = `<strong>${spec.label}</strong> ` + legend;
+      legendEl.innerHTML = `<strong>${spec.label}</strong> ` + legend + OUTLIER_KEY;
       captionEl.innerHTML = mode === "characteristics"
         ? "Cities differ a lot. If these differences also drive both VK use and protests, a simple OLS comparison is biased. That is why the paper needs an instrument."
         : "";
@@ -186,7 +190,7 @@
 
       const total = d3.sum(senders, d => d.properties[key]);
       const fs = firstStage(table1, COHORTS[key].row);
-      legendEl.innerHTML = `${dot(C.arc)} ${senders.length} cities sent ${total} students to St Petersburg State University (line width ∝ students)`;
+      legendEl.innerHTML = `${dot(C.arc)} ${senders.length} cities sent ${total} students to St Petersburg State University (line width ∝ students)` + OUTLIER_KEY;
       captionEl.innerHTML = `<strong>${COHORTS[key].label}.</strong> Effect on log VK users (Table I, col. 8): <strong>${fs}</strong>. ` +
         (key === "SPbSU2"
           ? "VK's founder studied here; his fellow students from these towns were among VK's first users, so their home towns got a head start."
@@ -197,7 +201,7 @@
       gCities.selectAll("circle").data(feats, d => d.properties.city + d.geometry.coordinates).join("circle")
         .attr("class", "city")
         .attr("transform", d => `translate(${xy(d)})`)
-        .on("mousemove", showTip).on("mouseleave", () => tooltip.style("opacity", 0))
+        .on("mousemove", showTip).on("click", showTip).on("mouseleave", () => tooltip.style("opacity", 0))
         .order()
         .transition().duration(400)
         .attr("fill", fill).attr("r", d => d.r / k);
@@ -286,31 +290,18 @@
     return i < 0 ? "n/a" : `${table.body[i][8]} ${table.body[i + 1][8]}`;
   }
 
-  // ---------- landmark drawings (local coordinates, base at y = 0) ----------
-  function kremlin(g) {
-    let d = "M-17,0 V-7";
-    for (let x = -17; x < 17; x += 2.5) d += " h1.25 v-1.5 h1.25 v1.5";
-    d += " V0 Z";
-    g.append("path").attr("d", d).attr("class", "lm kremlin-wall");
-    [-15, 15].forEach(x => g.append("path").attr("class", "lm kremlin-wall")
-      .attr("d", `M${x - 2},-7 V-13 H${x + 2} V-7 M${x - 2.5},-13 L${x},-18 L${x + 2.5},-13 Z`));
-    g.append("path").attr("class", "lm kremlin-wall")
-      .attr("d", "M-3.5,-7 V-19 H3.5 V-7 M-2.5,-19 V-23 H2.5 V-19 M-2.5,-23 L0,-31 L2.5,-23 Z");
-    g.append("circle").attr("cy", -32.5).attr("r", 1.6).attr("fill", "#c8102e");
-  }
-  function winterPalace(g) {
-    g.append("rect").attr("class", "lm palace").attr("x", -20).attr("y", -11).attr("width", 40).attr("height", 11);
-    g.append("path").attr("class", "lm palace").attr("d", "M-5,-11 L0,-15 L5,-11");
-    let cols = "";
-    for (let x = -18; x <= 18; x += 3) cols += `M${x},-9 V-1 `;
-    g.append("path").attr("class", "lm palace-cols").attr("d", cols);
-    let statues = "";
-    for (let x = -18; x <= 18; x += 4) statues += `M${x},-11 V-13 `;
-    g.append("path").attr("class", "lm palace-cols").attr("d", statues);
-  }
   document.getElementById("map-fullscreen").addEventListener("click", () => {
     const stage = document.getElementById("map-stage");
     if (document.fullscreenElement) document.exitFullscreen();
     else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
+  });
+  const fsBtn = document.getElementById("map-fullscreen");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) { fsBtn.classList.add("hint"); obs.disconnect(); }
+    }, { threshold: 0.6 }).observe(document.getElementById("map-stage"));
+  }
+  document.addEventListener("fullscreenchange", () => {
+    fsBtn.textContent = document.fullscreenElement ? "✕ Exit full screen" : "⛶ Full screen";
   });
 })();

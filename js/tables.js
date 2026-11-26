@@ -17,13 +17,18 @@
     table.appendChild(el("caption", {}, spec.title || ""));
 
     const thead = el("thead");
+    const colClass = [];
     if (spec.header_groups) {
-      const tr = el("tr");
-      spec.header_groups.forEach(g => tr.appendChild(el("th", { colspan: g.span }, g.label)));
+      const tr = el("tr", { class: "groups" });
+      spec.header_groups.forEach(g => {
+        const cls = /^IV/.test(g.label) ? "grp-iv" : /^OLS/.test(g.label) ? "grp-ols" : "";
+        for (let i = 0; i < g.span; i++) colClass.push(cls);
+        tr.appendChild(el("th", cls ? { colspan: g.span, class: cls } : { colspan: g.span }, g.label));
+      });
       thead.appendChild(tr);
     }
     const trCols = el("tr");
-    spec.columns.forEach(c => trCols.appendChild(el("th", {}, c)));
+    spec.columns.forEach((c, i) => trCols.appendChild(el("th", colClass[i] ? { class: colClass[i] } : {}, c)));
     thead.appendChild(trCols);
     table.appendChild(thead);
 
@@ -40,6 +45,10 @@
 
     containerEl.replaceChildren(table);
     if (spec.notes) containerEl.appendChild(el("p", { class: "table-notes" }, "Notes: " + spec.notes));
+    containerEl.appendChild(el("p", { class: "table-notes" },
+      "Small differences from the published tables (in the third decimal of some standard errors, the p-values " +
+      "and the weak-IV confidence intervals) come from different small-sample corrections in R and Stata; " +
+      "the coefficients are identical."));
   }
 
   async function init() {
@@ -48,15 +57,26 @@
       const specs = await Promise.all(
         index.tables.map(t => loadData(BASE + t.file))
       );
+      // Tabs grouped by topic: Table I = first stage, Table II = protests, Table III = elections.
+      const GROUPS = [["First stage", /^Table I:/], ["Protests", /^Table II /], ["Elections", /^Table III/]];
+      const rows = {};
+      GROUPS.forEach(([label]) => {
+        const row = el("div", { class: "tab-group" });
+        row.appendChild(el("span", { class: "tab-group-label" }, label));
+        rows[label] = row;
+      });
       index.tables.forEach((t, i) => {
-        const btn = el("button", { type: "button" }, t.tab);
+        const group = (GROUPS.find(([, re]) => re.test(t.tab)) || GROUPS[0])[0];
+        const short = t.tab.replace(/^Table I+ ?[AB]?: /, "");
+        const btn = el("button", { type: "button", title: t.tab }, short);
         btn.addEventListener("click", () => {
           tabsEl.querySelectorAll("button").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           renderTable(specs[i]);
         });
-        tabsEl.appendChild(btn);
+        rows[group].appendChild(btn);
       });
+      Object.values(rows).forEach(r => { if (r.children.length > 1) tabsEl.appendChild(r); });
       tabsEl.querySelector("button")?.click();
     } catch (err) {
       containerEl.innerHTML =

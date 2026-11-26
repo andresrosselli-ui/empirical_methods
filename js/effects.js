@@ -3,8 +3,8 @@
 // the coefficient on log VK users for OLS and IV as controls are added step by step.
 (function () {
   const EST = {
-    ols: { label: "OLS", color: "#d0812a" },
-    iv:  { label: "IV",  color: "#2a5db0" },
+    ols: { label: "OLS", color: "#2a5db0" },
+    iv:  { label: "IV",  color: "#d9622b" },
   };
   const GREY = "#6b7280", FADE = "#e1e4e9";
   const z = 1.96;
@@ -18,16 +18,19 @@
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
         { key: "dumprot", tab: "Chance of a protest", render: renderCities },
+        { key: "logoldprot", tab: "Placebo: protesters 1987–92", render: renderCrowd, placebo: true },
+        { key: "dumoldprot", tab: "Placebo: chance of protest 1987–92", render: renderCities, placebo: true },
       ],
     }, byKey);
 
     makePanel(document.getElementById("ballot-panel"), {
+      timeline: true,
       outcomes: [
-        { key: "statusquo1_07", tab: "2007 · United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
-        { key: "statusquo1_08", tab: "2008 · Medvedev",      render: renderBallots, party: { name: "Medvedev", short: "DM", color: "#5b4a9e" } },
-        { key: "statusquo1_11", tab: "2011 · United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
-        { key: "statusquo1_12", tab: "2012 · Putin",         render: renderBallots, party: { name: "Putin", short: "VP", color: "#b23a48" } },
-        { key: "statusquo1_16", tab: "2016 · United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
+        { key: "statusquo1_07", year: 2007, kind: "Parliament", tab: "United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
+        { key: "statusquo1_08", year: 2008, kind: "President",  tab: "Medvedev",      render: renderBallots, party: { name: "Medvedev", short: "DM", color: "#5b4a9e" } },
+        { key: "statusquo1_11", year: 2011, kind: "Parliament", tab: "United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
+        { key: "statusquo1_12", year: 2012, kind: "President",  tab: "Putin",         render: renderBallots, party: { name: "Putin", short: "VP", color: "#b23a48" } },
+        { key: "statusquo1_16", year: 2016, kind: "Parliament", tab: "United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
       ],
     }, byKey);
   }).catch(err => {
@@ -43,11 +46,11 @@
     const steps = byKey[config.outcomes[0].key].specs.map(s => s.controls);
 
     el.innerHTML = `
-      <div class="pill-row outcome-tabs"></div>
+      <div class="${config.timeline ? "timeline" : "pill-row"} outcome-tabs"></div>
       <div class="effect-controls">
         <div class="control-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
         <div class="control-row">
-          <span class="control-label">Controls added (cumulative)</span>
+          <span class="control-label">Controls added (cumulative)<span class="step-now"></span></span>
           <div class="step-track" style="--n:${steps.length}">
             <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="${state.step}">
             <div class="step-ticks">${steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
@@ -61,7 +64,21 @@
       <div class="ladder"></div>`;
 
     const tabs = el.querySelector(".outcome-tabs");
-    config.outcomes.forEach((o, i) => tabs.appendChild(pill(o.tab, () => { state.outcome = i; update(true); })));
+    config.outcomes.forEach((o, i) => {
+      const select = () => { state.outcome = i; update(true); };
+      if (config.timeline) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tl-stop";
+        b.innerHTML = `<span class="tl-dot" style="--c:${o.party.color}"></span><span class="tl-year">${o.year}</span>` +
+          `<span class="tl-name">${o.tab}</span><span class="tl-kind">${o.kind}</span>`;
+        b.addEventListener("click", select);
+        tabs.appendChild(b);
+      } else {
+        const b = pill(o.tab, select);
+        if (o.placebo) b.classList.add("placebo");
+        tabs.appendChild(b);
+      }
+    });
     const estEl = el.querySelector(".est-toggle");
     Object.entries(EST).forEach(([k, e]) => {
       const b = pill(e.label, () => { state.est = k; update(); });
@@ -89,6 +106,7 @@
         t.classList.toggle("on", i <= state.step);
         t.classList.toggle("current", i === state.step);
       });
+      el.querySelector(".step-now").textContent = ": " + steps[state.step];
       el.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
       el.querySelector(".step-range").value = state.step;
 
@@ -130,9 +148,9 @@
   }
 
   // ------------------------------------------------------------------ crowd of protesters
-  function renderCrowd(viz, data, est, x) {
-    const PER = 10, MAX = 400;
+  function renderCrowd(viz, data, est, x, o) {
     const base0 = data.mean_protesters;                    // average protest size in protesting cities
+    const PER = Math.max(10, Math.ceil(base0 / 1000) * 10), MAX = 400;
     const mult = b => Math.pow(1 + x, b);                  // log-log: protesters scale by (1+x)^b
     const base = Math.round(base0 / PER);
     iconGrid(viz, {
@@ -141,14 +159,14 @@
     });
     const n = base0 * mult(est.b);
     const capped = base * mult(est.hi) > MAX ? ` (faded figures are capped at ${fmtInt(MAX * PER)})` : "";
-    return `Each figure = ${PER} people. An average protest had <strong>${fmtInt(base0)}</strong> people (grey).
+    return placeboNote(o) + `Each figure = ${PER} people. In cities that had a protest, the average protest had <strong>${fmtInt(base0)}</strong> people (grey).
       With ${Math.round(x * 100)}% more VK users, <strong style="color:${est.color}">${est.label}</strong> predicts
       <strong>≈ ${fmtInt(n)}</strong> protesters (${signedPct(mult(est.b) - 1)}).
       95% confidence interval: ${fmtInt(base0 * mult(est.lo))} to ${fmtInt(base0 * mult(est.hi))}; faded figures show the upper end${capped}.`;
   }
 
   // ------------------------------------------------------------------ 100 cities: chance of a protest
-  function renderCities(viz, data, est, x) {
+  function renderCities(viz, data, est, x, o) {
     const p0 = data.mean * 100;
     const d = b => b * Math.log(1 + x) * 100;             // percentage-point change in protest probability
     iconGrid(viz, {
@@ -157,7 +175,7 @@
       shape: '<path id="icon" d="M-9,9 V-2 L-4,-7 L1,-2 V-6 H4 V-4 L9,1 V9 Z"/>',
     });
     const p = clamp(p0 + d(est.b), 0, 100);
-    return `Out of 100 typical cities, <strong>${Math.round(p0)}</strong> had a protest (grey).
+    return placeboNote(o) + `Out of 100 typical cities, <strong>${Math.round(p0)}</strong> had a protest (grey).
       With ${Math.round(x * 100)}% more VK users, <strong style="color:${est.color}">${est.label}</strong> predicts
       <strong>${Math.round(p)}</strong> (${pp(d(est.b) / 100)}); 95% CI: ${Math.round(clamp(p0 + d(est.lo), 0, 100))} to ${Math.round(clamp(p0 + d(est.hi), 0, 100))}.
       Outlined houses: protests that would disappear.`;
@@ -274,6 +292,11 @@
     b.type = "button"; b.className = "pill"; b.textContent = label;
     b.addEventListener("click", onClick);
     return b;
+  }
+  function placeboNote(o) {
+    return o && o.placebo
+      ? `<span class="placebo-note"><strong>Placebo test.</strong> These protests (1987–1992) happened long before VK existed (2006), so VK use in 2011 should not predict them. An estimate close to zero supports the paper's design.</span> `
+      : "";
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function signedPct(v) { return (v >= 0 ? "+" : "−") + Math.abs(Math.round(v * 100)) + "%"; }

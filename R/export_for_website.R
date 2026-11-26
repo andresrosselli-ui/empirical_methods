@@ -160,7 +160,9 @@ effect_outcomes <- list(
   statusquo1_08 = list(label = "Medvedev, 2008",       weighted = TRUE),
   statusquo1_11 = list(label = "United Russia, 2011",  weighted = TRUE),
   statusquo1_12 = list(label = "Putin, 2012",          weighted = TRUE),
-  statusquo1_16 = list(label = "United Russia, 2016",  weighted = TRUE)
+  statusquo1_16 = list(label = "United Russia, 2016",  weighted = TRUE),
+  dumoldprot    = list(label = "Protest in the USSR, 1987-1992 (0/1)",     weighted = FALSE),
+  logoldprot    = list(label = "Log number of protesters, USSR 1987-1992", weighted = FALSE)
 )
 est <- function(m, type) list(b = unname(coef(m)["logvk"]), se = unname(cl_se(m, type)["logvk"]))
 effects <- lapply(names(effect_outcomes), function(y) {
@@ -175,7 +177,9 @@ effects <- lapply(names(effect_outcomes), function(y) {
     list(controls = l$label, iv = est(iv, "HC0"), ols = est(ols, "HC1"))
   })
   list(key = y, label = o$label, mean = mean(data[[y]]),
-       mean_protesters = if (y == "logprot") mean(data$n_ave[data$dumprot == 1]) else NULL,
+       mean_protesters = if (y == "logprot") mean(data$n_ave[data$dumprot == 1])
+                         else if (y == "logoldprot") mean(exp(data$logoldprot[data$dumoldprot == 1]) - 1)
+                         else NULL,
        specs = specs)
 })
 write_json(list(outcomes = effects), "data/effects.json", auto_unbox = TRUE, digits = 6, pretty = TRUE)
