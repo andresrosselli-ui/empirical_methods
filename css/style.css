@@ -11,8 +11,10 @@
   --iv: #d9622b;
   --gold: #c9a227;
   --protest: #b8322a;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  /* Lora: body text, tooltips, labels, chart text. Oswald: headings, buttons, quiz titles, medals, big numbers. */
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+  --font-display: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --nums: tabular-nums lining-nums;
 }
 
 * { box-sizing: border-box; }
@@ -26,10 +28,13 @@ body {
 }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 h1, h2, h3 { line-height: 1.2; }
-h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 h2 { font-size: 2.1rem; margin-top: 0; margin-bottom: 0.6rem; }
-h3 { font-weight: 700; }
-.subtitle { margin-top: -0.4rem; color: var(--muted); font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+h3 { font-weight: 500; }
+.subtitle { margin-top: -0.4rem; color: var(--muted); font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
+/* Buttons and pills use the display font; numbers in charts and tables line up. */
+button, .pill, .site-header nav a { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.02em; }
+svg text, .legend, .map-tooltip, .pin-box, .effect-summary { font-variant-numeric: var(--nums); }
 .c-ols { color: var(--ols); }
 .c-iv { color: var(--iv); }
 .tip { font-size: 0.9rem; color: var(--muted); margin-top: -0.4rem; }
@@ -44,7 +49,7 @@ code { background: var(--bg-alt); padding: 0.1em 0.35em; border-radius: 4px; fon
   border-bottom: 1px solid var(--border);
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 56px; }
-.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none; white-space: nowrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; white-space: nowrap; }
 .site-header nav { display: flex; gap: 1rem; overflow-x: auto; }
 .site-header nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
 .site-header nav a:hover { color: var(--accent); }
@@ -97,13 +102,13 @@ section.alt { background: var(--bg-alt); }
 .tab-group-label { width: 6.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .table-tabs button {
   border: 1px solid var(--border); background: #fff; color: var(--text);
-  padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.9rem;
+  padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; font-family: var(--font-display); font-weight: 500; font-size: 0.9rem;
 }
 .table-tabs button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .table-container { overflow-x: auto; }
 table.reg {
   border-collapse: collapse; margin: 0 auto; min-width: 60%;
-  font-variant-numeric: tabular-nums; font-size: 0.95rem;
+  font-variant-numeric: var(--nums); font-size: 0.95rem;
 }
 table.reg caption { caption-side: top; font-weight: 600; padding-bottom: 0.6rem; text-align: left; }
 table.reg th, table.reg td { padding: 0.25rem 0.7rem; text-align: center; }
@@ -134,12 +139,13 @@ table.reg thead tr.groups th.grp-ols { border-bottom: 3px solid var(--ols); }
 .pill {
   --pill: var(--accent);
   border: 1px solid var(--border); background: #fff; color: var(--text);
-  padding: 0.35rem 0.85rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: 0.88rem;
+  padding: 0.35rem 0.85rem; border-radius: 999px; cursor: pointer; font-family: var(--font-display); font-weight: 500; font-size: 0.88rem;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .pill:hover { border-color: var(--pill); }
 .pill.active { background: var(--pill); border-color: var(--pill); color: #fff; }
 .pill-row.small .pill { padding: 0.2rem 0.65rem; font-size: 0.8rem; }
+.pill { white-space: nowrap; }
 .control-label { font-size: 0.85rem; color: var(--muted); }
 
 /* ---------- OLS vs IV panels ---------- */
@@ -151,7 +157,7 @@ table.reg thead tr.groups th.grp-ols { border-bottom: 3px solid var(--ols); }
 }
 .step-ticks { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
 .step-tick {
-  background: none; border: 0; font: inherit; font-size: 0.8rem; line-height: 1.25;
+  background: none; border: 0; font-family: var(--font-body); font-weight: 400; letter-spacing: 0; font-size: 0.8rem; line-height: 1.25;
   color: #9aa3b2; text-align: center; cursor: pointer; padding: 0.2rem 0.25rem;
 }
 .step-tick.on { color: var(--text); }
@@ -168,13 +174,13 @@ table.reg thead tr.groups th.grp-ols { border-bottom: 3px solid var(--ols); }
 .timeline::before { content: ""; position: absolute; left: 2rem; right: 2rem; top: 11px; height: 2px; background: var(--border); }
 .tl-stop {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
-  background: none; border: 0; font: inherit; cursor: pointer; padding: 0 0.25rem; color: var(--muted);
+  background: none; border: 0; font-family: var(--font-body); font-weight: 400; letter-spacing: 0; cursor: pointer; padding: 0 0.25rem; color: var(--muted);
 }
 .tl-dot {
   width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--c);
   transition: transform 0.15s, background 0.15s;
 }
-.tl-year { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--text); margin-top: 0.2rem; }
+.tl-year { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--text); margin-top: 0.2rem; }
 .tl-name { font-size: 0.85rem; }
 .tl-kind { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9aa3b2; }
 .tl-stop:hover .tl-dot { transform: scale(1.15); }
@@ -191,7 +197,7 @@ table.reg thead tr.groups th.grp-ols { border-bottom: 3px solid var(--ols); }
 .ballots .box-lid { fill: #e7eaef; stroke: #8f99a8; stroke-width: 1.5; }
 .ballots .box-slot { fill: #3b4252; }
 .ballots .box-title { text-anchor: middle; font-size: 14px; font-weight: 600; fill: var(--text); }
-.ballots .box-share { text-anchor: middle; font-size: 18px; font-weight: 700; }
+.ballots .box-share { text-anchor: middle; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
 .ballots .badge circle { stroke: #fff; stroke-width: 3; }
 .ballots .badge-short { text-anchor: middle; fill: #fff; font-weight: 700; font-size: 13px; }
 #russia-map { position: relative; background: #fff; border-radius: var(--radius); border: 1px solid var(--border); }
@@ -205,6 +211,7 @@ table.reg thead tr.groups th.grp-ols { border-bottom: 3px solid var(--ols); }
 #russia-map .river { fill: none; stroke-width: 1.2; stroke-linejoin: round; }
 #russia-map .city { stroke: #fff; stroke-width: 0.5; fill-opacity: 0.85; cursor: pointer; }
 #russia-map .city:hover { stroke: #1d2330; stroke-width: 1.2; }
+#russia-map .city.pinned { stroke: #1d2330; stroke-width: 2.4; fill-opacity: 1; }
 #russia-map .outlier-ring { fill: none; stroke: var(--gold); stroke-width: 2.2; }
 #russia-map .outlier-core { fill: var(--gold); }
 #russia-map .landmark-label { font-size: 11px; font-weight: 600; text-anchor: middle; fill: #3b4252; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
@@ -234,11 +241,11 @@ figure img { width: 100%; border: 1px solid var(--border); border-radius: var(--
   display: flex; gap: 0.9rem; align-items: center; padding: 0.9rem 1.1rem; cursor: pointer; list-style: none; font-weight: 600;
 }
 .quiz summary::-webkit-details-marker { display: none; }
-.quiz summary::after { content: "Show answer"; margin-left: auto; font-size: 0.8rem; font-weight: 500; color: var(--accent); white-space: nowrap; }
+.quiz summary::after { content: "Show answer"; margin-left: auto; font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; color: var(--accent); white-space: nowrap; }
 .quiz details[open] summary::after { content: "Hide answer"; }
 .q-num {
   flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
-  background: var(--text); color: #fff; font-family: var(--font-display); font-weight: 800;
+  background: var(--text); color: #fff; font-family: var(--font-display); font-weight: 700;
 }
 .q-answer { padding: 0 1.1rem 1rem 4rem; color: var(--text); }
 .q-answer p { margin: 0; }
@@ -269,9 +276,97 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
 #russia-map { background: #e4ecf2; }
 #russia-map svg { max-height: calc(100vh - 110px); margin: 0 auto; }
 
-.map-stage:fullscreen { background: #e4ecf2; }
-.map-stage:fullscreen #russia-map { height: 100%; border: 0; border-radius: 0; }
+.map-stage:fullscreen { background: #e4ecf2; display: flex; flex-direction: column; }
+.map-stage:fullscreen #russia-map { flex: 1 1 auto; min-height: 0; border: 0; border-radius: 0; }
+.map-stage:fullscreen .pin-dock.active { flex: none; padding: 0.5rem; background: #fff; }
 .map-stage:fullscreen #russia-map svg { width: 100%; height: 100%; max-height: none; }
+
+/* ---------- pinned city boxes ---------- */
+.pin-layer { position: absolute; inset: 0; z-index: 7; pointer-events: none; transition: opacity 0.15s; }
+.pin-layer.moving { opacity: 0; }
+.pin-lines { position: absolute; inset: 0; overflow: visible; }
+.pin-lines line { stroke: #1d2330; stroke-width: 1.2; }
+.pin-box {
+  position: absolute; width: 210px; pointer-events: auto; background: #fff; border: 1px solid #1d2330;
+  border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); overflow: hidden;
+  font-size: 0.8rem; line-height: 1.45;
+}
+.pin-photo img { display: block; width: 100%; height: auto; max-height: 130px; object-fit: cover; background: var(--bg-alt); }
+.pin-body { padding: 0.45rem 0.6rem 0.5rem; }
+.pin-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1rem; padding-right: 1.4rem; }
+.pin-credit { display: block; margin-top: 0.25rem; font-size: 0.68rem; color: var(--muted); }
+.pin-credit[hidden], .pin-photo[hidden] { display: none; }
+.pin-num { display: none; }
+.pin-dock { display: none; }
+.pin-dock.active { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.5rem 0.1rem; }
+.pin-dock .pin-box { position: static; flex: 0 0 auto; }
+.pin-dock .pin-num {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; margin-right: 0.3rem;
+  background: #1d2330; color: #fff; font-family: var(--font-display); font-size: 0.7rem; vertical-align: 2px;
+}
+.pin-dock .pin-name { display: inline; }
+.pin-marker circle { fill: #1d2330; stroke: #fff; stroke-width: 1.5; }
+.pin-marker text { fill: #fff; font-family: var(--font-display); font-size: 11px; text-anchor: middle; }
+.pin-close {
+  position: absolute; top: 4px; right: 4px; z-index: 1; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.92); cursor: pointer;
+  font-size: 0.75rem; line-height: 1; padding: 0; color: var(--text);
+}
+.pin-close:hover { background: #1d2330; color: #fff; }
+
+/* ---------- thermometer ---------- */
+.effect-viz svg.thermo { max-height: 360px; }
+.thermo .tube { fill: #f4f5f7; }
+.thermo .tube-outline { fill: none; stroke: #8f99a8; stroke-width: 1.5; }
+.thermo .bulb { fill: #6b7280; stroke: #8f99a8; stroke-width: 1.5; }
+.thermo .seg.base { fill: #6b7280; }
+.thermo .seg.drop { fill: #fff; stroke-width: 2; stroke-dasharray: 5 4; }
+.thermo-axis line { stroke: #9aa3b2; }
+.thermo-axis text { font-size: 12px; fill: var(--muted); text-anchor: end; }
+.thermo-labels path { fill: none; stroke: #9aa3b2; stroke-width: 1; }
+.thermo-labels text { font-size: 15px; fill: var(--text); }
+.thermo-labels .pred text { font-weight: 600; font-size: 17px; }
+.thermo-labels .ci text { fill: var(--muted); font-size: 13px; font-style: italic; }
+
+/* ---------- quizzes (map + protests) ---------- */
+.qz { margin-top: 1.25rem; background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 1rem 1.25rem 1.1rem; }
+.qz:empty { display: none; }
+.qz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.qz-title { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.qz-progress { font-size: 0.85rem; color: var(--muted); }
+.qz-q { font-size: 1.05rem; margin: 0.6rem 0 0.5rem; }
+.qz-hint { font-size: 0.85rem; color: var(--muted); font-style: italic; margin: -0.2rem 0 0.6rem; }
+.qz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.qz-option, .qz-check, .qz-next {
+  border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 8px; cursor: pointer;
+  font-family: var(--font-display); font-weight: 500; font-size: 0.98rem; padding: 0.55rem 0.8rem; text-align: left;
+}
+.qz-option:hover:not(:disabled) { border-color: var(--accent); }
+.qz-option:disabled { cursor: default; opacity: 0.75; }
+.qz-option.right { background: #e5f4e8; border-color: #2f8a46; color: #1d5a2e; opacity: 1; }
+.qz-option.wrong { background: #fbe7e5; border-color: #b8322a; color: #8a241e; opacity: 1; }
+.qz-typed { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.qz-input { flex: 1 1 220px; min-width: 0; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; }
+.qz-input.right { border-color: #2f8a46; background: #e5f4e8; }
+.qz-input.wrong { border-color: #b8322a; background: #fbe7e5; }
+.qz-check { background: var(--text); color: #fff; border-color: var(--text); text-align: center; }
+.qz-check:disabled { opacity: 0.4; cursor: default; }
+.qz-feedback { margin: 0.75rem 0 0.5rem; font-size: 0.92rem; }
+.qz-feedback.right strong { color: #2f8a46; }
+.qz-feedback.wrong strong { color: #b8322a; }
+.qz-next { background: var(--accent); border-color: var(--accent); color: #fff; text-align: center; margin-top: 0.25rem; }
+.qz-result { display: flex; align-items: center; gap: 1rem; margin: 0.75rem 0; }
+.qz-medal {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: #fff;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15), 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+.qz-medal.gold { background: radial-gradient(circle at 35% 30%, #f3dc7a, #c9a227 70%); }
+.qz-medal.silver { background: radial-gradient(circle at 35% 30%, #eef0f3, #a7adb5 70%); }
+.qz-medal.bronze { background: radial-gradient(circle at 35% 30%, #e8b48a, #b0703a 70%); }
+.qz-medal.none { background: #e1e4e9; color: var(--muted); box-shadow: none; }
+.qz-score { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; }
+.qz-medal-name { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; color: var(--muted); }
 
 @media (max-width: 700px) {
   .hero h1 { font-size: 1.8rem; }
@@ -298,4 +393,12 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
   .tl-kind { display: none; }
   .q-answer { padding-left: 1.1rem; }
   .quiz summary::after { display: none; }
+  .qz-options { grid-template-columns: 1fr; }
+  .qz { padding: 0.9rem 0.9rem 1rem; }
+  .map-overlay.top-right { flex-wrap: wrap; max-width: none; }
+  .map-overlay.top-right .pill-row { flex: 1 1 auto; }
+  .pin-box { width: 150px; font-size: 0.7rem; line-height: 1.35; }
+  .pin-name { font-size: 0.88rem; }
+  .pin-body { padding: 0.35rem 0.5rem 0.4rem; }
+  .pin-photo img { max-height: 70px; }
 }
