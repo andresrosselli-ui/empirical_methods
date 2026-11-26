@@ -1,4 +1,5 @@
-// OLS vs IV visualisations: a crowd of protesters, 100 cities, and two ballot boxes.
+// OLS vs IV visualisations: a crowd of protesters, a protest-chance thermometer, and two ballot boxes.
+// Prediction formulas live in js/formulas.js (shared with the quizzes).
 // Estimates come from data/effects.json (written by R/export_for_website.R): for each outcome,
 // the coefficient on log VK users for OLS and IV as controls are added step by step.
 (function () {
@@ -8,8 +9,7 @@
   };
   const GREY = "#6b7280", FADE = "#e1e4e9";
   const z = 1.96;
-  const fmtInt = v => d3.format(",")(Math.round(v));
-  const pp = v => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + " pp";
+  const fmtInt = VK.fmtInt, pp = VK.pp;
 
   loadData("data/effects.json").then(data => {
     const byKey = Object.fromEntries(data.outcomes.map(o => [o.key, o]));
@@ -17,9 +17,9 @@
     makePanel(document.getElementById("crowd-panel"), {
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
-        { key: "dumprot", tab: "Chance of a protest", render: renderCities },
+        { key: "dumprot", tab: "Chance of a protest", render: renderThermometer },
         { key: "logoldprot", tab: "Placebo: protesters 1987–92", render: renderCrowd, placebo: true },
-        { key: "dumoldprot", tab: "Placebo: chance of protest 1987–92", render: renderCities, placebo: true },
+        { key: "dumoldprot", tab: "Placebo: chance of protest 1987–92", render: renderThermometer, placebo: true },
       ],
     }, byKey);
 
@@ -151,7 +151,7 @@
   function renderCrowd(viz, data, est, x, o) {
     const base0 = data.mean_protesters;                    // average protest size in protesting cities
     const PER = Math.max(10, Math.ceil(base0 / 1000) * 10), MAX = 400;
-    const mult = b => Math.pow(1 + x, b);                  // log-log: protesters scale by (1+x)^b
+    const mult = b => VK.protesters(1, b, x);              // log-log: protesters scale by (1+x)^b
     const base = Math.round(base0 / PER);
     iconGrid(viz, {
       base, point: base * mult(est.b), hi: base * mult(est.hi), max: MAX, cols: 40, w: 16, h: 24, color: est.color,
@@ -165,26 +165,81 @@
       95% confidence interval: ${fmtInt(base0 * mult(est.lo))} to ${fmtInt(base0 * mult(est.hi))}; faded figures show the upper end${capped}.`;
   }
 
-  // ------------------------------------------------------------------ 100 cities: chance of a protest
-  function renderCities(viz, data, est, x, o) {
+  // ------------------------------------------------------------------ thermometer: chance of a protest
+  // Grey = share of cities with a protest today; estimator colour = predicted increase;
+  // faded = up to the upper end of the 95% CI; dashed outline = predicted decrease.
+  function renderThermometer(viz, data, est, x, o) {
     const p0 = data.mean * 100;
-    const d = b => b * Math.log(1 + x) * 100;             // percentage-point change in protest probability
-    iconGrid(viz, {
-      base: Math.round(p0), point: Math.round(p0 + d(est.b)), hi: Math.round(p0 + d(est.hi)),
-      max: 100, cols: 20, w: 30, h: 30, color: est.color,
-      shape: '<path id="icon" d="M-9,9 V-2 L-4,-7 L1,-2 V-6 H4 V-4 L9,1 V9 Z"/>',
+    const d = b => VK.protestChange(b, x);                 // percentage-point change in protest probability
+    const p = clamp(p0 + d(est.b), 0, 100), hi = clamp(p0 + d(est.hi), 0, 100), lo = clamp(p0 + d(est.lo), 0, 100);
+    const W = 400, H = 360, TX = 70, TW = 44, TOP = 18, BOT = 292, BULB = 30;
+    const y = d3.scaleLinear().domain([0, 100]).range([BOT, TOP]);
+    const t = d3.transition().duration(650).ease(d3.easeCubicInOut);
+
+    let svg = viz.select("svg.thermo");
+    if (svg.empty()) {
+      svg = viz.append("svg").attr("class", "thermo").attr("viewBox", `0 0 ${W} ${H}`)
+        .attr("role", "img").attr("aria-label", "Thermometer of the share of cities with a protest");
+      const clipId = "thermo-clip-" + Math.random().toString(36).slice(2, 8);
+      svg.append("clipPath").attr("id", clipId).append("rect")
+        .attr("x", TX).attr("y", TOP).attr("width", TW).attr("height", BOT - TOP + 6).attr("rx", TW / 2);
+      svg.append("rect").attr("class", "tube").attr("x", TX).attr("y", TOP).attr("width", TW).attr("height", BOT - TOP + 6).attr("rx", TW / 2);
+      const fill = svg.append("g").attr("clip-path", `url(#${clipId})`);
+      ["base", "added", "ci", "drop"].forEach(c => fill.append("rect").attr("class", "seg " + c).attr("x", TX).attr("width", TW).attr("y", BOT).attr("height", 0));
+      svg.append("circle").attr("class", "bulb").attr("cx", TX + TW / 2).attr("cy", BOT + BULB - 2).attr("r", BULB);
+      svg.append("rect").attr("class", "tube-outline").attr("x", TX).attr("y", TOP).attr("width", TW).attr("height", BOT - TOP + 6).attr("rx", TW / 2);
+      const axis = svg.append("g").attr("class", "thermo-axis");
+      [0, 25, 50, 75, 100].forEach(v => {
+        axis.append("line").attr("x1", TX - 12).attr("x2", TX - 4).attr("y1", y(v)).attr("y2", y(v));
+        axis.append("text").attr("x", TX - 16).attr("y", y(v)).attr("dy", "0.35em").text(v + "%");
+      });
+      svg.append("g").attr("class", "thermo-labels");
+    }
+    const top = Math.max(p, p0);
+    const segs = {
+      base:  [0, Math.min(p0, p)],
+      added: [p0, Math.max(p0, p)],
+      ci:    [top, Math.max(top, hi)],
+      drop:  [Math.min(p, p0), p < p0 ? p0 : Math.min(p, p0)],
+    };
+    Object.entries(segs).forEach(([k, [a, b]]) => {
+      svg.select(".seg." + k).transition(t).attr("y", y(b)).attr("height", Math.max(0, y(a) - y(b)));
     });
-    const p = clamp(p0 + d(est.b), 0, 100);
-    return placeboNote(o) + `Out of 100 typical cities, <strong>${Math.round(p0)}</strong> had a protest (grey).
+    svg.select(".seg.added").attr("fill", est.color);
+    svg.select(".seg.ci").attr("fill", hexFade(est.color));
+    svg.select(".seg.drop").attr("stroke", est.color);
+
+    // Labels to the right, pushed apart so they never overlap.
+    const labels = [
+      { key: "now", v: p0, text: `Now: ${Math.round(p0)}%`, cls: "now" },
+      { key: "pred", v: p, text: `${est.label} prediction: ${Math.round(p)}%`, cls: "pred", color: est.color },
+      { key: "hi", v: hi, text: `95% CI upper end: ${Math.round(hi)}%`, cls: "ci" },
+    ].filter(l => l.key !== "hi" || Math.round(hi) > Math.round(Math.max(p, p0)));
+    labels.forEach(l => { l.y = y(l.v); });
+    labels.sort((a, b) => b.y - a.y);
+    for (let i = 1; i < labels.length; i++) labels[i].y = Math.min(labels[i].y, labels[i - 1].y - 22);
+    const LX = TX + TW + 30;
+    svg.select(".thermo-labels").selectAll("g.lab").data(labels, l => l.key).join(enter => {
+      const g = enter.append("g").attr("class", "lab").attr("transform", `translate(0,${BOT})`);
+      g.append("path"); g.append("text").attr("x", LX + 6).attr("dy", "0.35em");
+      return g;
+    }).each(function (l) {
+      const g = d3.select(this).attr("class", "lab " + l.cls);
+      g.transition(t).attr("transform", "translate(0,0)");
+      g.select("path").transition(t).attr("d", `M${TX + TW + 4},${y(l.v)} L${LX - 10},${y(l.v)} L${LX},${l.y}`);
+      g.select("text").attr("fill", l.color || null).text(l.text).transition(t).attr("y", l.y);
+    });
+
+    return placeboNote(o) + `Grey: <strong>${Math.round(p0)}%</strong> of cities had a protest.
       With ${Math.round(x * 100)}% more VK users, <strong style="color:${est.color}">${est.label}</strong> predicts
-      <strong>${Math.round(p)}</strong> (${pp(d(est.b) / 100)}); 95% CI: ${Math.round(clamp(p0 + d(est.lo), 0, 100))} to ${Math.round(clamp(p0 + d(est.hi), 0, 100))}.
-      Outlined houses: protests that would disappear.`;
+      <strong>${Math.round(p)}%</strong> (${pp(d(est.b) / 100)}); 95% CI: ${Math.round(lo)}% to ${Math.round(hi)}%.
+      Faded: upper end of the confidence interval. A dashed outline means the prediction goes down.`;
   }
 
   // ------------------------------------------------------------------ ballot boxes
   function renderBallots(viz, data, est, x, o) {
     const s0 = data.mean;
-    const delta = b => b * Math.log(1 + x);                // change in vote share (0-1 scale)
+    const delta = b => VK.voteChange(b, x);                // change in vote share (0-1 scale)
     const s1 = clamp(s0 + delta(est.b), 0, 1), s1hi = clamp(s0 + delta(est.hi), 0, 1);
     const boxes = [
       { title: "Average city", share: s0, hi: s0 },
