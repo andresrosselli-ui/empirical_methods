@@ -133,7 +133,8 @@
       { key: "old", label: "Protest 1987–92", val: c => c.dumoldprot, fmt: v => (v ? "Yes" : "–"), w: 100 },
     ];
     const byKey = Object.fromEntries(COLS.map(c => [c.key, c]));
-    const st = { order: COLS.filter(c => c.on).map(c => c.key), sort: "vk", desc: true, page: 0, query: "", per: 10 };
+    const initial = () => ({ order: COLS.filter(c => c.on).map(c => c.key), sort: "vk", desc: true, page: 0, query: "", per: 10 });
+    const st = initial();
     const widths = Object.fromEntries(COLS.map(c => [c.key, c.w]));
 
     root.innerHTML = `
@@ -142,6 +143,7 @@
         <label class="ct-sort">Sort by <select></select></label>
         <button type="button" class="pill ct-dir" title="Change sort direction"></button>
         <details class="ct-cols"><summary class="pill">Columns</summary><div class="ct-menu"></div></details>
+        <button type="button" class="pill ct-reset" title="Restore the default sorting, search, page and columns">Reset table</button>
         <span class="ct-legend"><span class="sb"><i style="background:${RED}"></i><i style="background:${GREY}"></i></span> protest / none
           <span class="sb"><i style="background:${GREY}"></i><i style="background:${ORANGE}"></i></span> student from Durov's cohort / none</span>
       </div>
@@ -158,6 +160,14 @@
     q(".ct-dir").addEventListener("click", () => { st.desc = !st.desc; st.page = 0; render(); });
     q(".ct-search input").addEventListener("input", e => { st.query = e.target.value; st.page = 0; render(); });
     q(".ct-prev").addEventListener("click", () => { st.page--; render(); });
+    // Reset: default sort, empty search, page 1, default columns in their default order and widths
+    q(".ct-reset").addEventListener("click", () => {
+      Object.assign(st, initial());
+      COLS.forEach(c => { widths[c.key] = c.w; });
+      q(".ct-search input").value = "";
+      q(".ct-cols").open = false;
+      buildMenu(); render();
+    });
     q(".ct-next").addEventListener("click", () => { st.page++; render(); });
     q(".ct-page").addEventListener("change", e => { st.page = (+e.target.value || 1) - 1; render(); });
 

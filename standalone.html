@@ -509,6 +509,21 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
 .ct-page { width: 56px; text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+/* ---------- appendix (regression tables, collapsed) ---------- */
+.appendix { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
+.appendix > summary {
+  display: flex; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; cursor: pointer; list-style: none;
+}
+.appendix > summary::-webkit-details-marker { display: none; }
+.appendix-title { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; }
+.appendix-title::before { content: ""; display: inline-block; margin-right: 0.6rem; vertical-align: 0.2em; border-style: solid; border-width: 0.32em 0 0.32em 0.5em; border-color: transparent transparent transparent var(--muted); transition: transform 0.2s; }
+.appendix[open] .appendix-title::before { transform: rotate(90deg); }
+.appendix-hint { margin-left: auto; font-family: var(--font-display); font-size: 0.9rem; color: var(--accent); }
+.appendix[open] .appendix-hint { visibility: hidden; }
+.appendix-body { padding: 0 1.25rem 1.25rem; }
+.design-row { margin: 0 0 0.5rem; }
+.design-row[hidden] { display: none; }
+
 </style>
 </head>
 <body>
@@ -524,11 +539,9 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
       <a href="#first-stage">Instrument</a>
       <a href="#crowd">Protests</a>
       <a href="#ballots">Elections</a>
-      <a href="#results">Numbers</a>
-      <a href="#figures">Figures</a>
       <a href="#evaluation">Trust</a>
       <a href="#extension">Extension</a>
-      <a href="#quiz">Quiz</a>
+      <a href="#results">Appendix</a>
     </nav>
   </div>
 </header>
@@ -556,8 +569,8 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
           <p>Does social media make it easier for people to organise protests, or do protest-minded people simply use more social media?</p>
         </div>
         <div class="summary-item">
-          <span class="summary-label">The trick</span>
-          <p>VK started in 2006 among the classmates of its founder, Pavel Durov, at St Petersburg State University. Their home towns got VK earlier, by luck. Comparing towns that happened to send students in Durov's years with towns that sent students a few years earlier or later works like a natural experiment.</p>
+          <span class="summary-label">Identification strategy</span>
+          <p>VK was launched in 2006 by Pavel Durov, then a student at St Petersburg State University, and spread first among his fellow students. Their home cities therefore received VK earlier, for reasons unrelated to local politics. The authors use the number of students from each city in Durov's cohort, controlling for the cohorts just before and after, as an instrument for VK penetration.</p>
         </div>
         <div class="summary-item">
           <span class="summary-label">The finding</span>
@@ -610,7 +623,7 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
         <div class="map-overlay bottom-left"><div id="map-legend" class="legend"></div></div>
       </div>
       <p id="map-caption" class="map-caption"></p>
-      <div class="qz" id="map-quiz"></div>
+      <!-- Quiz questions for the map go here: <div class="qz" id="map-quiz"></div> (engine: js/quiz.js) -->
     </div>
   </section>
 
@@ -669,7 +682,7 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
           more likely and protests <strong>19% larger</strong>. The simple comparison finds a much smaller effect.
           For protests that happened before VK existed, the effect is close to zero, as it should be.</p>
       </div>
-      <div class="qz" id="protest-quiz"></div>
+      <!-- Quiz questions for the protest charts go here: <div class="qz" id="protest-quiz"></div> (engine: js/quiz.js) -->
     </div>
   </section>
 
@@ -685,34 +698,6 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
         <p>No. VK did not lower support for the government; the natural experiment even suggests a small increase,
           for example about <strong>+2.4 percentage points</strong> for United Russia in 2011 per 10% more VK users.
           So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================== TABLES -->
-  <section id="results" class="alt">
-    <div class="wrap">
-      <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
-        experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
-      <div class="table-tabs" id="table-tabs"></div>
-      <div id="table-container" class="table-container"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================== FIGURES -->
-  <section id="figures">
-    <div class="wrap">
-      <h2>Seeing the data</h2>
-      <p>[Figures: PNG/SVG files go in <code>assets/figures/</code>.]</p>
-      <div class="figure-grid">
-        <figure>
-          <div class="placeholder">Figure 1 placeholder<br><small>assets/figures/figure1.png</small></div>
-          <figcaption><strong>Figure 1.</strong> [Caption: what is plotted.]</figcaption>
-        </figure>
-        <figure>
-          <div class="placeholder">Figure 2 placeholder<br><small>assets/figures/figure2.png</small></div>
-          <figcaption><strong>Figure 2.</strong> [Caption.]</figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -736,31 +721,18 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
     </div>
   </section>
 
-  <!-- ===================================================== QUIZ -->
-  <section id="quiz" class="alt">
+  <!-- ===================================================== APPENDIX: REGRESSION TABLES -->
+  <section id="results" class="alt">
     <div class="wrap">
-      <h2>Test yourself</h2>
-      <p>Three exam-style questions on the paper, getting progressively harder. Try to answer before you open the solution.</p>
-      <!--
-        Possible directions (write the questions and answers in your own words):
-        1. Why do the authors control for the older and younger SPbSU cohorts? What would go wrong without them?
-        2. Name a plausible violation of the exclusion restriction and sign the bias using the omitted variable bias formula.
-        3. The IV estimate (0.47) is about eight times the OLS estimate (0.06). Give two reasons why.
-      -->
-      <div class="quiz">
-        <details>
-          <summary><span class="q-num">1</span><span class="q-text">[Question 1: warm-up]</span></summary>
-          <div class="q-answer"><p>[Answer.]</p></div>
-        </details>
-        <details>
-          <summary><span class="q-num">2</span><span class="q-text">[Question 2: applying the course]</span></summary>
-          <div class="q-answer"><p>[Answer.]</p></div>
-        </details>
-        <details>
-          <summary><span class="q-num">3</span><span class="q-text">[Question 3: challenging an assumption]</span></summary>
-          <div class="q-answer"><p>[Answer.]</p></div>
-        </details>
-      </div>
+      <details class="appendix" id="appendix">
+        <summary><span class="appendix-title">Appendix: regression tables</span><span class="appendix-hint">Show tables</span></summary>
+        <div class="appendix-body">
+      <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
+        experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
+      <div class="table-tabs" id="table-tabs"></div>
+      <div id="table-container" class="table-container"></div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -4432,6 +4404,16 @@ window.VK = {
   init();
 })();
 
+// The tables sit in a collapsed appendix; the "Appendix" menu link (or #results in the address) opens it.
+(function () {
+  const details = document.getElementById("appendix");
+  if (!details) return;
+  const open = () => { details.open = true; };
+  document.querySelectorAll('a[href="#results"]').forEach(a => a.addEventListener("click", open));
+  if (location.hash === "#results") open();
+  window.addEventListener("hashchange", () => { if (location.hash === "#results") open(); });
+})();
+
 </script>
 <script>
 // Map of Russia drawn as SVG with d3 (no free zoom; preset views only).
@@ -4966,6 +4948,19 @@ window.VK = {
     iv:  { label: "IV",  color: "#d9622b" },
   };
   const GREY = "#6b7280", FADE = "#e1e4e9";
+  // Crowd figure designs (toggle above the crowd). Drawn in currentColor so one colour attribute styles all.
+  const DESIGNS = {
+    silhouette: { label: "Silhouettes",
+      shape: '<g fill="currentColor"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>' },
+    stick: { label: "Stick figures",
+      shape: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+             '<circle cy="-7" r="2.6" fill="currentColor" stroke="none"/><path d="M0,-4.2 L0,3 M-4.5,-1 L0,-2.6 L4.5,-1 M-3.8,9.5 L0,3 L3.8,9.5"/></g>' },
+    marcher: { label: "Marchers with flags",
+      shape: '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+             '<circle cx="-1.5" cy="-5.5" r="2.2"/><path d="M-1.5,-3.3 L-2,3 M-2,3 L-5,9.5 M-2,3 L1.5,6 L1,9.5 M-1.8,-1.8 L-4.8,1.5 M-1.6,-2 L2.8,-5"/>' +
+             '<path d="M3,-11.5 L3,2"/><path d="M3,-11.5 Q5.5,-12.8 8,-11.5 L8,-7.5 Q5.5,-8.8 3,-7.5"/></g>' },
+  };
+  let crowdDesign = "silhouette";
   const z = 1.96;
   const fmtInt = VK.fmtInt, pp = VK.pp;
 
@@ -4974,6 +4969,7 @@ window.VK = {
     const types = cityTypes(cities);
 
     makePanel(document.getElementById("crowd-panel"), {
+      crowdDesigns: true,                  // toggle between figure designs for the crowd
       slopes: true,                        // OLS and IV on one slope chart
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
@@ -5022,6 +5018,7 @@ window.VK = {
         <div class="control-row"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
           <input type="range" class="x-range" min="10" max="100" step="10" value="${state.x * 100}"></div>
       </div>
+      ${config.crowdDesigns ? '<div class="pill-row small design-row" hidden><span class="control-label">Figures:</span></div>' : ""}
       <div class="effect-viz"></div>
       <p class="effect-summary"></p>
       ${config.slopes ? '<div class="slopes"></div>' : ""}
@@ -5063,6 +5060,11 @@ window.VK = {
       compute: (st, type) => outcomeSlopes(config.outcomes[state.outcome], byKey[config.outcomes[state.outcome].key], type, st),
     }) : null;
     const viz = d3.select(el.querySelector(".effect-viz"));
+    const designRow = el.querySelector(".design-row");
+    if (designRow) Object.entries(DESIGNS).forEach(([k, d]) => {
+      const b = pill(d.label, () => { crowdDesign = k; update(); }, k);
+      designRow.appendChild(b);
+    });
     const ladder = d3.select(el.querySelector(".ladder"));
     let lastOutcome = -1;
 
@@ -5083,6 +5085,10 @@ window.VK = {
       ctl.querySelector(".step-range").value = state.step;
 
       if (lastOutcome !== state.outcome) { viz.selectAll("*").remove(); lastOutcome = state.outcome; }
+      if (designRow) {
+        designRow.hidden = o.render !== renderCrowd;
+        designRow.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.id === crowdDesign));
+      }
       el.querySelector(".effect-summary").innerHTML = o.render(viz, data, est, state.x, o);
       drawLadder(ladder, data, state, steps, (step, estKey) => { state.step = step; state.est = estKey; update(); });
       if (slopes) slopes.draw();
@@ -5249,6 +5255,7 @@ window.VK = {
 
   // ------------------------------------------------------------------ icon grid shared by crowd & cities
   // Icons [0, base) = before; up to `point` = with more VK users; up to `hi` = faded (95% CI upper bound).
+  // The crowd grows from left to right and shrinks from right to left (figures are in reading order).
   function iconGrid(viz, { base, point, hi, max, cols, w, h, shape, color }) {
     point = clamp(point, 0, max); hi = clamp(Math.max(hi, point), 0, max);
     const n = Math.max(base, hi);
@@ -5256,25 +5263,30 @@ window.VK = {
     let svg = viz.select("svg.icons");
     if (svg.empty()) {
       svg = viz.append("svg").attr("class", "icons");
-      svg.append("defs").html(shape);
+      svg.append("defs").append("g").attr("id", "crowd-icon");
     }
+    if (svg.property("_shape") !== shape) { svg.select("#crowd-icon").html(shape); svg.property("_shape", shape); }
     svg.attr("viewBox", `0 0 ${cols * w} ${Math.max(rows, 4) * h}`);
-    const kind = i => (i < Math.min(base, point) ? "base" : i < point ? "added" : i < base ? "removed" : "ci");
-    const fill = { base: GREY, added: color, removed: "none", ci: FADE };
+    const prevN = svg.property("_n") || 0, prevPoint = svg.property("_point") ?? Math.round(point);
+    const P = Math.round(point), growing = P >= prevPoint;
+    svg.property("_n", n).property("_point", P);
+    const kind = i => (i < Math.min(base, P) ? "base" : i < P ? "added" : i < base ? "removed" : "ci");
+    const col = { base: GREY, added: color, removed: "#c9ced8", ci: FADE };
+    const at = (i, sc) => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(${sc})`;
+    const STEP = 4;   // ms between neighbouring figures
 
     svg.selectAll("use").data(d3.range(n), d => d).join(
-      enter => enter.append("use").attr("href", "#icon")
-        .attr("transform", i => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(0)`)
-        .call(e => e.transition("grow").duration(450).delay(i => Math.max(0, i - base) * 3)
-          .attr("transform", i => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(1)`)),
+      enter => enter.append("use").attr("href", "#crowd-icon").attr("transform", i => at(i, 0))
+        .attr("color", i => col[kind(i)])
+        .call(e => e.transition("grow").duration(350).delay(i => Math.max(0, i - prevN) * STEP).attr("transform", i => at(i, 1))),
       update => update,
-      exit => exit.transition("grow").duration(300)
-        .attr("transform", i => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(0)`).remove()
+      exit => exit.transition("grow").duration(250).delay(i => Math.max(0, prevN - 1 - i) * STEP)
+        .attr("transform", i => at(i, 0)).remove()
     )
-      .attr("stroke", i => (kind(i) === "removed" ? GREY : "none"))
-      .attr("stroke-dasharray", i => (kind(i) === "removed" ? "2 2" : null))
-      .transition("colour").duration(450)
-      .attr("fill", i => fill[kind(i)]);
+      .attr("opacity", i => (kind(i) === "removed" ? 0.5 : 1))
+      .transition("colour").duration(350)
+      .delay(i => Math.max(0, growing ? i - prevPoint : prevPoint - i) * STEP)
+      .attr("color", i => col[kind(i)]);
   }
 
   // ------------------------------------------------------------------ crowd of protesters
@@ -5285,7 +5297,7 @@ window.VK = {
     const base = Math.round(base0 / PER);
     iconGrid(viz, {
       base, point: base * mult(est.b), hi: base * mult(est.hi), max: MAX, cols: 40, w: 16, h: 24, color: est.color,
-      shape: '<g id="icon"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>',
+      shape: DESIGNS[crowdDesign].shape,
     });
     const n = base0 * mult(est.b);
     const capped = base * mult(est.hi) > MAX ? ` (faded figures are capped at ${fmtInt(MAX * PER)})` : "";
@@ -5639,7 +5651,8 @@ window.VK = {
       { key: "old", label: "Protest 1987–92", val: c => c.dumoldprot, fmt: v => (v ? "Yes" : "–"), w: 100 },
     ];
     const byKey = Object.fromEntries(COLS.map(c => [c.key, c]));
-    const st = { order: COLS.filter(c => c.on).map(c => c.key), sort: "vk", desc: true, page: 0, query: "", per: 10 };
+    const initial = () => ({ order: COLS.filter(c => c.on).map(c => c.key), sort: "vk", desc: true, page: 0, query: "", per: 10 });
+    const st = initial();
     const widths = Object.fromEntries(COLS.map(c => [c.key, c.w]));
 
     root.innerHTML = `
@@ -5648,6 +5661,7 @@ window.VK = {
         <label class="ct-sort">Sort by <select></select></label>
         <button type="button" class="pill ct-dir" title="Change sort direction"></button>
         <details class="ct-cols"><summary class="pill">Columns</summary><div class="ct-menu"></div></details>
+        <button type="button" class="pill ct-reset" title="Restore the default sorting, search, page and columns">Reset table</button>
         <span class="ct-legend"><span class="sb"><i style="background:${RED}"></i><i style="background:${GREY}"></i></span> protest / none
           <span class="sb"><i style="background:${GREY}"></i><i style="background:${ORANGE}"></i></span> student from Durov's cohort / none</span>
       </div>
@@ -5664,6 +5678,14 @@ window.VK = {
     q(".ct-dir").addEventListener("click", () => { st.desc = !st.desc; st.page = 0; render(); });
     q(".ct-search input").addEventListener("input", e => { st.query = e.target.value; st.page = 0; render(); });
     q(".ct-prev").addEventListener("click", () => { st.page--; render(); });
+    // Reset: default sort, empty search, page 1, default columns in their default order and widths
+    q(".ct-reset").addEventListener("click", () => {
+      Object.assign(st, initial());
+      COLS.forEach(c => { widths[c.key] = c.w; });
+      q(".ct-search input").value = "";
+      q(".ct-cols").open = false;
+      buildMenu(); render();
+    });
     q(".ct-next").addEventListener("click", () => { st.page++; render(); });
     q(".ct-page").addEventListener("change", e => { st.page = (+e.target.value || 1) - 1; render(); });
 

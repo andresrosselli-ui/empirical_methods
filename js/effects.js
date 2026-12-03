@@ -8,6 +8,19 @@
     iv:  { label: "IV",  color: "#d9622b" },
   };
   const GREY = "#6b7280", FADE = "#e1e4e9";
+  // Crowd figure designs (toggle above the crowd). Drawn in currentColor so one colour attribute styles all.
+  const DESIGNS = {
+    silhouette: { label: "Silhouettes",
+      shape: '<g fill="currentColor"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>' },
+    stick: { label: "Stick figures",
+      shape: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+             '<circle cy="-7" r="2.6" fill="currentColor" stroke="none"/><path d="M0,-4.2 L0,3 M-4.5,-1 L0,-2.6 L4.5,-1 M-3.8,9.5 L0,3 L3.8,9.5"/></g>' },
+    marcher: { label: "Marchers with flags",
+      shape: '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+             '<circle cx="-1.5" cy="-5.5" r="2.2"/><path d="M-1.5,-3.3 L-2,3 M-2,3 L-5,9.5 M-2,3 L1.5,6 L1,9.5 M-1.8,-1.8 L-4.8,1.5 M-1.6,-2 L2.8,-5"/>' +
+             '<path d="M3,-11.5 L3,2"/><path d="M3,-11.5 Q5.5,-12.8 8,-11.5 L8,-7.5 Q5.5,-8.8 3,-7.5"/></g>' },
+  };
+  let crowdDesign = "silhouette";
   const z = 1.96;
   const fmtInt = VK.fmtInt, pp = VK.pp;
 
@@ -16,6 +29,7 @@
     const types = cityTypes(cities);
 
     makePanel(document.getElementById("crowd-panel"), {
+      crowdDesigns: true,                  // toggle between figure designs for the crowd
       slopes: true,                        // OLS and IV on one slope chart
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
@@ -64,6 +78,7 @@
         <div class="control-row"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
           <input type="range" class="x-range" min="10" max="100" step="10" value="${state.x * 100}"></div>
       </div>
+      ${config.crowdDesigns ? '<div class="pill-row small design-row" hidden><span class="control-label">Figures:</span></div>' : ""}
       <div class="effect-viz"></div>
       <p class="effect-summary"></p>
       ${config.slopes ? '<div class="slopes"></div>' : ""}
@@ -105,6 +120,11 @@
       compute: (st, type) => outcomeSlopes(config.outcomes[state.outcome], byKey[config.outcomes[state.outcome].key], type, st),
     }) : null;
     const viz = d3.select(el.querySelector(".effect-viz"));
+    const designRow = el.querySelector(".design-row");
+    if (designRow) Object.entries(DESIGNS).forEach(([k, d]) => {
+      const b = pill(d.label, () => { crowdDesign = k; update(); }, k);
+      designRow.appendChild(b);
+    });
     const ladder = d3.select(el.querySelector(".ladder"));
     let lastOutcome = -1;
 
@@ -125,6 +145,10 @@
       ctl.querySelector(".step-range").value = state.step;
 
       if (lastOutcome !== state.outcome) { viz.selectAll("*").remove(); lastOutcome = state.outcome; }
+      if (designRow) {
+        designRow.hidden = o.render !== renderCrowd;
+        designRow.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.id === crowdDesign));
+      }
       el.querySelector(".effect-summary").innerHTML = o.render(viz, data, est, state.x, o);
       drawLadder(ladder, data, state, steps, (step, estKey) => { state.step = step; state.est = estKey; update(); });
       if (slopes) slopes.draw();
@@ -291,6 +315,7 @@
 
   // ------------------------------------------------------------------ icon grid shared by crowd & cities
   // Icons [0, base) = before; up to `point` = with more VK users; up to `hi` = faded (95% CI upper bound).
+  // The crowd grows from left to right and shrinks from right to left (figures are in reading order).
   function iconGrid(viz, { base, point, hi, max, cols, w, h, shape, color }) {
     point = clamp(point, 0, max); hi = clamp(Math.max(hi, point), 0, max);
     const n = Math.max(base, hi);
@@ -298,25 +323,30 @@
     let svg = viz.select("svg.icons");
     if (svg.empty()) {
       svg = viz.append("svg").attr("class", "icons");
-      svg.append("defs").html(shape);
+      svg.append("defs").append("g").attr("id", "crowd-icon");
     }
+    if (svg.property("_shape") !== shape) { svg.select("#crowd-icon").html(shape); svg.property("_shape", shape); }
     svg.attr("viewBox", `0 0 ${cols * w} ${Math.max(rows, 4) * h}`);
-    const kind = i => (i < Math.min(base, point) ? "base" : i < point ? "added" : i < base ? "removed" : "ci");
-    const fill = { base: GREY, added: color, removed: "none", ci: FADE };
+    const prevN = svg.property("_n") || 0, prevPoint = svg.property("_point") ?? Math.round(point);
+    const P = Math.round(point), growing = P >= prevPoint;
+    svg.property("_n", n).property("_point", P);
+    const kind = i => (i < Math.min(base, P) ? "base" : i < P ? "added" : i < base ? "removed" : "ci");
+    const col = { base: GREY, added: color, removed: "#c9ced8", ci: FADE };
+    const at = (i, sc) => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(${sc})`;
+    const STEP = 4;   // ms between neighbouring figures
 
     svg.selectAll("use").data(d3.range(n), d => d).join(
-      enter => enter.append("use").attr("href", "#icon")
-        .attr("transform", i => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(0)`)
-        .call(e => e.transition("grow").duration(450).delay(i => Math.max(0, i - base) * 3)
-          .attr("transform", i => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(1)`)),
+      enter => enter.append("use").attr("href", "#crowd-icon").attr("transform", i => at(i, 0))
+        .attr("color", i => col[kind(i)])
+        .call(e => e.transition("grow").duration(350).delay(i => Math.max(0, i - prevN) * STEP).attr("transform", i => at(i, 1))),
       update => update,
-      exit => exit.transition("grow").duration(300)
-        .attr("transform", i => `translate(${(i % cols) * w + w / 2},${Math.floor(i / cols) * h + h / 2}) scale(0)`).remove()
+      exit => exit.transition("grow").duration(250).delay(i => Math.max(0, prevN - 1 - i) * STEP)
+        .attr("transform", i => at(i, 0)).remove()
     )
-      .attr("stroke", i => (kind(i) === "removed" ? GREY : "none"))
-      .attr("stroke-dasharray", i => (kind(i) === "removed" ? "2 2" : null))
-      .transition("colour").duration(450)
-      .attr("fill", i => fill[kind(i)]);
+      .attr("opacity", i => (kind(i) === "removed" ? 0.5 : 1))
+      .transition("colour").duration(350)
+      .delay(i => Math.max(0, growing ? i - prevPoint : prevPoint - i) * STEP)
+      .attr("color", i => col[kind(i)]);
   }
 
   // ------------------------------------------------------------------ crowd of protesters
@@ -327,7 +357,7 @@
     const base = Math.round(base0 / PER);
     iconGrid(viz, {
       base, point: base * mult(est.b), hi: base * mult(est.hi), max: MAX, cols: 40, w: 16, h: 24, color: est.color,
-      shape: '<g id="icon"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>',
+      shape: DESIGNS[crowdDesign].shape,
     });
     const n = base0 * mult(est.b);
     const capped = base * mult(est.hi) > MAX ? ` (faded figures are capped at ${fmtInt(MAX * PER)})` : "";

@@ -84,3 +84,13 @@
 
   init();
 })();
+
+// The tables sit in a collapsed appendix; the "Appendix" menu link (or #results in the address) opens it.
+(function () {
+  const details = document.getElementById("appendix");
+  if (!details) return;
+  const open = () => { details.open = true; };
+  document.querySelectorAll('a[href="#results"]').forEach(a => a.addEventListener("click", open));
+  if (location.hash === "#results") open();
+  window.addEventListener("hashchange", () => { if (location.hash === "#results") open(); });
+})();

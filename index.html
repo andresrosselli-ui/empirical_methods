@@ -28,11 +28,9 @@
       <a href="#first-stage">Instrument</a>
       <a href="#crowd">Protests</a>
       <a href="#ballots">Elections</a>
-      <a href="#results">Numbers</a>
-      <a href="#figures">Figures</a>
       <a href="#evaluation">Trust</a>
       <a href="#extension">Extension</a>
-      <a href="#quiz">Quiz</a>
+      <a href="#results">Appendix</a>
     </nav>
   </div>
 </header>
@@ -60,8 +58,8 @@
           <p>Does social media make it easier for people to organise protests, or do protest-minded people simply use more social media?</p>
         </div>
         <div class="summary-item">
-          <span class="summary-label">The trick</span>
-          <p>VK started in 2006 among the classmates of its founder, Pavel Durov, at St Petersburg State University. Their home towns got VK earlier, by luck. Comparing towns that happened to send students in Durov's years with towns that sent students a few years earlier or later works like a natural experiment.</p>
+          <span class="summary-label">Identification strategy</span>
+          <p>VK was launched in 2006 by Pavel Durov, then a student at St Petersburg State University, and spread first among his fellow students. Their home cities therefore received VK earlier, for reasons unrelated to local politics. The authors use the number of students from each city in Durov's cohort, controlling for the cohorts just before and after, as an instrument for VK penetration.</p>
         </div>
         <div class="summary-item">
           <span class="summary-label">The finding</span>
@@ -114,7 +112,7 @@
         <div class="map-overlay bottom-left"><div id="map-legend" class="legend"></div></div>
       </div>
       <p id="map-caption" class="map-caption"></p>
-      <div class="qz" id="map-quiz"></div>
+      <!-- Quiz questions for the map go here: <div class="qz" id="map-quiz"></div> (engine: js/quiz.js) -->
     </div>
   </section>
 
@@ -173,7 +171,7 @@
           more likely and protests <strong>19% larger</strong>. The simple comparison finds a much smaller effect.
           For protests that happened before VK existed, the effect is close to zero, as it should be.</p>
       </div>
-      <div class="qz" id="protest-quiz"></div>
+      <!-- Quiz questions for the protest charts go here: <div class="qz" id="protest-quiz"></div> (engine: js/quiz.js) -->
     </div>
   </section>
 
@@ -189,34 +187,6 @@
         <p>No. VK did not lower support for the government; the natural experiment even suggests a small increase,
           for example about <strong>+2.4 percentage points</strong> for United Russia in 2011 per 10% more VK users.
           So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================== TABLES -->
-  <section id="results" class="alt">
-    <div class="wrap">
-      <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
-        experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
-      <div class="table-tabs" id="table-tabs"></div>
-      <div id="table-container" class="table-container"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================== FIGURES -->
-  <section id="figures">
-    <div class="wrap">
-      <h2>Seeing the data</h2>
-      <p>[Figures: PNG/SVG files go in <code>assets/figures/</code>.]</p>
-      <div class="figure-grid">
-        <figure>
-          <div class="placeholder">Figure 1 placeholder<br><small>assets/figures/figure1.png</small></div>
-          <figcaption><strong>Figure 1.</strong> [Caption: what is plotted.]</figcaption>
-        </figure>
-        <figure>
-          <div class="placeholder">Figure 2 placeholder<br><small>assets/figures/figure2.png</small></div>
-          <figcaption><strong>Figure 2.</strong> [Caption.]</figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -240,31 +210,18 @@
     </div>
   </section>
 
-  <!-- ===================================================== QUIZ -->
-  <section id="quiz" class="alt">
+  <!-- ===================================================== APPENDIX: REGRESSION TABLES -->
+  <section id="results" class="alt">
     <div class="wrap">
-      <h2>Test yourself</h2>
-      <p>Three exam-style questions on the paper, getting progressively harder. Try to answer before you open the solution.</p>
-      <!--
-        Possible directions (write the questions and answers in your own words):
-        1. Why do the authors control for the older and younger SPbSU cohorts? What would go wrong without them?
-        2. Name a plausible violation of the exclusion restriction and sign the bias using the omitted variable bias formula.
-        3. The IV estimate (0.47) is about eight times the OLS estimate (0.06). Give two reasons why.
-      -->
-      <div class="quiz">
-        <details>
-          <summary><span class="q-num">1</span><span class="q-text">[Question 1: warm-up]</span></summary>
-          <div class="q-answer"><p>[Answer.]</p></div>
-        </details>
-        <details>
-          <summary><span class="q-num">2</span><span class="q-text">[Question 2: applying the course]</span></summary>
-          <div class="q-answer"><p>[Answer.]</p></div>
-        </details>
-        <details>
-          <summary><span class="q-num">3</span><span class="q-text">[Question 3: challenging an assumption]</span></summary>
-          <div class="q-answer"><p>[Answer.]</p></div>
-        </details>
-      </div>
+      <details class="appendix" id="appendix">
+        <summary><span class="appendix-title">Appendix: regression tables</span><span class="appendix-hint">Show tables</span></summary>
+        <div class="appendix-body">
+      <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
+        experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
+      <div class="table-tabs" id="table-tabs"></div>
+      <div id="table-container" class="table-container"></div>
+        </div>
+      </details>
     </div>
   </section>
 
