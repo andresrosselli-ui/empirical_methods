@@ -50,11 +50,6 @@
     siberia: { label: "Urals & Siberia", box: [[58, 49], [112, 70]] },
     east:    { label: "Far East", box: [[110, 42], [163, 64]] },
   };
-  const MOUNTAINS = [ // [lon, lat, size]
-    [58.8, 51.9, 0.8], [59.4, 53.2, 1], [58.9, 54.6, 0.9], [59.5, 56.0, 1.1], [59.1, 57.4, 0.9], [59.5, 58.8, 1],
-    [59.2, 60.2, 1.2], [59.6, 61.6, 1], [60.1, 63.0, 1.2], [60.8, 64.4, 1], [62.3, 65.9, 1.1], [64.6, 67.4, 0.9],
-    [39.8, 43.6, 0.9], [41.2, 43.3, 1.1], [42.5, 43.2, 1.4], [43.9, 42.9, 1.2], [45.3, 42.6, 1], [46.7, 42.0, 0.9],
-  ];
   const LANDMARKS = [
     { name: "Moscow", lonlat: [37.62, 55.75] },
     { name: "St Petersburg", lonlat: [30.31, 59.94] },
@@ -95,9 +90,6 @@
     zoomLayer.append("g").selectAll("path").data(rivers.features).join("path")
       .attr("class", "river").attr("d", path).attr("stroke", C.river);
 
-    const hills = zoomLayer.append("g").selectAll("g").data(MOUNTAINS).join("g").attr("class", "peak");
-    hills.append("path").attr("d", "M-6,3 L-0.5,-9 L0.5,-9 L6,3 Z").attr("fill", "#a3a9b1");
-    hills.append("path").attr("d", "M-2.6,-3.6 L-0.5,-9 L0.5,-9 L2.6,-3.6 L1.2,-4.6 L0,-3.4 L-1.2,-4.6 Z").attr("fill", "#fff");
 
     const gArcs = zoomLayer.append("g");
     const gCities = zoomLayer.append("g");
@@ -115,7 +107,6 @@
     // ---------- symbols keep their screen size when zooming ----------
     function placeSymbols(t) {
       const sel = s => (t ? s.transition(t) : s);
-      sel(hills).attr("transform", d => `translate(${projection(d)}) scale(${1.45 * d[2] / Math.sqrt(k)})`);
       sel(landmarks).attr("transform", d => `translate(${projection(d.lonlat)}) scale(${1 / Math.sqrt(k)})`);
       sel(gCities.selectAll("circle")).attr("r", d => d.r / k);
     }
