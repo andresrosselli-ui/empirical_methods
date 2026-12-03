@@ -15,6 +15,7 @@
     const byKey = Object.fromEntries(data.outcomes.map(o => [o.key, o]));
 
     makePanel(document.getElementById("crowd-panel"), {
+      slopes: true,                        // side-by-side OLS vs IV slope charts above the ladder
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
         { key: "dumprot", tab: "Chance of a protest", render: renderThermometer },
@@ -61,9 +62,11 @@
       </div>
       <div class="effect-viz"></div>
       <p class="effect-summary"></p>
+      ${config.slopes ? slopesTemplate(steps) : ""}
       <div class="ladder"></div>`;
 
     const tabs = el.querySelector(".outcome-tabs");
+    const ctl = el.querySelector(".effect-controls");
     config.outcomes.forEach((o, i) => {
       const select = () => { state.outcome = i; update(true); };
       if (config.timeline) {
@@ -86,10 +89,11 @@
       b.style.setProperty("--pill", e.color);
       estEl.appendChild(b);
     });
-    el.querySelector(".step-range").addEventListener("input", e => { state.step = +e.target.value; update(); });
-    el.querySelector(".x-range").addEventListener("input", e => { state.x = e.target.value / 100; update(); });
-    el.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { state.step = +t.dataset.i; update(); }));
+    ctl.querySelector(".step-range").addEventListener("input", e => { state.step = +e.target.value; update(); });
+    ctl.querySelector(".x-range").addEventListener("input", e => { state.x = e.target.value / 100; update(); });
+    ctl.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { state.step = +t.dataset.i; update(); }));
 
+    const slopes = config.slopes ? makeSlopes(el.querySelector(".slopes"), steps, () => config.outcomes[state.outcome], byKey) : null;
     const viz = d3.select(el.querySelector(".effect-viz"));
     const ladder = d3.select(el.querySelector(".ladder"));
     let lastOutcome = -1;
@@ -102,19 +106,130 @@
 
       tabs.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.outcome));
       estEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.est === state.est));
-      el.querySelectorAll(".step-tick").forEach((t, i) => {
+      ctl.querySelectorAll(".step-tick").forEach((t, i) => {
         t.classList.toggle("on", i <= state.step);
         t.classList.toggle("current", i === state.step);
       });
-      el.querySelector(".step-now").textContent = ": " + steps[state.step];
-      el.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
-      el.querySelector(".step-range").value = state.step;
+      ctl.querySelector(".step-now").textContent = ": " + steps[state.step];
+      ctl.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
+      ctl.querySelector(".step-range").value = state.step;
 
       if (lastOutcome !== state.outcome) { viz.selectAll("*").remove(); lastOutcome = state.outcome; }
       el.querySelector(".effect-summary").innerHTML = o.render(viz, data, est, state.x, o);
       drawLadder(ladder, data, state, steps, (step, estKey) => { state.step = step; state.est = estKey; update(); });
+      if (slopes) slopes.draw();
     }
     update();
+  }
+
+  // ------------------------------------------------------------------ OLS vs IV slope charts
+  // Left point: today (the average city); right point: VK users higher by x. Two charts side by side
+  // (OLS | IV, same scale), then both lines in one chart. Own sliders for x and the control step.
+  function slopesTemplate(steps) {
+    return `
+      <div class="slopes">
+        <h3 class="slopes-title">Side by side: OLS vs IV</h3>
+        <div class="slopes-controls">
+          <div class="control-row">
+            <span class="control-label">Controls added (cumulative)</span>
+            <div class="step-track" style="--n:${steps.length}">
+              <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="4" aria-label="Controls">
+              <div class="step-ticks">${steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
+            </div>
+          </div>
+          <div class="control-row"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
+            <input type="range" class="x-range" min="10" max="100" step="10" value="50" aria-label="Increase in VK users"></div>
+        </div>
+        <div class="slopes-pair"><div class="slope-chart" data-est="ols"></div><div class="slope-chart" data-est="iv"></div></div>
+        <div class="slope-chart both"></div>
+        <p class="slopes-note">Both lines start from the same average city. The steeper the line, the larger the estimated effect of VK.</p>
+      </div>`;
+  }
+
+  function makeSlopes(root, steps, currentOutcome, byKey) {
+    const st = { step: 4, x: 0.5 };
+    const range = root.querySelector(".step-range"), xr = root.querySelector(".x-range");
+    range.addEventListener("input", () => { st.step = +range.value; draw(); });
+    xr.addEventListener("input", () => { st.x = xr.value / 100; draw(); });
+    root.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { st.step = +t.dataset.i; draw(); }));
+    const pair = [...root.querySelectorAll(".slopes-pair .slope-chart")].map(n => d3.select(n));
+    const both = d3.select(root.querySelector(".slope-chart.both"));
+
+    function model(o, data) {
+      // the same formulas and rounding as the crowd and the thermometer above
+      if (o.render === renderCrowd) {
+        const base = data.mean_protesters;
+        return { base, at: (b, x) => VK.protesters(base, b, x), fmt: v => fmtInt(v), unit: "protesters",
+                 baseLabel: "average protest" };
+      }
+      const base = data.mean * 100;
+      return { base, at: (b, x) => clamp(base + VK.protestChange(b, x), 0, 100), fmt: v => Math.round(v) + "%",
+               unit: "chance of a protest", baseLabel: "cities with a protest" };
+    }
+
+    function draw() {
+      const o = currentOutcome(), data = byKey[o.key], m = model(o, data);
+      root.querySelectorAll(".step-tick").forEach((t, i) => { t.classList.toggle("on", i <= st.step); t.classList.toggle("current", i === st.step); });
+      range.value = st.step;
+      root.querySelector(".x-label").textContent = Math.round(st.x * 100) + "%";
+      // fixed scale per outcome (all control steps, both estimators, 10-100%), so moving a slider moves the lines
+      const vals = [m.base];
+      data.specs.forEach(sp => ["ols", "iv"].forEach(k => [0.1, 1].forEach(x => vals.push(m.at(sp[k].b, x)))));
+      const lo = Math.min(0, d3.min(vals)), hi = d3.max(vals) * 1.08;
+      const lines = ["ols", "iv"].map(k => {
+        const sp = data.specs[st.step][k];
+        return { k, label: EST[k].label, color: EST[k].color, v: m.at(sp.b, st.x),
+                 ci: [m.at(sp.b - z * sp.se, st.x), m.at(sp.b + z * sp.se, st.x)] };
+      });
+      pair.forEach(c => slopeChart(c, [lines.find(l => l.k === c.attr("data-est"))], m, st, [lo, hi], false));
+      slopeChart(both, lines, m, st, [lo, hi], true);
+    }
+    return { draw };
+  }
+
+  function slopeChart(container, lines, m, st, domain, combined) {
+    const W = combined ? 720 : 360, H = 300, X0 = combined ? 190 : 80, X1 = combined ? 430 : 200, T = 34, B = 258;
+    const y = d3.scaleLinear().domain(domain).range([B, T]);
+    const t = d3.transition().duration(600).ease(d3.easeCubicInOut);
+    let svg = container.select("svg");
+    if (svg.empty()) {
+      svg = container.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img");
+      svg.append("text").attr("class", "sl-title").attr("x", combined ? X0 - 70 : 10).attr("y", 16);
+      [X0, X1].forEach(x => svg.append("line").attr("class", "sl-axis").attr("x1", x).attr("x2", x).attr("y1", T - 8).attr("y2", B + 6));
+      svg.append("text").attr("class", "sl-foot").attr("x", X0).attr("y", B + 26).text("VK users today");
+      svg.append("text").attr("class", "sl-foot x1").attr("x", X1).attr("y", B + 26);
+      svg.append("g").attr("class", "sl-lines");
+      svg.append("circle").attr("class", "sl-base").attr("cx", X0).attr("r", 6);
+      svg.append("text").attr("class", "sl-base-label").attr("x", X0 - 12).attr("dy", "0.35em");
+      svg.append("g").attr("class", "sl-labels");
+    }
+    svg.select(".sl-title").text(combined ? "OLS and IV on one chart" : lines[0].k === "ols" ? "OLS (simple comparison)" : "IV (natural experiment)")
+      .style("fill", combined ? null : lines[0].color);
+    svg.select(".sl-foot.x1").text(`VK users +${Math.round(st.x * 100)}%`);
+    svg.select(".sl-base").transition(t).attr("cy", y(m.base));
+    svg.select(".sl-base-label").text(m.fmt(m.base)).transition(t).attr("y", y(m.base));
+    svg.attr("aria-label", `${lines.map(l => l.label).join(" and ")}: ${m.unit} from ${m.fmt(m.base)} to ${lines.map(l => m.fmt(l.v)).join(" and ")}`);
+
+    const g = svg.select(".sl-lines").selectAll("g.sl-line").data(lines, d => d.k).join(enter => {
+      const e = enter.append("g").attr("class", "sl-line");
+      e.append("line").attr("x1", X0).attr("x2", X1).attr("y1", y(m.base)).attr("y2", y(m.base));
+      e.append("circle").attr("cx", X1).attr("r", 6).attr("cy", y(m.base));
+      return e;
+    });
+    g.select("line").attr("stroke", d => d.color).transition(t).attr("y1", y(m.base)).attr("y2", d => y(d.v));
+    g.select("circle").attr("fill", d => d.color).transition(t).attr("cy", d => y(d.v));
+
+    // value labels on the right, pushed apart so they never overlap
+    const labs = lines.map(l => ({ ...l, ly: y(l.v) })).sort((a, b) => a.ly - b.ly);
+    for (let i = 1; i < labs.length; i++) labs[i].ly = Math.max(labs[i].ly, labs[i - 1].ly + 38);
+    const L = svg.select(".sl-labels").selectAll("g.sl-lab").data(labs, d => d.k).join(enter => {
+      const e = enter.append("g").attr("class", "sl-lab");
+      e.append("text").attr("class", "sl-val").attr("x", X1 + 14).attr("dy", "0.35em");
+      e.append("text").attr("class", "sl-ci").attr("x", X1 + 14).attr("dy", "1.75em");
+      return e;
+    });
+    L.select(".sl-val").attr("fill", d => d.color).text(d => `${m.fmt(d.v)}${combined ? " " + d.label : ""}`).transition(t).attr("y", d => d.ly);
+    L.select(".sl-ci").text(d => `95% CI ${m.fmt(d.ci[0])}–${m.fmt(d.ci[1])}`).transition(t).attr("y", d => d.ly);
   }
 
   // ------------------------------------------------------------------ icon grid shared by crowd & cities
