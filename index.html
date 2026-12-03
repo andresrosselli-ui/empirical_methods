@@ -24,6 +24,7 @@
       <a href="#overview">Summary</a>
       <a href="#data">Method</a>
       <a href="#map">Map</a>
+      <a href="#first-stage">Instrument</a>
       <a href="#crowd">Protests</a>
       <a href="#ballots">Elections</a>
       <a href="#results">Numbers</a>
@@ -121,8 +122,23 @@
     </div>
   </section>
 
+  <!-- ===================================================== FIRST STAGE -->
+  <section id="first-stage" class="alt">
+    <div class="wrap">
+      <h2>Is the instrument any good?</h2>
+      <p class="subtitle">The first stage: do the founder's fellow students predict VK use?</p>
+      <p>A good instrument must clearly move VK use. Cities that sent more students to St Petersburg State
+        University in <strong class="c-iv">Durov's cohort</strong> should have more VK users. The neighbouring cohorts,
+        one year younger and one year older, are a placebo: their students did not know Durov, so they should not
+        predict VK use once the city's size and other characteristics are held fixed. Move the specification slider
+        to see why the controls matter: without them, every cohort "predicts" VK use, simply because big cities send
+        more students. All numbers come from our Table I.</p>
+      <div class="effect-panel"><div class="slopes" id="first-stage-slopes"></div></div>
+    </div>
+  </section>
+
   <!-- ===================================================== PROTESTS: OLS vs IV -->
-  <section id="crowd" class="alt">
+  <section id="crowd">
     <div class="wrap">
       <h2>Does VK bring people onto the streets?</h2>
       <p class="subtitle">A simple comparison vs. a natural experiment</p>
@@ -143,7 +159,7 @@
   </section>
 
   <!-- ===================================================== ELECTIONS -->
-  <section id="ballots">
+  <section id="ballots" class="alt">
     <div class="wrap">
       <h2>Did VK turn voters against the government?</h2>
       <p>The same comparison for elections: the vote share of the pro-government party or candidate
@@ -159,7 +175,7 @@
   </section>
 
   <!-- ===================================================== TABLES -->
-  <section id="results" class="alt">
+  <section id="results">
     <div class="wrap">
       <h2>The numbers behind the story</h2>
       <p>Our replication of the paper's regression tables, produced by <code>R/Replication_code.Rmd</code>
@@ -171,7 +187,7 @@
   </section>
 
   <!-- ===================================================== FIGURES -->
-  <section id="figures">
+  <section id="figures" class="alt">
     <div class="wrap">
       <h2>Seeing the data</h2>
       <p>Static figures exported from our replication code (PNG/SVG) go in <code>assets/figures/</code>.</p>
@@ -189,7 +205,7 @@
   </section>
 
   <!-- ===================================================== EVALUATION -->
-  <section id="evaluation" class="alt">
+  <section id="evaluation">
     <div class="wrap">
       <h2>Can we trust the result?</h2>
       <h3>What could go wrong</h3>
@@ -200,7 +216,7 @@
   </section>
 
   <!-- ===================================================== EXTENSION -->
-  <section id="extension">
+  <section id="extension" class="alt">
     <div class="wrap">
       <h2>Putting it to the test</h2>
       <p>[Text, plus extension table/figure.]</p>
@@ -208,7 +224,7 @@
   </section>
 
   <!-- ===================================================== QUIZ -->
-  <section id="quiz" class="alt">
+  <section id="quiz">
     <div class="wrap">
       <h2>Test yourself</h2>
       <p>Three exam-style questions on the paper, getting progressively harder. Try to answer before you open the solution.</p>
