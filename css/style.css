@@ -334,13 +334,10 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
 /* ---------- OLS vs IV slope charts ---------- */
 .slopes { margin: 1.5rem 0 0.5rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
 #first-stage-slopes { margin: 0; padding-top: 0; border-top: 0; }
-.sl-types .pill { font-size: 0.85rem; }
 .slopes-title { margin: 0 0 0.6rem; font-size: 1.3rem; }
 .slopes-controls { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 0.75rem; }
-.slopes-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .slope-chart svg { display: block; width: 100%; height: auto; }
 .slope-chart.both { max-width: 760px; margin: 0.5rem auto 0; }
-.slopes-note { font-size: 0.88rem; color: var(--muted); text-align: center; margin: 0.25rem 0 0; }
 .sl-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; fill: var(--text); }
 .sl-axis { stroke: #9aa3b2; stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; }
 .sl-foot { font-size: 14px; fill: var(--text); text-anchor: middle; }
@@ -424,3 +421,74 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
   .pin-body { padding: 0.35rem 0.5rem 0.4rem; }
   .pin-photo img { max-height: 70px; }
 }
+
+/* ---------- cities section: charts + table ---------- */
+.chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1rem 0 2rem; }
+.chart-card { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem 0.5rem; }
+.chart-title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--text); margin: 0 0 0.3rem; }
+.chart-card svg { display: block; width: 100%; height: auto; }
+.chart-card .grid line { stroke: #e6e8ec; stroke-width: 1; }
+.chart-card .baseline { stroke: #9aa3b2; stroke-width: 1; }
+.chart-card .axis-y text { font-size: 11px; fill: var(--muted); text-anchor: end; font-variant-numeric: var(--nums); }
+.chart-card .axis-x text { font-size: 11px; fill: var(--muted); text-anchor: middle; font-variant-numeric: var(--nums); }
+.chart-card .axis-title { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+.chart-card .bar-value { font-size: 11px; fill: var(--text); text-anchor: middle; font-weight: 600; }
+.chart-card .dot { stroke: #fff; stroke-width: 1.5; cursor: pointer; }
+.chart-card .dot:hover { stroke: #1d2330; }
+.chart-card .chart-legend text { font-size: 12px; fill: var(--text); }
+.chart-tooltip {
+  position: absolute; z-index: 20; pointer-events: none; background: #fff; border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.45rem 0.65rem; font-size: 0.82rem; line-height: 1.45;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); transition: opacity 0.1s; font-variant-numeric: lining-nums;
+}
+.table-title { margin: 0 0 0.2rem; font-size: 1.4rem; }
+.city-table { background: #eeeeee; border-radius: var(--radius); padding: 0.75rem 1rem 0.9rem; }
+.ct-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 0.6rem; font-size: 0.9rem; }
+.ct-search input, .ct-sort select, .ct-page {
+  font: inherit; font-size: 0.9rem; padding: 0.3rem 0.55rem; border: 1px solid var(--border); border-radius: 6px; background: #fff;
+}
+.ct-search input { width: 200px; }
+.ct-cols { position: relative; }
+.ct-cols summary { list-style: none; cursor: pointer; }
+.ct-cols summary::-webkit-details-marker { display: none; }
+.ct-menu {
+  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: 300px; max-height: 340px; overflow: auto;
+  background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); padding: 0.4rem;
+}
+.ct-menu-row { display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.3rem; border-radius: 4px; }
+.ct-menu-row:hover { background: var(--bg-alt); }
+.ct-menu-row label { flex: 1; font-size: 0.85rem; cursor: pointer; }
+.ct-menu-row button { border: 1px solid var(--border); background: #fff; border-radius: 4px; cursor: pointer; padding: 0 0.35rem; font-size: 0.8rem; }
+.ct-menu-row button:disabled { opacity: 0.3; cursor: default; }
+.ct-legend { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.sb { display: inline-flex; gap: 2px; vertical-align: -1px; margin: 0 0.25rem 0 0.6rem; }
+.sb i { display: block; width: 14px; height: 10px; }
+.sb i:first-child { border-radius: 3px 0 0 3px; }
+.sb i:last-child { border-radius: 0 3px 3px 0; }
+.sb.big { margin: 0; }
+.sb.big i { width: 56px; height: 22px; }
+.ct-wrap { overflow-x: auto; }
+table.ct { border-collapse: collapse; table-layout: fixed; font-size: 0.95rem; font-variant-numeric: var(--nums); }
+table.ct th, table.ct td { padding: 0.65rem 0.7rem; border-bottom: 1px solid #dcdcdc; overflow: hidden; text-overflow: ellipsis; }
+table.ct th {
+  position: relative; text-align: left; vertical-align: bottom; font-family: var(--font-display); font-weight: 600;
+  font-size: 0.98rem; line-height: 1.2; color: var(--text); user-select: none; white-space: normal;
+}
+table.ct th.num, table.ct td.num { text-align: right; }
+table.ct th .th-label { cursor: pointer; }
+table.ct th.fixed .th-label { cursor: default; }
+table.ct th[data-key="name"] .th-label { cursor: pointer; }
+table.ct th.sorted { color: var(--accent); }
+table.ct th.movable { cursor: grab; }
+table.ct th.dragging { opacity: 0.4; }
+table.ct th.drop { box-shadow: inset 3px 0 0 var(--accent); }
+.th-resize { position: absolute; top: 0; right: 0; width: 8px; height: 100%; cursor: col-resize; }
+.th-resize:hover { background: rgba(42, 93, 176, 0.25); }
+table.ct td.rank { color: var(--muted); }
+table.ct td.name { font-weight: 500; white-space: nowrap; }
+table.ct tbody tr:hover td { background: #e6e6e6; }
+.ct-pager { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 0.8rem; font-size: 0.95rem; }
+.ct-pager button { width: 32px; height: 32px; border: 0; border-radius: 4px; background: #8a8a8a; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.ct-pager button:disabled { background: #d6d6d6; cursor: default; }
+.ct-page { width: 56px; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

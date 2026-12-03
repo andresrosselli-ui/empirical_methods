@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Does Social Media Bring People onto the Streets? — VK and the 2011 Russian Protests</title>
-  <meta name="description" content="An interactive replication of Enikolopov, Makarin & Petrova (2020): did the Russian social network VK cause the 2011 protests?">
+  <meta name="description" content="Did the Russian social network VK cause the 2011 protests? The results of Enikolopov, Makarin & Petrova (2020), explained interactively.">
   <meta property="og:title" content="Does Social Media Bring People onto the Streets?">
-  <meta property="og:description" content="An interactive replication of Enikolopov, Makarin & Petrova (2020), Econometrica: VK and the 2011 Russian protests.">
+  <meta property="og:description" content="Enikolopov, Makarin & Petrova (2020), Econometrica: VK and the 2011 Russian protests, explained interactively.">
   <meta property="og:type" content="website">
   <!-- Once the site is hosted, add: <meta property="og:image" content="https://YOUR-SITE/assets/img/hero.jpg"> -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2330'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23c9a227' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23b8322a'/%3E%3C/svg%3E">
@@ -24,6 +24,7 @@
       <a href="#overview">Summary</a>
       <a href="#data">Method</a>
       <a href="#map">Map</a>
+      <a href="#cities">Cities</a>
       <a href="#first-stage">Instrument</a>
       <a href="#crowd">Protests</a>
       <a href="#ballots">Elections</a>
@@ -40,11 +41,11 @@
 
   <section class="hero">
     <div class="wrap">
-      <p class="kicker">Empirical Methods · Replication project</p>
+      <p class="kicker">Empirical Methods</p>
       <h1>Does social media bring people onto the streets?</h1>
       <p class="lede">In December 2011, tens of thousands of Russians protested against electoral fraud. Did the
-        country's biggest social network, VK, help them get there? We replicate
-        Enikolopov, Makarin &amp; Petrova (2020, <em>Econometrica</em>) and let you explore the answer.</p>
+        country's biggest social network, VK, help them get there? Explore the answer from
+        Enikolopov, Makarin &amp; Petrova (2020, <em>Econometrica</em>).</p>
       <p class="authors">[Team name] · Empirical Methods, University of Zurich, HS 2026</p>
     </div>
     <p class="photo-credit">Photo: Rally on Sakharov Avenue, Moscow, 24 December 2011. [Author], Wikimedia Commons, [licence].</p>
@@ -53,7 +54,6 @@
   <!-- ===================================================== SUMMARY -->
   <section id="overview">
     <div class="wrap">
-      <h2>In a nutshell</h2>
       <div class="summary-box">
         <div class="summary-item">
           <span class="summary-label">The question</span>
@@ -66,10 +66,6 @@
         <div class="summary-item">
           <span class="summary-label">The finding</span>
           <p>10% more VK users made a protest about <strong>4.6 percentage points</strong> more likely and protests about <strong>19% larger</strong>. VK did not turn voters against the government; if anything, pro-government votes rose.</p>
-        </div>
-        <div class="summary-item">
-          <span class="summary-label">Our replication</span>
-          <p>[One sentence: our R code reproduces the paper's main coefficients exactly; small differences in some standard errors come from R vs Stata.]</p>
         </div>
       </div>
     </div>
@@ -100,7 +96,7 @@
         and at the instrument: where the VK founder's fellow students came from. Hover over a city for details;
         click or tap it to pin its info box (up to three at once, click empty map space to clear them).
         Moscow and St Petersburg are marked with gold rings for orientation; the paper leaves them out as outliers.</p>
-      <p class="tip">Tip: press <strong>⛶ Full screen</strong> (top right of the map) to explore it on your whole screen. <kbd>Esc</kbd> closes it.</p>
+      <p class="tip">Tip: click a city to see its details (you can pin up to three). Press <strong>⛶ Full screen</strong> (top right of the map) to explore it on your whole screen; <kbd>Esc</kbd> closes it.</p>
       <div class="map-stage" id="map-stage">
         <div id="russia-map"></div>
         <div class="map-overlay top-left">
@@ -122,8 +118,31 @@
     </div>
   </section>
 
+  <!-- ===================================================== CITIES -->
+  <section id="cities" class="alt">
+    <div class="wrap">
+      <h2>Bigger cities, more VK users, more protests</h2>
+      <p>Protests were concentrated in big cities, and big cities also had the most VK users. That is exactly why
+        a simple comparison of cities with many and few VK users can mislead: city size drives both.</p>
+      <div class="chart-pair">
+        <figure class="chart-card">
+          <figcaption class="chart-title">Share of cities with a protest, by city size</figcaption>
+          <div id="size-protest-chart"></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption class="chart-title">VK users and population, one dot per city</figcaption>
+          <div id="size-vk-chart"></div>
+        </figure>
+      </div>
+      <h3 class="table-title">All 625 cities</h3>
+      <p class="tip">Sort with the menu or by clicking a column heading. Drag a heading to move a column, drag its right edge
+        to make it wider or narrower, and add or remove columns under <strong>Columns</strong>.</p>
+      <div id="city-table" class="city-table"></div>
+    </div>
+  </section>
+
   <!-- ===================================================== FIRST STAGE -->
-  <section id="first-stage" class="alt">
+  <section id="first-stage">
     <div class="wrap">
       <h2>Is the instrument any good?</h2>
       <p class="subtitle">The first stage: do the founder's fellow students predict VK use?</p>
@@ -132,13 +151,13 @@
         one year younger and one year older, are a placebo: their students did not know Durov, so they should not
         predict VK use once the city's size and other characteristics are held fixed. Move the specification slider
         to see why the controls matter: without them, every cohort "predicts" VK use, simply because big cities send
-        more students. All numbers come from our Table I.</p>
+        more students. All numbers come from the paper's Table I.</p>
       <div class="effect-panel"><div class="slopes" id="first-stage-slopes"></div></div>
     </div>
   </section>
 
   <!-- ===================================================== PROTESTS: OLS vs IV -->
-  <section id="crowd">
+  <section id="crowd" class="alt">
     <div class="wrap">
       <h2>Does VK bring people onto the streets?</h2>
       <p class="subtitle">A simple comparison vs. a natural experiment</p>
@@ -159,7 +178,7 @@
   </section>
 
   <!-- ===================================================== ELECTIONS -->
-  <section id="ballots" class="alt">
+  <section id="ballots">
     <div class="wrap">
       <h2>Did VK turn voters against the government?</h2>
       <p>The same comparison for elections: the vote share of the pro-government party or candidate
@@ -175,11 +194,9 @@
   </section>
 
   <!-- ===================================================== TABLES -->
-  <section id="results">
+  <section id="results" class="alt">
     <div class="wrap">
-      <h2>The numbers behind the story</h2>
-      <p>Our replication of the paper's regression tables, produced by <code>R/Replication_code.Rmd</code>
-        (exported with <code>R/export_for_website.R</code>). Columns marked <strong class="c-iv">IV</strong> use the natural
+      <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
         experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
       <div class="table-tabs" id="table-tabs"></div>
       <div id="table-container" class="table-container"></div>
@@ -187,14 +204,14 @@
   </section>
 
   <!-- ===================================================== FIGURES -->
-  <section id="figures" class="alt">
+  <section id="figures">
     <div class="wrap">
       <h2>Seeing the data</h2>
-      <p>Static figures exported from our replication code (PNG/SVG) go in <code>assets/figures/</code>.</p>
+      <p>[Figures: PNG/SVG files go in <code>assets/figures/</code>.]</p>
       <div class="figure-grid">
         <figure>
           <div class="placeholder">Figure 1 placeholder<br><small>assets/figures/figure1.png</small></div>
-          <figcaption><strong>Figure 1.</strong> [Caption: what is plotted and which figure of the paper it replicates.]</figcaption>
+          <figcaption><strong>Figure 1.</strong> [Caption: what is plotted.]</figcaption>
         </figure>
         <figure>
           <div class="placeholder">Figure 2 placeholder<br><small>assets/figures/figure2.png</small></div>
@@ -205,7 +222,7 @@
   </section>
 
   <!-- ===================================================== EVALUATION -->
-  <section id="evaluation">
+  <section id="evaluation" class="alt">
     <div class="wrap">
       <h2>Can we trust the result?</h2>
       <h3>What could go wrong</h3>
@@ -216,7 +233,7 @@
   </section>
 
   <!-- ===================================================== EXTENSION -->
-  <section id="extension" class="alt">
+  <section id="extension">
     <div class="wrap">
       <h2>Putting it to the test</h2>
       <p>[Text, plus extension table/figure.]</p>
@@ -224,7 +241,7 @@
   </section>
 
   <!-- ===================================================== QUIZ -->
-  <section id="quiz">
+  <section id="quiz" class="alt">
     <div class="wrap">
       <h2>Test yourself</h2>
       <p>Three exam-style questions on the paper, getting progressively harder. Try to answer before you open the solution.</p>
@@ -257,7 +274,7 @@
   <div class="wrap">
     <p><strong>Paper:</strong> Enikolopov, R., Makarin, A., &amp; Petrova, M. (2020). Social Media and Protest Participation: Evidence from Russia.
       <em>Econometrica</em>, 88(4), 1479–1514. <a href="https://doi.org/10.3982/ECTA14281">doi.org/10.3982/ECTA14281</a></p>
-    <p><strong>Data &amp; code:</strong> authors' replication package ([link]) · our code on GitHub ([link to repository])</p>
+    <p><strong>Data:</strong> the authors' data and code ([link])</p>
     <p><strong>Credits:</strong> header photo: [Author], Wikimedia Commons, [licence]. Map outlines and rivers: Natural Earth. City photos: Wikipedia. Charts: d3.js.</p>
   </div>
 </footer>
@@ -269,6 +286,7 @@
 <script src="js/tables.js"></script>
 <script src="js/map.js"></script>
 <script src="js/effects.js"></script>
+<script src="js/cities.js"></script>
 <script src="js/quiz.js"></script>
 </body>
 </html>

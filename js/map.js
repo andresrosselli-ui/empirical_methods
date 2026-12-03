@@ -243,7 +243,7 @@
       if (!photoCache.has(title)) {
         const url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g, "_"));
         // Api-User-Agent: Wikimedia asks browser scripts to identify themselves (generic, no personal data).
-        photoCache.set(title, fetch(url, { headers: { "Api-User-Agent": "VK-protests-replication-site/1.0 (educational)" } })
+        photoCache.set(title, fetch(url, { headers: { "Api-User-Agent": "VK-protests-site/1.0 (educational)" } })
           .then(r => (r.ok ? r.json() : null))
           .then(j => (j && j.thumbnail ? { src: j.thumbnail.source, page: j.content_urls && j.content_urls.desktop.page } : null))
           .catch(() => null));                           // offline or blocked: box without a photo

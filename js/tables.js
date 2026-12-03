@@ -45,10 +45,6 @@
 
     containerEl.replaceChildren(table);
     if (spec.notes) containerEl.appendChild(el("p", { class: "table-notes" }, "Notes: " + spec.notes));
-    containerEl.appendChild(el("p", { class: "table-notes" },
-      "Small differences from the published tables (in the third decimal of some standard errors, the p-values " +
-      "and the weak-IV confidence intervals) come from different small-sample corrections in R and Stata; " +
-      "the coefficients are identical."));
   }
 
   async function init() {
