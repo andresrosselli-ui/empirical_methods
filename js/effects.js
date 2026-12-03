@@ -61,8 +61,9 @@
 
   // ------------------------------------------------------------------ panel with shared controls
   function makePanel(el, config, byKey, types) {
-    const state = { outcome: 0, est: "ols", step: 4, x: 0.5 };
     const steps = byKey[config.outcomes[0].key].specs.map(s => s.controls);
+    // open on the full specification (all controls + 2003 election results), as quoted in the text
+    const state = { outcome: 0, est: "ols", step: steps.length - 1, x: 0.5 };
 
     el.innerHTML = `
       <div class="${config.timeline ? "timeline" : "pill-row"} outcome-tabs"></div>
@@ -114,7 +115,7 @@
 
     const slopes = config.slopes ? makeSlopes(el.querySelector(".slopes"), {
       title: "OLS vs IV on one chart",
-      steps, defaultStep: 4, stepTitle: "Controls added (cumulative)",
+      steps, defaultStep: steps.length - 1, stepTitle: "Controls added (cumulative)",
       xTitle: "VK users higher by", footLeft: "VK users today", footRight: x => `VK users +${Math.round(x * 100)}%`,
       types,
       compute: (st, type) => outcomeSlopes(config.outcomes[state.outcome], byKey[config.outcomes[state.outcome].key], type, st),
@@ -154,6 +155,54 @@
       if (slopes) slopes.draw();
     }
     update();
+
+    // Keep the estimator buttons (protests) or the election timeline (elections) floating under the menu
+    // bar while the visuals below them are on screen; fade out once the slope chart has scrolled past.
+    const floatEl = config.timeline ? tabs : estEl.closest(".control-row");
+    const endEl = el.querySelector(".slopes") || el.querySelector(".effect-viz");
+    floating(floatEl, endEl);
+  }
+
+  function floating(target, endEl) {
+    const slot = document.createElement("div");
+    slot.className = "float-slot";
+    target.parentNode.insertBefore(slot, target);
+    slot.appendChild(target);
+    target.classList.add("floater");
+    const header = document.querySelector(".site-header");
+    let state = "normal", ticking = false;
+
+    function set(next) {
+      if (next === state) return;
+      if (next === "normal") {
+        slot.style.minHeight = "";
+        target.classList.remove("floating", "floating-hidden");
+        target.style.left = target.style.width = target.style.top = "";
+      } else {
+        if (state === "normal") slot.style.minHeight = slot.offsetHeight + "px";   // keep the layout from jumping
+        target.classList.add("floating");
+        target.classList.toggle("floating-hidden", next === "hidden");
+      }
+      state = next;
+    }
+    function check() {
+      ticking = false;
+      const top = header ? header.getBoundingClientRect().bottom : 0;
+      const r = slot.getBoundingClientRect();
+      const endBottom = endEl.getBoundingClientRect().bottom;
+      if (r.top >= top + 8) return set("normal");
+      const h = target.offsetHeight;
+      set(endBottom > top + h + 40 ? "visible" : "hidden");
+      // line the floating bar up with its original place
+      const panel = slot.closest(".effect-panel").getBoundingClientRect();
+      target.style.top = top + 8 + "px";
+      target.style.left = (target.classList.contains("timeline") ? panel.left : r.left) + "px";
+      if (target.classList.contains("timeline")) target.style.width = panel.width + "px";
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    check();
   }
 
   // ------------------------------------------------------------------ slope charts ("before -> after")

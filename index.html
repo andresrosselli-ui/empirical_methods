@@ -63,7 +63,7 @@
         </div>
         <div class="summary-item">
           <span class="summary-label">The finding</span>
-          <p>10% more VK users made a protest about <strong>4.6 percentage points</strong> more likely and protests about <strong>19% larger</strong>. VK did not turn voters against the government; if anything, pro-government votes rose.</p>
+          <p>According to the paper, a 10% increase in VK penetration increased the probability of a protest by <strong>4.6 percentage points</strong> and the number of protesters by <strong>19%</strong>. VK did not turn voters against the government; the paper even finds higher pro-government support.</p>
         </div>
       </div>
     </div>
@@ -167,9 +167,9 @@
       <div class="effect-panel" id="crowd-panel"></div>
       <div class="bottom-line">
         <span class="bottom-line-label">Bottom line</span>
-        <p>According to the natural experiment, 10% more VK users made a protest <strong>4.6 percentage points</strong>
-          more likely and protests <strong>19% larger</strong>. The simple comparison finds a much smaller effect.
-          For protests that happened before VK existed, the effect is close to zero, as it should be.</p>
+        <p>According to the paper, a 10% increase in VK penetration increased the probability of a protest by
+          <strong>4.6 percentage points</strong> and the number of protesters by <strong>19%</strong>. The simple comparison
+          finds a much smaller effect. For protests that happened before VK existed, the effect is close to zero, as it should be.</p>
       </div>
       <!-- Quiz questions for the protest charts go here: <div class="qz" id="protest-quiz"></div> (engine: js/quiz.js) -->
     </div>
@@ -184,9 +184,10 @@
       <div class="effect-panel" id="ballot-panel"></div>
       <div class="bottom-line">
         <span class="bottom-line-label">Bottom line</span>
-        <p>No. VK did not lower support for the government; the natural experiment even suggests a small increase,
-          for example about <strong>+2.4 percentage points</strong> for United Russia in 2011 per 10% more VK users.
-          So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
+        <p>No. VK did not lower support for the government. The paper finds that VK penetration even increased
+          pro-government support. In the estimates shown here (all controls, including the 2003 election results), the vote share of
+          United Russia in 2011 is about <strong>1.9 percentage points</strong> higher per 10% more VK users, which is not statistically
+          significant. So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
       </div>
     </div>
   </section>
@@ -206,7 +207,22 @@
   <section id="extension">
     <div class="wrap">
       <h2>Putting it to the test</h2>
-      <p>[Text, plus extension table/figure.]</p>
+      <p class="subtitle">Is the effect of VK larger in bigger cities?</p>
+      <p>The paper's model gives every city the same effect of VK. But protests in 2011 happened almost only in
+        big cities, so it is natural to ask whether VK mattered more there. To find out, we let the effect of VK
+        users vary with city size. We use the same natural experiment and the same controls as above, including
+        the 2003 election results, and instrument the city-size interaction with the founder's-cohort instrument times
+        city size. The line shows the estimated effect of 10% more VK users at each city size, with its 95% confidence
+        band; the two dots are separate estimates for the smaller and the bigger half of the cities.</p>
+      <div class="effect-panel" id="extension-chart"></div>
+      <div class="bottom-line">
+        <span class="bottom-line-label">What this shows, and what it does not</span>
+        <p>The effect of VK is roughly <strong>twice as large in bigger cities</strong> (above the median of about
+          53,000 people), and the difference between the two groups is statistically significant. Three caveats:
+          almost no small city protested at all, so part of the gap may be a floor effect; city size also stands for
+          income, education and universities, so the interaction may pick up any of these rather than size itself;
+          and this is our own extension with one specification, not a result of the paper.</p>
+      </div>
     </div>
   </section>
 
@@ -244,6 +260,7 @@
 <script src="js/map.js"></script>
 <script src="js/effects.js"></script>
 <script src="js/cities.js"></script>
+<script src="js/extension.js"></script>
 <script src="js/quiz.js"></script>
 </body>
 </html>

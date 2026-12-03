@@ -62,7 +62,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 2.013284,
             "se": 0.894923
@@ -136,7 +136,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.478528,
             "se": 0.181955
@@ -210,7 +210,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.02226,
             "se": 0.045164
@@ -284,7 +284,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.118288,
             "se": 0.068834
@@ -358,7 +358,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.197827,
             "se": 0.128333
@@ -432,7 +432,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.114235,
             "se": 0.072966
@@ -506,7 +506,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.134462,
             "se": 0.072272
@@ -579,7 +579,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.022812,
             "se": 0.281435
@@ -652,7 +652,7 @@
           }
         },
         {
-          "controls": "+ Past election results",
+          "controls": "+ 2003 election results",
           "iv": {
             "b": 0.495052,
             "se": 1.936887

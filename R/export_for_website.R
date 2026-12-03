@@ -152,7 +152,7 @@ ladder <- list(
   list(label = "+ Geography & wages",      rhs = "+pop_control+ac+disttopiter+disttomoscow+city2+logwage11"),
   list(label = "+ Age & education",        rhs = "+pop_control+ac+disttopiter+disttomoscow+city2+logwage11+age_control+educ_control+educ2002"),
   list(label = "+ University, internet, ethnicity", rhs = paste0("+", base_rhs)),
-  list(label = "+ Past election results",  rhs = paste0("+", base_rhs, "+elect_03"))
+  list(label = "+ 2003 election results",  rhs = paste0("+", base_rhs, "+elect_03"))
 )
 effect_outcomes <- list(
   logprot       = list(label = "Log number of protesters, Dec 2011", weighted = FALSE),
@@ -188,7 +188,7 @@ write_json(list(outcomes = effects), "data/effects.json", auto_unbox = TRUE, dig
 # --- 5. Bundle every data file into data/site_data.js ----------------------------------
 # Lets the site work when index.html is opened by double-clicking (no local server needed).
 bundle_files <- c(list.files("data/tables", pattern = "\\.json$", full.names = TRUE),
-                  "data/cities.geojson", "data/effects.json", "data/city_wiki.json",
+                  "data/cities.geojson", "data/effects.json", "data/city_wiki.json", "data/heterogeneity.json",
                   list.files("data/geo", pattern = "\\.geojson$", full.names = TRUE))
 entries <- vapply(bundle_files, function(f) {
   paste0(toJSON(f, auto_unbox = TRUE), ":", paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n"))
