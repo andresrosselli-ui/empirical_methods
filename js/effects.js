@@ -1,35 +1,43 @@
-// OLS vs IV visualisations: a crowd of protesters, 100 cities, and two ballot boxes.
+// OLS vs IV visualisations: a crowd of protesters, a protest-chance thermometer, and two ballot boxes.
+// Prediction formulas live in js/formulas.js (shared with the quizzes).
 // Estimates come from data/effects.json (written by R/export_for_website.R): for each outcome,
 // the coefficient on log VK users for OLS and IV as controls are added step by step.
 (function () {
   const EST = {
-    ols: { label: "OLS", color: "#d0812a" },
-    iv:  { label: "IV",  color: "#2a5db0" },
+    ols: { label: "OLS", color: "#2a5db0" },
+    iv:  { label: "IV",  color: "#d9622b" },
   };
   const GREY = "#6b7280", FADE = "#e1e4e9";
   const z = 1.96;
-  const fmtInt = v => d3.format(",")(Math.round(v));
-  const pp = v => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + " pp";
+  const fmtInt = VK.fmtInt, pp = VK.pp;
 
-  loadData("data/effects.json").then(data => {
+  Promise.all([loadData("data/effects.json"), loadData("data/cities.geojson"), loadData("data/tables/table1.json")]).then(([data, cities, table1]) => {
     const byKey = Object.fromEntries(data.outcomes.map(o => [o.key, o]));
+    const types = cityTypes(cities);
 
     makePanel(document.getElementById("crowd-panel"), {
+      slopes: "pair",                      // OLS | IV slope charts side by side, plus both on one chart
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
-        { key: "dumprot", tab: "Chance of a protest", render: renderCities },
+        { key: "dumprot", tab: "Chance of a protest", render: renderThermometer },
+        { key: "logoldprot", tab: "Placebo: protesters 1987–92", render: renderCrowd, placebo: true },
+        { key: "dumoldprot", tab: "Placebo: chance of protest 1987–92", render: renderThermometer, placebo: true },
       ],
-    }, byKey);
+    }, byKey, types);
 
     makePanel(document.getElementById("ballot-panel"), {
+      slopes: "single",                    // OLS and IV on one slope chart
+      timeline: true,
       outcomes: [
-        { key: "statusquo1_07", tab: "2007 · United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
-        { key: "statusquo1_08", tab: "2008 · Medvedev",      render: renderBallots, party: { name: "Medvedev", short: "DM", color: "#5b4a9e" } },
-        { key: "statusquo1_11", tab: "2011 · United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
-        { key: "statusquo1_12", tab: "2012 · Putin",         render: renderBallots, party: { name: "Putin", short: "VP", color: "#b23a48" } },
-        { key: "statusquo1_16", tab: "2016 · United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
+        { key: "statusquo1_07", year: 2007, kind: "Parliament", tab: "United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
+        { key: "statusquo1_08", year: 2008, kind: "President",  tab: "Medvedev",      render: renderBallots, party: { name: "Medvedev", short: "DM", color: "#5b4a9e" } },
+        { key: "statusquo1_11", year: 2011, kind: "Parliament", tab: "United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
+        { key: "statusquo1_12", year: 2012, kind: "President",  tab: "Putin",         render: renderBallots, party: { name: "Putin", short: "VP", color: "#b23a48" } },
+        { key: "statusquo1_16", year: 2016, kind: "Parliament", tab: "United Russia", render: renderBallots, party: { name: "United Russia", short: "UR", color: "#1f5aa6" } },
       ],
-    }, byKey);
+    }, byKey, types);
+
+    firstStage(document.getElementById("first-stage-slopes"), table1, types);
   }).catch(err => {
     document.querySelectorAll(".effect-panel").forEach(el => {
       el.innerHTML = '<p class="note">Could not load data/effects.json. Re-run Rscript R/export_for_website.R to rebuild data/site_data.js.</p>';
@@ -38,16 +46,16 @@
   });
 
   // ------------------------------------------------------------------ panel with shared controls
-  function makePanel(el, config, byKey) {
+  function makePanel(el, config, byKey, types) {
     const state = { outcome: 0, est: "ols", step: 4, x: 0.5 };
     const steps = byKey[config.outcomes[0].key].specs.map(s => s.controls);
 
     el.innerHTML = `
-      <div class="pill-row outcome-tabs"></div>
+      <div class="${config.timeline ? "timeline" : "pill-row"} outcome-tabs"></div>
       <div class="effect-controls">
         <div class="control-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
         <div class="control-row">
-          <span class="control-label">Controls added (cumulative)</span>
+          <span class="control-label">Controls added (cumulative)<span class="step-now"></span></span>
           <div class="step-track" style="--n:${steps.length}">
             <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="${state.step}">
             <div class="step-ticks">${steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
@@ -58,10 +66,26 @@
       </div>
       <div class="effect-viz"></div>
       <p class="effect-summary"></p>
+      ${config.slopes ? '<div class="slopes"></div>' : ""}
       <div class="ladder"></div>`;
 
     const tabs = el.querySelector(".outcome-tabs");
-    config.outcomes.forEach((o, i) => tabs.appendChild(pill(o.tab, () => { state.outcome = i; update(true); })));
+    const ctl = el.querySelector(".effect-controls");
+    config.outcomes.forEach((o, i) => {
+      const select = () => { state.outcome = i; update(true); };
+      if (config.timeline) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tl-stop";
+        b.innerHTML = `<span class="tl-dot" style="--c:${o.party.color}"></span><span class="tl-year">${o.year}</span>` +
+          `<span class="tl-name">${o.tab}</span><span class="tl-kind">${o.kind}</span>`;
+        b.addEventListener("click", select);
+        tabs.appendChild(b);
+      } else {
+        const b = pill(o.tab, select);
+        if (o.placebo) b.classList.add("placebo");
+        tabs.appendChild(b);
+      }
+    });
     const estEl = el.querySelector(".est-toggle");
     Object.entries(EST).forEach(([k, e]) => {
       const b = pill(e.label, () => { state.est = k; update(); });
@@ -69,10 +93,18 @@
       b.style.setProperty("--pill", e.color);
       estEl.appendChild(b);
     });
-    el.querySelector(".step-range").addEventListener("input", e => { state.step = +e.target.value; update(); });
-    el.querySelector(".x-range").addEventListener("input", e => { state.x = e.target.value / 100; update(); });
-    el.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { state.step = +t.dataset.i; update(); }));
+    ctl.querySelector(".step-range").addEventListener("input", e => { state.step = +e.target.value; update(); });
+    ctl.querySelector(".x-range").addEventListener("input", e => { state.x = e.target.value / 100; update(); });
+    ctl.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { state.step = +t.dataset.i; update(); }));
 
+    const slopes = config.slopes ? makeSlopes(el.querySelector(".slopes"), {
+      title: config.slopes === "pair" ? "Side by side: OLS vs IV" : "OLS vs IV on one chart",
+      pair: config.slopes === "pair",
+      steps, defaultStep: 4, stepTitle: "Controls added (cumulative)",
+      xTitle: "VK users higher by", footLeft: "VK users today", footRight: x => `VK users +${Math.round(x * 100)}%`,
+      types,
+      compute: (st, type) => outcomeSlopes(config.outcomes[state.outcome], byKey[config.outcomes[state.outcome].key], type, st),
+    }) : null;
     const viz = d3.select(el.querySelector(".effect-viz"));
     const ladder = d3.select(el.querySelector(".ladder"));
     let lastOutcome = -1;
@@ -85,19 +117,211 @@
 
       tabs.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.outcome));
       estEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.est === state.est));
-      el.querySelectorAll(".step-tick").forEach((t, i) => {
+      ctl.querySelectorAll(".step-tick").forEach((t, i) => {
         t.classList.toggle("on", i <= state.step);
         t.classList.toggle("current", i === state.step);
       });
-      el.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
-      el.querySelector(".step-range").value = state.step;
+      ctl.querySelector(".step-now").textContent = ": " + steps[state.step];
+      ctl.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
+      ctl.querySelector(".step-range").value = state.step;
 
       if (lastOutcome !== state.outcome) { viz.selectAll("*").remove(); lastOutcome = state.outcome; }
       el.querySelector(".effect-summary").innerHTML = o.render(viz, data, est, state.x, o);
       drawLadder(ladder, data, state, steps, (step, estKey) => { state.step = step; state.est = estKey; update(); });
+      if (slopes) slopes.draw();
     }
     update();
   }
+
+  // ------------------------------------------------------------------ slope charts ("before -> after")
+  // Generic block: a city-type selector, a control-step slider and an x% slider, then either
+  // two charts side by side (OLS | IV) plus a combined one, or only the combined chart.
+
+  // City types: the average city, and the top / bottom quarter of cities by number of VK users.
+  function cityTypes(cities) {
+    const C = cities.features.map(f => f.properties);
+    const logs = C.map(c => c.logvk).sort(d3.ascending);
+    const lo = d3.quantile(logs, 0.25), hi = d3.quantile(logs, 0.75);
+    const vk = g => d3.mean(g, c => Math.exp(c.logvk));
+    const around = g => VK.fmtInt(Math.round(d3.median(g, c => Math.exp(c.logvk)) / 100) * 100);
+    const many = C.filter(c => c.logvk >= hi), few = C.filter(c => c.logvk <= lo);
+    return {
+      avg:  { id: "avg",  short: "Average city", label: "the average city", cities: C, vk: vk(C) },
+      many: { id: "many", short: "Many VK users", label: `cities with many VK users (top quarter, typically ~${around(many)} users)`, cities: many, vk: vk(many) },
+      few:  { id: "few",  short: "Few VK users", label: `cities with few VK users (bottom quarter, typically ~${around(few)} users)`, cities: few, vk: vk(few) },
+    };
+  }
+
+  // Lines and starting value for the protest and election panels, with the visuals' own formulas.
+  function outcomeSlopes(o, data, type, st) {
+    const key = o.key, avg = type.id === "avg";
+    let m;
+    if (o.render === renderCrowd) {
+      const old = key === "logoldprot";
+      const prot = type.cities.filter(c => (old ? c.dumoldprot : c.dumprot) === 1);
+      const base = avg ? data.mean_protesters
+        : prot.length ? d3.mean(prot, c => (old ? Math.exp(c.logoldprot) - 1 : c.n_ave)) : 0;
+      m = { kind: "pct", base, nProt: prot.length, nAll: type.cities.length, at: (b, x) => VK.protesters(base, b, x),
+            fmt: v => fmtInt(v), unit: "protesters" };
+    } else if (o.render === renderThermometer) {
+      const base = avg ? data.mean * 100 : d3.mean(type.cities, c => c[key]) * 100;
+      m = { kind: "pp", base, at: (b, x) => clamp(base + VK.protestChange(b, x), 0, 100), fmt: v => Math.round(v) + "%", unit: "chance of a protest" };
+    } else {
+      const base = avg ? data.mean * 100 : d3.mean(type.cities, c => c[key]) * 100;
+      m = { kind: "pp", base, at: (b, x) => clamp(base + VK.voteChange(b, x) * 100, 0, 100),
+            fmt: v => (Math.round(v * 10) / 10).toFixed(1) + "%", unit: `${o.party.name} vote share` };
+    }
+    const linesAt = (step, x) => ["ols", "iv"].map(k => {
+      const sp = data.specs[step][k];
+      return { k, label: EST[k].label, color: EST[k].color, v: m.at(sp.b, x), ci: [m.at(sp.b - z * sp.se, x), m.at(sp.b + z * sp.se, x)] };
+    });
+    return { m, lines: linesAt(st.step, st.x), nSteps: data.specs.length, linesAt };
+  }
+
+  function makeSlopes(root, opt) {
+    const st = { step: opt.defaultStep, x: 0.5, type: "avg" };
+    const n = opt.steps.length;
+    root.innerHTML = `
+      <h3 class="slopes-title">${opt.title}</h3>
+      <div class="slopes-controls">
+        <div class="control-row"><span class="control-label">Start from</span><div class="pill-row sl-types"></div></div>
+        <div class="control-row">
+          <span class="control-label">${opt.stepTitle}</span>
+          <div class="step-track" style="--n:${n}">
+            <input type="range" class="step-range" min="0" max="${n - 1}" step="1" value="${st.step}" aria-label="${opt.stepTitle}">
+            <div class="step-ticks">${opt.steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
+          </div>
+        </div>
+        <div class="control-row"><span class="control-label">${opt.xTitle}: <strong class="x-label"></strong></span>
+          <input type="range" class="x-range" min="10" max="100" step="10" value="50" aria-label="${opt.xTitle}"></div>
+      </div>
+      ${opt.pair ? '<div class="slopes-pair"><div class="slope-chart" data-est="ols"></div><div class="slope-chart" data-est="iv"></div></div>' : ""}
+      <div class="slope-chart both"></div>
+      <p class="slopes-note"></p>`;
+    const range = root.querySelector(".step-range"), xr = root.querySelector(".x-range");
+    range.addEventListener("input", () => { st.step = +range.value; draw(); });
+    xr.addEventListener("input", () => { st.x = xr.value / 100; draw(); });
+    root.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { st.step = +t.dataset.i; draw(); }));
+    const typeRow = root.querySelector(".sl-types");
+    Object.values(opt.types).forEach(t => typeRow.appendChild(pill(t.short, () => { st.type = t.id; draw(); }, t.id)));
+    const pair = [...root.querySelectorAll(".slopes-pair .slope-chart")].map(c => d3.select(c));
+    const both = d3.select(root.querySelector(".slope-chart.both"));
+
+    function draw() {
+      const type = opt.types[st.type];
+      const res = opt.compute(st, type);
+      root.querySelectorAll(".step-tick").forEach((t, i) => { t.classList.toggle("on", opt.cumulative === false ? i === st.step : i <= st.step); t.classList.toggle("current", i === st.step); });
+      typeRow.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.id === st.type));
+      range.value = st.step;
+      root.querySelector(".x-label").textContent = Math.round(st.x * 100) + "%";
+      // fixed scale per outcome and city type (all steps, all lines, 10-100%): sliders move the lines, not the axis
+      const vals = [res.m.base];
+      // first stage: scale follows the selected specification (otherwise column 1 squashes the others)
+      const scaleSteps = opt.zeroBased === false ? [st.step] : d3.range(res.nSteps);
+      scaleSteps.forEach(i => [0.1, 1].forEach(x => res.linesAt(i, x).forEach(l => vals.push(l.v))));
+      // zero-based by default; the first stage zooms in on its range (small changes on a large base)
+      const [vmin, vmax] = d3.extent(vals), pad = (vmax - vmin) * 0.1 || 1;
+      const domain = opt.zeroBased === false ? [vmin - pad, vmax + pad] : [Math.min(0, vmin), Math.max(vmax * 1.08, 1)];
+      const labels = { left: opt.footLeft, right: opt.footRight(st.x) };
+      pair.forEach(c => slopeChart(c, [res.lines.find(l => l.k === c.attr("data-est"))], res.m, labels, domain, false,
+        c.attr("data-est") === "ols" ? "OLS (simple comparison)" : "IV (natural experiment)"));
+      slopeChart(both, res.lines, res.m, labels, domain, true, opt.pair ? "OLS and IV on one chart" : "");
+      root.querySelector(".slopes-note").innerHTML = note(res.m, type);
+    }
+
+    function note(m, type) {
+      const start = `Starting point: ${type.label}, ${m.fmt(m.base)}${m.kind === "pct" ? " " + m.unit : ""}.`;
+      if (m.kind === "pct" && m.nProt === 0)
+        return `${start} None of the ${m.nAll} cities in this group had a protest, so there is no crowd to grow: the model scales a city's crowd by a percentage, and 0 stays 0.`;
+      if (m.kind === "pct")
+        return `${start} The model gives every city the same <em>percentage</em> effect, so a city that starts bigger gains more in absolute numbers. Whether the percentage effect itself differs by city size would need an extra regression (an interaction), which is not estimated here.`;
+      return `${start} The model gives every city the same change in <em>percentage points</em>, so the lines are parallel to those of the average city; only the starting point differs.`;
+    }
+
+    draw();
+    return { draw };
+  }
+
+  // First stage: VK users before and after x% more SPbSU students from each cohort (Table I).
+  function firstStage(root, table1, types) {
+    if (!root) return;
+    const COH = [
+      { k: "durov", row: "same 5-year cohort", label: "Durov's cohort", color: EST.iv.color },
+      { k: "younger", row: "one cohort younger", label: "One cohort younger", color: "#6b7280", dash: true },
+      { k: "older", row: "one cohort older", label: "One cohort older", color: "#a3a9b1", dash: true },
+    ];
+    const num = s => +String(s).replace(/[\[\]−]/g, m => (m === "−" ? "-" : ""));
+    const rowOf = text => table1.body.findIndex(r => r[0].includes(text));
+    const cols = table1.columns.length - 1;
+    const coefs = COH.map(c => { const i = rowOf(c.row); return d3.range(cols).map(j => ({ b: num(table1.body[i][j + 1]), se: num(table1.body[i + 1][j + 1]) })); });
+    const STEPS = ["(1) No controls", "(2) + Population", "(3) + Regional center", "(4) + Geography, wages, age, education",
+                   "(5) + University, internet, OK, ethnicity", "(6) + 1995 elections", "(7) + 1999 elections", "(8) + 2003 elections"].slice(0, cols);
+    makeSlopes(root, {
+      title: "VK users before and after more students from each cohort",
+      steps: STEPS, defaultStep: cols - 1, zeroBased: false, stepTitle: "Specification (Table I column; (6)–(8) each add one election year to (5))", cumulative: false,
+      xTitle: "Students from the cohort higher by", footLeft: "Students today", footRight: x => `Students +${Math.round(x * 100)}%`,
+      types,
+      compute: (st, type) => {
+        const base = type.vk;
+        const m = { kind: "pct", base, nProt: 1, at: (b, x) => VK.protesters(base, b, x), fmt: v => fmtInt(v), unit: "VK users" };
+        const linesAt = (step, x) => COH.map((c, i) => {
+          const { b, se } = coefs[i][step];
+          return { k: c.k, label: c.label, color: c.color, dash: c.dash, v: m.at(b, x), ci: [m.at(b - z * se, x), m.at(b + z * se, x)] };
+        });
+        return { m, lines: linesAt(st.step, st.x), nSteps: cols, linesAt };
+      },
+    });
+  }
+
+  function slopeChart(container, lines, m, labels, domain, combined, title) {
+    const W = combined ? 760 : 360, H = 300, X0 = combined ? 200 : 80, X1 = combined ? 430 : 200, T = 34, B = 258;
+    const y = d3.scaleLinear().domain(domain).range([B, T]);
+    const t = d3.transition().duration(600).ease(d3.easeCubicInOut);
+    let svg = container.select("svg");
+    if (svg.empty()) {
+      svg = container.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img");
+      svg.append("text").attr("class", "sl-title").attr("x", combined ? X0 - 80 : 10).attr("y", 16);
+      [X0, X1].forEach(x => svg.append("line").attr("class", "sl-axis").attr("x1", x).attr("x2", x).attr("y1", T - 8).attr("y2", B + 6));
+      svg.append("text").attr("class", "sl-foot x0").attr("x", X0).attr("y", B + 26);
+      svg.append("text").attr("class", "sl-foot x1").attr("x", X1).attr("y", B + 26);
+      svg.append("g").attr("class", "sl-lines");
+      svg.append("circle").attr("class", "sl-base").attr("cx", X0).attr("r", 6);
+      svg.append("text").attr("class", "sl-base-label").attr("x", X0 - 12).attr("dy", "0.35em");
+      svg.append("g").attr("class", "sl-labels");
+    }
+    svg.select(".sl-title").text(title).style("fill", combined ? null : lines[0].color);
+    svg.select(".sl-foot.x0").text(labels.left);
+    svg.select(".sl-foot.x1").text(labels.right);
+    svg.select(".sl-base").transition(t).attr("cy", y(m.base));
+    svg.select(".sl-base-label").text(m.fmt(m.base)).transition(t).attr("y", y(m.base));
+    svg.attr("aria-label", `${m.unit}: from ${m.fmt(m.base)} to ${lines.map(l => `${m.fmt(l.v)} (${l.label})`).join(", ")}`);
+
+    const g = svg.select(".sl-lines").selectAll("g.sl-line").data(lines, d => d.k).join(enter => {
+      const e = enter.append("g").attr("class", "sl-line");
+      e.append("line").attr("x1", X0).attr("x2", X1).attr("y1", y(m.base)).attr("y2", y(m.base));
+      e.append("circle").attr("cx", X1).attr("r", 6).attr("cy", y(m.base));
+      return e;
+    });
+    g.select("line").attr("stroke", d => d.color).attr("stroke-dasharray", d => (d.dash ? "7 5" : null))
+      .transition(t).attr("y1", y(m.base)).attr("y2", d => y(d.v));
+    g.select("circle").attr("fill", d => d.color).transition(t).attr("cy", d => y(d.v));
+
+    // value labels on the right, pushed apart so they never overlap (and kept inside the chart)
+    const GAPY = 38;
+    const labs = lines.map(l => ({ ...l, ly: y(l.v) })).sort((a, b) => a.ly - b.ly);
+    for (let i = 1; i < labs.length; i++) labs[i].ly = Math.max(labs[i].ly, labs[i - 1].ly + GAPY);
+    const over = labs.length ? labs[labs.length - 1].ly - (B - 22) : 0;     // keep the CI line above the axis caption
+    if (over > 0) labs.forEach(l => { l.ly -= over; });
+    const L = svg.select(".sl-labels").selectAll("g.sl-lab").data(labs, d => d.k).join(enter => {
+      const e = enter.append("g").attr("class", "sl-lab");
+      e.append("text").attr("class", "sl-val").attr("x", X1 + 14).attr("dy", "0.35em");
+      e.append("text").attr("class", "sl-ci").attr("x", X1 + 14).attr("dy", "1.75em");
+      return e;
+    });
+    L.select(".sl-val").attr("fill", d => d.color).text(d => `${m.fmt(d.v)}${combined ? " " + d.label : ""}`).transition(t).attr("y", d => d.ly);
+    L.select(".sl-ci").text(d => `95% CI ${m.fmt(d.ci[0])}–${m.fmt(d.ci[1])}`).transition(t).attr("y", d => d.ly);
+  }
+
 
   // ------------------------------------------------------------------ icon grid shared by crowd & cities
   // Icons [0, base) = before; up to `point` = with more VK users; up to `hi` = faded (95% CI upper bound).
@@ -130,10 +354,10 @@
   }
 
   // ------------------------------------------------------------------ crowd of protesters
-  function renderCrowd(viz, data, est, x) {
-    const PER = 10, MAX = 400;
+  function renderCrowd(viz, data, est, x, o) {
     const base0 = data.mean_protesters;                    // average protest size in protesting cities
-    const mult = b => Math.pow(1 + x, b);                  // log-log: protesters scale by (1+x)^b
+    const PER = Math.max(10, Math.ceil(base0 / 1000) * 10), MAX = 400;
+    const mult = b => VK.protesters(1, b, x);              // log-log: protesters scale by (1+x)^b
     const base = Math.round(base0 / PER);
     iconGrid(viz, {
       base, point: base * mult(est.b), hi: base * mult(est.hi), max: MAX, cols: 40, w: 16, h: 24, color: est.color,
@@ -141,32 +365,87 @@
     });
     const n = base0 * mult(est.b);
     const capped = base * mult(est.hi) > MAX ? ` (faded figures are capped at ${fmtInt(MAX * PER)})` : "";
-    return `Each figure = ${PER} people. An average protest had <strong>${fmtInt(base0)}</strong> people (grey).
+    return placeboNote(o) + `Each figure = ${PER} people. In cities that had a protest, the average protest had <strong>${fmtInt(base0)}</strong> people (grey).
       With ${Math.round(x * 100)}% more VK users, <strong style="color:${est.color}">${est.label}</strong> predicts
       <strong>≈ ${fmtInt(n)}</strong> protesters (${signedPct(mult(est.b) - 1)}).
       95% confidence interval: ${fmtInt(base0 * mult(est.lo))} to ${fmtInt(base0 * mult(est.hi))}; faded figures show the upper end${capped}.`;
   }
 
-  // ------------------------------------------------------------------ 100 cities: chance of a protest
-  function renderCities(viz, data, est, x) {
+  // ------------------------------------------------------------------ thermometer: chance of a protest
+  // Grey = share of cities with a protest today; estimator colour = predicted increase;
+  // faded = up to the upper end of the 95% CI; dashed outline = predicted decrease.
+  function renderThermometer(viz, data, est, x, o) {
     const p0 = data.mean * 100;
-    const d = b => b * Math.log(1 + x) * 100;             // percentage-point change in protest probability
-    iconGrid(viz, {
-      base: Math.round(p0), point: Math.round(p0 + d(est.b)), hi: Math.round(p0 + d(est.hi)),
-      max: 100, cols: 20, w: 30, h: 30, color: est.color,
-      shape: '<path id="icon" d="M-9,9 V-2 L-4,-7 L1,-2 V-6 H4 V-4 L9,1 V9 Z"/>',
+    const d = b => VK.protestChange(b, x);                 // percentage-point change in protest probability
+    const p = clamp(p0 + d(est.b), 0, 100), hi = clamp(p0 + d(est.hi), 0, 100), lo = clamp(p0 + d(est.lo), 0, 100);
+    const W = 400, H = 360, TX = 70, TW = 44, TOP = 18, BOT = 292, BULB = 30;
+    const y = d3.scaleLinear().domain([0, 100]).range([BOT, TOP]);
+    const t = d3.transition().duration(650).ease(d3.easeCubicInOut);
+
+    let svg = viz.select("svg.thermo");
+    if (svg.empty()) {
+      svg = viz.append("svg").attr("class", "thermo").attr("viewBox", `0 0 ${W} ${H}`)
+        .attr("role", "img").attr("aria-label", "Thermometer of the share of cities with a protest");
+      const clipId = "thermo-clip-" + Math.random().toString(36).slice(2, 8);
+      svg.append("clipPath").attr("id", clipId).append("rect")
+        .attr("x", TX).attr("y", TOP).attr("width", TW).attr("height", BOT - TOP + 6).attr("rx", TW / 2);
+      svg.append("rect").attr("class", "tube").attr("x", TX).attr("y", TOP).attr("width", TW).attr("height", BOT - TOP + 6).attr("rx", TW / 2);
+      const fill = svg.append("g").attr("clip-path", `url(#${clipId})`);
+      ["base", "added", "ci", "drop"].forEach(c => fill.append("rect").attr("class", "seg " + c).attr("x", TX).attr("width", TW).attr("y", BOT).attr("height", 0));
+      svg.append("circle").attr("class", "bulb").attr("cx", TX + TW / 2).attr("cy", BOT + BULB - 2).attr("r", BULB);
+      svg.append("rect").attr("class", "tube-outline").attr("x", TX).attr("y", TOP).attr("width", TW).attr("height", BOT - TOP + 6).attr("rx", TW / 2);
+      const axis = svg.append("g").attr("class", "thermo-axis");
+      [0, 25, 50, 75, 100].forEach(v => {
+        axis.append("line").attr("x1", TX - 12).attr("x2", TX - 4).attr("y1", y(v)).attr("y2", y(v));
+        axis.append("text").attr("x", TX - 16).attr("y", y(v)).attr("dy", "0.35em").text(v + "%");
+      });
+      svg.append("g").attr("class", "thermo-labels");
+    }
+    const top = Math.max(p, p0);
+    const segs = {
+      base:  [0, Math.min(p0, p)],
+      added: [p0, Math.max(p0, p)],
+      ci:    [top, Math.max(top, hi)],
+      drop:  [Math.min(p, p0), p < p0 ? p0 : Math.min(p, p0)],
+    };
+    Object.entries(segs).forEach(([k, [a, b]]) => {
+      svg.select(".seg." + k).transition(t).attr("y", y(b)).attr("height", Math.max(0, y(a) - y(b)));
     });
-    const p = clamp(p0 + d(est.b), 0, 100);
-    return `Out of 100 typical cities, <strong>${Math.round(p0)}</strong> had a protest (grey).
+    svg.select(".seg.added").attr("fill", est.color);
+    svg.select(".seg.ci").attr("fill", hexFade(est.color));
+    svg.select(".seg.drop").attr("stroke", est.color);
+
+    // Labels to the right, pushed apart so they never overlap.
+    const labels = [
+      { key: "now", v: p0, text: `Now: ${Math.round(p0)}%`, cls: "now" },
+      { key: "pred", v: p, text: `${est.label} prediction: ${Math.round(p)}%`, cls: "pred", color: est.color },
+      { key: "hi", v: hi, text: `95% CI upper end: ${Math.round(hi)}%`, cls: "ci" },
+    ].filter(l => l.key !== "hi" || Math.round(hi) > Math.round(Math.max(p, p0)));
+    labels.forEach(l => { l.y = y(l.v); });
+    labels.sort((a, b) => b.y - a.y);
+    for (let i = 1; i < labels.length; i++) labels[i].y = Math.min(labels[i].y, labels[i - 1].y - 22);
+    const LX = TX + TW + 30;
+    svg.select(".thermo-labels").selectAll("g.lab").data(labels, l => l.key).join(enter => {
+      const g = enter.append("g").attr("class", "lab").attr("transform", `translate(0,${BOT})`);
+      g.append("path"); g.append("text").attr("x", LX + 6).attr("dy", "0.35em");
+      return g;
+    }).each(function (l) {
+      const g = d3.select(this).attr("class", "lab " + l.cls);
+      g.transition(t).attr("transform", "translate(0,0)");
+      g.select("path").transition(t).attr("d", `M${TX + TW + 4},${y(l.v)} L${LX - 10},${y(l.v)} L${LX},${l.y}`);
+      g.select("text").attr("fill", l.color || null).text(l.text).transition(t).attr("y", l.y);
+    });
+
+    return placeboNote(o) + `Grey: <strong>${Math.round(p0)}%</strong> of cities had a protest.
       With ${Math.round(x * 100)}% more VK users, <strong style="color:${est.color}">${est.label}</strong> predicts
-      <strong>${Math.round(p)}</strong> (${pp(d(est.b) / 100)}); 95% CI: ${Math.round(clamp(p0 + d(est.lo), 0, 100))} to ${Math.round(clamp(p0 + d(est.hi), 0, 100))}.
-      Outlined houses: protests that would disappear.`;
+      <strong>${Math.round(p)}%</strong> (${pp(d(est.b) / 100)}); 95% CI: ${Math.round(lo)}% to ${Math.round(hi)}%.
+      Faded: upper end of the confidence interval. A dashed outline means the prediction goes down.`;
   }
 
   // ------------------------------------------------------------------ ballot boxes
   function renderBallots(viz, data, est, x, o) {
     const s0 = data.mean;
-    const delta = b => b * Math.log(1 + x);                // change in vote share (0-1 scale)
+    const delta = b => VK.voteChange(b, x);                // change in vote share (0-1 scale)
     const s1 = clamp(s0 + delta(est.b), 0, 1), s1hi = clamp(s0 + delta(est.hi), 0, 1);
     const boxes = [
       { title: "Average city", share: s0, hi: s0 },
@@ -192,8 +471,7 @@
           .attr("width", 20).attr("height", 14).attr("rx", 1.5)
           .attr("transform", i => {
             const col = i % 10, row = Math.floor(i / 10);
-            const rot = (Math.sin(i * 12.9898) * 43758.5453 % 1) * 24 - 12;   // fixed pseudo-random tilt
-            return `translate(${14 + col * 23.5},${BH - 72 - row * 19}) rotate(${rot} 10 7)`;
+            return `translate(${14 + col * 23.5},${BH - 72 - row * 19})`;
           });
       });
     }
@@ -269,11 +547,17 @@
   }
 
   // ------------------------------------------------------------------ helpers
-  function pill(label, onClick) {
+  function pill(label, onClick, id) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "pill"; b.textContent = label;
+    if (id) b.dataset.id = id;
     b.addEventListener("click", onClick);
     return b;
+  }
+  function placeboNote(o) {
+    return o && o.placebo
+      ? `<span class="placebo-note"><strong>Placebo test.</strong> These protests (1987–1992) happened long before VK existed (2006), so VK use in 2011 should not predict them. An estimate close to zero supports the paper's design.</span> `
+      : "";
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function signedPct(v) { return (v >= 0 ? "+" : "−") + Math.abs(Math.round(v * 100)) + "%"; }

@@ -3,24 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Social Media and Protest Participation: Evidence from Russia — Replication</title>
+  <title>Does Social Media Bring People onto the Streets? — VK and the 2011 Russian Protests</title>
+  <meta name="description" content="An interactive replication of Enikolopov, Makarin & Petrova (2020): did the Russian social network VK cause the 2011 protests?">
+  <meta property="og:title" content="Does Social Media Bring People onto the Streets?">
+  <meta property="og:description" content="An interactive replication of Enikolopov, Makarin & Petrova (2020), Econometrica: VK and the 2011 Russian protests.">
+  <meta property="og:type" content="website">
+  <!-- Once the site is hosted, add: <meta property="og:image" content="https://YOUR-SITE/assets/img/hero.jpg"> -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2330'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23c9a227' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23b8322a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Oswald:wght@500..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top">VK &amp; Protests — Replication</a>
+    <a class="brand" href="#top">VK &amp; Protests</a>
     <nav>
-      <a href="#overview">Overview</a>
-      <a href="#data">Data &amp; Method</a>
+      <a href="#overview">Summary</a>
+      <a href="#data">Method</a>
       <a href="#map">Map</a>
-      <a href="#crowd">OLS vs IV</a>
+      <a href="#first-stage">Instrument</a>
+      <a href="#crowd">Protests</a>
       <a href="#ballots">Elections</a>
-      <a href="#results">Tables</a>
+      <a href="#results">Numbers</a>
       <a href="#figures">Figures</a>
-      <a href="#evaluation">Evaluation</a>
+      <a href="#evaluation">Trust</a>
       <a href="#extension">Extension</a>
+      <a href="#quiz">Quiz</a>
     </nav>
   </div>
 </header>
@@ -30,36 +41,47 @@
   <section class="hero">
     <div class="wrap">
       <p class="kicker">Empirical Methods · Replication project</p>
-      <h1>Social Media and Protest Participation: Evidence from Russia</h1>
-      <p class="lede">Enikolopov, Makarin &amp; Petrova (2020), <em>Econometrica</em>.
-        Does social media penetration increase protest participation? We replicate the
-        paper's main results and present them interactively. The running theme: why a simple
-        comparison (OLS) understates the effect, and how an instrument (IV) fixes it.</p>
-      <p class="authors">[Your Name 1] · [Your Name 2] · [Your Name 3] · [Your Name 4]</p>
+      <h1>Does social media bring people onto the streets?</h1>
+      <p class="lede">In December 2011, tens of thousands of Russians protested against electoral fraud. Did the
+        country's biggest social network, VK, help them get there? We replicate
+        Enikolopov, Makarin &amp; Petrova (2020, <em>Econometrica</em>) and let you explore the answer.</p>
+      <p class="authors">[Team name] · Empirical Methods, University of Zurich, HS 2026</p>
     </div>
-    <p class="photo-credit">Photo: Moscow protest, December 2011. [Add photographer &amp; license]</p>
+    <p class="photo-credit">Photo: Rally on Sakharov Avenue, Moscow, 24 December 2011. [Author], Wikimedia Commons, [licence].</p>
   </section>
 
-  <!-- ===================================================== OVERVIEW -->
+  <!-- ===================================================== SUMMARY -->
   <section id="overview">
     <div class="wrap">
-      <h2>Overview</h2>
-      <div class="cards">
-        <div class="card"><h3>Question</h3><p>[Does the spread of VKontakte (VK) cause higher protest participation in the 2011–2012 Russian protest wave?]</p></div>
-        <div class="card"><h3>Identification</h3><p>[IV: VK penetration instrumented with the home-city origin of students who studied at the same university as VK's founder.]</p></div>
-        <div class="card"><h3>Main finding</h3><p>[Summarise the headline coefficient once replicated.]</p></div>
-        <div class="card"><h3>Our replication</h3><p>[Did the numbers match? One sentence.]</p></div>
+      <h2>In a nutshell</h2>
+      <div class="summary-box">
+        <div class="summary-item">
+          <span class="summary-label">The question</span>
+          <p>Does social media make it easier for people to organise protests, or do protest-minded people simply use more social media?</p>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">The trick</span>
+          <p>VK started in 2006 among the classmates of its founder, Pavel Durov, at St Petersburg State University. Their home towns got VK earlier, by luck. Comparing towns that happened to send students in Durov's years with towns that sent students a few years earlier or later works like a natural experiment.</p>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">The finding</span>
+          <p>10% more VK users made a protest about <strong>4.6 percentage points</strong> more likely and protests about <strong>19% larger</strong>. VK did not turn voters against the government; if anything, pro-government votes rose.</p>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Our replication</span>
+          <p>[One sentence: our R code reproduces the paper's main coefficients exactly; small differences in some standard errors come from R vs Stata.]</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================== DATA & METHOD -->
+  <!-- ===================================================== METHOD -->
   <section id="data" class="alt">
     <div class="wrap">
-      <h2>Data &amp; Method</h2>
-      <h3>Data</h3>
-      <p>[Unit of observation, sample of cities, sources for protests, VK users, controls.]</p>
-      <h3>Empirical strategy</h3>
+      <h2>How do you prove that social media causes protests?</h2>
+      <h3>The data</h3>
+      <p>[Unit of observation, sample of 625 cities, sources for protests, VK users, controls.]</p>
+      <h3>The natural experiment: Durov's classmates</h3>
       <div class="equation">
         Protest<sub>c</sub> = β · VK penetration<sub>c</sub> + γ′X<sub>c</sub> + ε<sub>c</sub>
       </div>
@@ -73,10 +95,12 @@
   <!-- ===================================================== MAP -->
   <section id="map">
     <div class="wrap">
-      <h2>Russia's Cities</h2>
+      <h2>625 cities, one protest wave</h2>
       <p>The 625 cities in the paper's sample. Look at the protests, at how different the cities are,
-        and at the instrument: where the VK founder's fellow students came from. Hover over a city for details.
-        Moscow and St Petersburg are marked for orientation but are not in the sample.</p>
+        and at the instrument: where the VK founder's fellow students came from. Hover over a city for details;
+        click or tap it to pin its info box (up to three at once, click empty map space to clear them).
+        Moscow and St Petersburg are marked with gold rings for orientation; the paper leaves them out as outliers.</p>
+      <p class="tip">Tip: press <strong>⛶ Full screen</strong> (top right of the map) to explore it on your whole screen. <kbd>Esc</kbd> closes it.</p>
       <div class="map-stage" id="map-stage">
         <div id="russia-map"></div>
         <div class="map-overlay top-left">
@@ -89,52 +113,84 @@
         </div>
         <div class="map-overlay top-right">
           <div class="pill-row small" id="map-views"></div>
-          <button type="button" class="pill fs-btn" id="map-fullscreen" title="Full screen">⛶</button>
+          <button type="button" class="pill fs-btn" id="map-fullscreen" title="Full screen">⛶ Full screen</button>
         </div>
         <div class="map-overlay bottom-left"><div id="map-legend" class="legend"></div></div>
       </div>
       <p id="map-caption" class="map-caption"></p>
+      <div class="qz" id="map-quiz"></div>
     </div>
   </section>
 
-  <!-- ===================================================== OLS vs IV: CROWD -->
-  <section id="crowd" class="alt">
+  <!-- ===================================================== FIRST STAGE -->
+  <section id="first-stage" class="alt">
     <div class="wrap">
-      <h2>OLS vs IV: How Many More Protesters?</h2>
-      <p>Cities with many VK users differ from other cities in many ways. OLS compares them directly, so
-        those differences contaminate the estimate. IV only uses the part of VK use that comes from the
-        founder's fellow students. Switch between <strong>OLS</strong> and <strong>IV</strong>, and add
-        controls, to see how the predicted crowd changes.</p>
+      <h2>Is the instrument any good?</h2>
+      <p class="subtitle">The first stage: do the founder's fellow students predict VK use?</p>
+      <p>A good instrument must clearly move VK use. Cities that sent more students to St Petersburg State
+        University in <strong class="c-iv">Durov's cohort</strong> should have more VK users. The neighbouring cohorts,
+        one year younger and one year older, are a placebo: their students did not know Durov, so they should not
+        predict VK use once the city's size and other characteristics are held fixed. Move the specification slider
+        to see why the controls matter: without them, every cohort "predicts" VK use, simply because big cities send
+        more students. All numbers come from our Table I.</p>
+      <div class="effect-panel"><div class="slopes" id="first-stage-slopes"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== PROTESTS: OLS vs IV -->
+  <section id="crowd">
+    <div class="wrap">
+      <h2>Does VK bring people onto the streets?</h2>
+      <p class="subtitle">A simple comparison vs. a natural experiment</p>
+      <p>Cities with many VK users differ from other cities in many ways, for example they are bigger and richer.
+        A <strong class="c-ols">simple comparison (OLS)</strong> mixes these differences into the estimate. The
+        <strong class="c-iv">natural experiment (IV)</strong> only uses the part of VK use that comes from the founder's
+        fellow students. Switch between the two, and add controls, to see how the predicted crowd changes.
+        The placebo tabs repeat the exercise for protests from 1987–1992, before VK existed.</p>
       <div class="effect-panel" id="crowd-panel"></div>
+      <div class="bottom-line">
+        <span class="bottom-line-label">Bottom line</span>
+        <p>According to the natural experiment, 10% more VK users made a protest <strong>4.6 percentage points</strong>
+          more likely and protests <strong>19% larger</strong>. The simple comparison finds a much smaller effect.
+          For protests that happened before VK existed, the effect is close to zero, as it should be.</p>
+      </div>
+      <div class="qz" id="protest-quiz"></div>
     </div>
   </section>
 
-  <!-- ===================================================== BALLOTS -->
-  <section id="ballots">
+  <!-- ===================================================== ELECTIONS -->
+  <section id="ballots" class="alt">
     <div class="wrap">
-      <h2>Ballot Boxes: Did VK Change the Pro-Government Vote?</h2>
+      <h2>Did VK turn voters against the government?</h2>
       <p>The same comparison for elections: the vote share of the pro-government party or candidate
-        (United Russia in parliamentary elections, Medvedev and Putin in presidential ones).</p>
+        (United Russia in parliamentary elections, Medvedev and Putin in presidential ones). Pick an election on the timeline.</p>
       <div class="effect-panel" id="ballot-panel"></div>
+      <div class="bottom-line">
+        <span class="bottom-line-label">Bottom line</span>
+        <p>No. VK did not lower support for the government; the natural experiment even suggests a small increase,
+          for example about <strong>+2.4 percentage points</strong> for United Russia in 2011 per 10% more VK users.
+          So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ===================================================== RESULTS -->
-  <section id="results" class="alt">
+  <!-- ===================================================== TABLES -->
+  <section id="results">
     <div class="wrap">
-      <h2>Full Regression Tables</h2>
-      <p>Our replication of the paper's tables, produced by <code>R/Replication_code.Rmd</code>
-        (exported with <code>R/export_for_website.R</code>).</p>
+      <h2>The numbers behind the story</h2>
+      <p>Our replication of the paper's regression tables, produced by <code>R/Replication_code.Rmd</code>
+        (exported with <code>R/export_for_website.R</code>). Columns marked <strong class="c-iv">IV</strong> use the natural
+        experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
       <div class="table-tabs" id="table-tabs"></div>
       <div id="table-container" class="table-container"></div>
     </div>
   </section>
 
   <!-- ===================================================== FIGURES -->
-  <section id="figures">
+  <section id="figures" class="alt">
     <div class="wrap">
-      <h2>Figures</h2>
-      <p>Static figures exported from your replication code (PNG/SVG) go in <code>assets/figures/</code>.</p>
+      <h2>Seeing the data</h2>
+      <p>Static figures exported from our replication code (PNG/SVG) go in <code>assets/figures/</code>.</p>
       <div class="figure-grid">
         <figure>
           <div class="placeholder">Figure 1 placeholder<br><small>assets/figures/figure1.png</small></div>
@@ -149,21 +205,49 @@
   </section>
 
   <!-- ===================================================== EVALUATION -->
-  <section id="evaluation" class="alt">
+  <section id="evaluation">
     <div class="wrap">
-      <h2>Critical Evaluation</h2>
-      <h3>Threats to internal validity</h3>
+      <h2>Can we trust the result?</h2>
+      <h3>What could go wrong</h3>
       <p>[Text.]</p>
-      <h3>Overall assessment</h3>
+      <h3>Our verdict</h3>
       <p>[Text.]</p>
     </div>
   </section>
 
   <!-- ===================================================== EXTENSION -->
-  <section id="extension">
+  <section id="extension" class="alt">
     <div class="wrap">
-      <h2>Extension &amp; Robustness</h2>
+      <h2>Putting it to the test</h2>
       <p>[Text, plus extension table/figure.]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== QUIZ -->
+  <section id="quiz">
+    <div class="wrap">
+      <h2>Test yourself</h2>
+      <p>Three exam-style questions on the paper, getting progressively harder. Try to answer before you open the solution.</p>
+      <!--
+        Possible directions (write the questions and answers in your own words):
+        1. Why do the authors control for the older and younger SPbSU cohorts? What would go wrong without them?
+        2. Name a plausible violation of the exclusion restriction and sign the bias using the omitted variable bias formula.
+        3. The IV estimate (0.47) is about eight times the OLS estimate (0.06). Give two reasons why.
+      -->
+      <div class="quiz">
+        <details>
+          <summary><span class="q-num">1</span><span class="q-text">[Question 1: warm-up]</span></summary>
+          <div class="q-answer"><p>[Answer.]</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">2</span><span class="q-text">[Question 2: applying the course]</span></summary>
+          <div class="q-answer"><p>[Answer.]</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">3</span><span class="q-text">[Question 3: challenging an assumption]</span></summary>
+          <div class="q-answer"><p>[Answer.]</p></div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -171,16 +255,20 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Paper: Enikolopov, R., Makarin, A., &amp; Petrova, M. (2020). Social Media and Protest Participation: Evidence from Russia. <em>Econometrica</em>, 88(4), 1479–1514.</p>
-    <p>Map outlines and rivers: Natural Earth. Charts: d3.js.</p>
+    <p><strong>Paper:</strong> Enikolopov, R., Makarin, A., &amp; Petrova, M. (2020). Social Media and Protest Participation: Evidence from Russia.
+      <em>Econometrica</em>, 88(4), 1479–1514. <a href="https://doi.org/10.3982/ECTA14281">doi.org/10.3982/ECTA14281</a></p>
+    <p><strong>Data &amp; code:</strong> authors' replication package ([link]) · our code on GitHub ([link to repository])</p>
+    <p><strong>Credits:</strong> header photo: [Author], Wikimedia Commons, [licence]. Map outlines and rivers: Natural Earth. City photos: Wikipedia. Charts: d3.js.</p>
   </div>
 </footer>
 
 <script src="vendor/d3/d3.min.js"></script>
 <script src="data/site_data.js"></script>
 <script src="js/data.js"></script>
+<script src="js/formulas.js"></script>
 <script src="js/tables.js"></script>
 <script src="js/map.js"></script>
 <script src="js/effects.js"></script>
+<script src="js/quiz.js"></script>
 </body>
 </html>

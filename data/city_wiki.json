@@ -1,0 +1,2502 @@
+{
+ "": {
+  "title": "Surovikino",
+  "name": "Surovikino"
+ },
+ "Abakan": {
+  "title": "Abakan",
+  "name": "Abakan"
+ },
+ "Abdulino": {
+  "title": "Abdulino",
+  "name": "Abdulino"
+ },
+ "Achinsk": {
+  "title": "Achinsk",
+  "name": "Achinsk"
+ },
+ "Ahtubinsk": {
+  "title": "Akhtubinsk",
+  "name": "Akhtubinsk"
+ },
+ "Aksaj": {
+  "title": "Aksay, Rostov Oblast",
+  "name": "Aksay"
+ },
+ "Al'met'evsk": {
+  "title": "Almetyevsk",
+  "name": "Almetyevsk"
+ },
+ "Alagir": {
+  "title": "Alagir",
+  "name": "Alagir"
+ },
+ "Alapaevsk": {
+  "title": "Alapayevsk",
+  "name": "Alapayevsk"
+ },
+ "Alatyr'": {
+  "title": "Alatyr, Chuvash Republic",
+  "name": "Alatyr"
+ },
+ "Alejsk": {
+  "title": "Aleysk",
+  "name": "Aleysk"
+ },
+ "Aleksandrov": {
+  "title": "Alexandrov, Vladimir Oblast",
+  "name": "Alexandrov"
+ },
+ "Alekseevka": {
+  "title": "Alexeyevka, Belgorod Oblast",
+  "name": "Alexeyevka"
+ },
+ "Aleksin": {
+  "title": "Aleksin",
+  "name": "Aleksin"
+ },
+ "Amursk": {
+  "title": "Amursk",
+  "name": "Amursk"
+ },
+ "Anapa": {
+  "title": "Anapa",
+  "name": "Anapa"
+ },
+ "Angarsk": {
+  "title": "Angarsk",
+  "name": "Angarsk"
+ },
+ "Anzhero-Sudzhensk": {
+  "title": "Anzhero-Sudzhensk",
+  "name": "Anzhero-Sudzhensk"
+ },
+ "Apatity": {
+  "title": "Apatity",
+  "name": "Apatity"
+ },
+ "Arhangel'sk": {
+  "title": "Arkhangelsk",
+  "name": "Arkhangelsk"
+ },
+ "Armavir": {
+  "title": "Armavir, Russia",
+  "name": "Armavir"
+ },
+ "Arsen'ev": {
+  "title": "Arsenyev",
+  "name": "Arsenyev"
+ },
+ "Artem": {
+  "title": "Artyom, Russia",
+  "name": "Artyom"
+ },
+ "Artemovskij": {
+  "title": "Artyomovsky, Sverdlovsk Oblast",
+  "name": "Artyomovsky"
+ },
+ "Arzamas": {
+  "title": "Arzamas",
+  "name": "Arzamas"
+ },
+ "Asbest": {
+  "title": "Asbest",
+  "name": "Asbest"
+ },
+ "Asha": {
+  "title": "Asha, Russia",
+  "name": "Asha"
+ },
+ "Asino": {
+  "title": "Asino",
+  "name": "Asino"
+ },
+ "Astrahan'": {
+  "title": "Astrakhan",
+  "name": "Astrakhan"
+ },
+ "Atkarsk": {
+  "title": "Atkarsk",
+  "name": "Atkarsk"
+ },
+ "Aznakaevo": {
+  "title": "Aznakayevo",
+  "name": "Aznakayevo"
+ },
+ "Azov": {
+  "title": "Azov",
+  "name": "Azov"
+ },
+ "Baksan": {
+  "title": "Baksan (town)",
+  "name": "Baksan"
+ },
+ "Balabanovo": {
+  "title": "Balabanovo, Kaluga Oblast",
+  "name": "Balabanovo"
+ },
+ "Balahna": {
+  "title": "Balakhna",
+  "name": "Balakhna"
+ },
+ "Balakovo": {
+  "title": "Balakovo",
+  "name": "Balakovo"
+ },
+ "Balashiha": {
+  "title": "Balashikha",
+  "name": "Balashikha"
+ },
+ "Balashov": {
+  "title": "Balashov (town)",
+  "name": "Balashov"
+ },
+ "Baltijsk": {
+  "title": "Baltiysk",
+  "name": "Baltiysk"
+ },
+ "Barabinsk": {
+  "title": "Barabinsk",
+  "name": "Barabinsk"
+ },
+ "Barnaul": {
+  "title": "Barnaul",
+  "name": "Barnaul"
+ },
+ "Barysh": {
+  "title": "Barysh",
+  "name": "Barysh"
+ },
+ "Batajsk": {
+  "title": "Bataysk",
+  "name": "Bataysk"
+ },
+ "Bavly": {
+  "title": "Bavly",
+  "name": "Bavly"
+ },
+ "Belaja Kalitva": {
+  "title": "Belaya Kalitva",
+  "name": "Belaya Kalitva"
+ },
+ "Belebej": {
+  "title": "Belebey",
+  "name": "Belebey"
+ },
+ "Belgorod": {
+  "title": "Belgorod",
+  "name": "Belgorod"
+ },
+ "Belogorsk": {
+  "title": "Belogorsk, Amur Oblast",
+  "name": "Belogorsk"
+ },
+ "Belorechensk": {
+  "title": "Belorechensk, Krasnodar Krai",
+  "name": "Belorechensk"
+ },
+ "Beloreck": {
+  "title": "Beloretsk",
+  "name": "Beloretsk"
+ },
+ "Belovo": {
+  "title": "Belovo, Kemerovo Oblast",
+  "name": "Belovo"
+ },
+ "Berdsk": {
+  "title": "Berdsk",
+  "name": "Berdsk"
+ },
+ "Berezniki": {
+  "title": "Berezniki",
+  "name": "Berezniki"
+ },
+ "Berezovskij": {
+  "title": "Beryozovsky, Kemerovo Oblast",
+  "name": "Beryozovsky"
+ },
+ "Beslan": {
+  "title": "Beslan",
+  "name": "Beslan"
+ },
+ "Bezheck": {
+  "title": "Bezhetsk",
+  "name": "Bezhetsk"
+ },
+ "Bijsk": {
+  "title": "Biysk",
+  "name": "Biysk"
+ },
+ "Birobidzhan": {
+  "title": "Birobidzhan",
+  "name": "Birobidzhan"
+ },
+ "Birsk": {
+  "title": "Birsk",
+  "name": "Birsk"
+ },
+ "Blagodarnyj": {
+  "title": "Blagodarny, Stavropol Krai",
+  "name": "Blagodarny"
+ },
+ "Blagoveshhensk": {
+  "title": "Blagoveshchensk",
+  "name": "Blagoveshchensk"
+ },
+ "Bogdanovich": {
+  "title": "Bogdanovich (town)",
+  "name": "Bogdanovich"
+ },
+ "Bogorodick": {
+  "title": "Bogoroditsk",
+  "name": "Bogoroditsk"
+ },
+ "Bogorodsk": {
+  "title": "Bogorodsk, Bogorodsky District, Nizhny Novgorod Oblast",
+  "name": "Bogorodsk"
+ },
+ "Bogotol": {
+  "title": "Bogotol",
+  "name": "Bogotol"
+ },
+ "Bol'shoj Kamen'": {
+  "title": "Bolshoy Kamen",
+  "name": "Bolshoy Kamen"
+ },
+ "Bologoe": {
+  "title": "Bologoye, Tver Oblast",
+  "name": "Bologoye"
+ },
+ "Bor": {
+  "title": "Bor, Nizhny Novgorod Oblast",
+  "name": "Bor"
+ },
+ "Borisoglebsk": {
+  "title": "Borisoglebsk",
+  "name": "Borisoglebsk"
+ },
+ "Borodino": {
+  "title": "Borodino, Krasnoyarsk Krai",
+  "name": "Borodino"
+ },
+ "Borovichi": {
+  "title": "Borovichi",
+  "name": "Borovichi"
+ },
+ "Borzja": {
+  "title": "Borzya",
+  "name": "Borzya"
+ },
+ "Bratsk": {
+  "title": "Bratsk",
+  "name": "Bratsk"
+ },
+ "Brjansk": {
+  "title": "Bryansk",
+  "name": "Bryansk"
+ },
+ "Bugul'ma": {
+  "title": "Bugulma",
+  "name": "Bugulma"
+ },
+ "Buguruslan": {
+  "title": "Buguruslan",
+  "name": "Buguruslan"
+ },
+ "Buj": {
+  "title": "Buy, Kostroma Oblast",
+  "name": "Buy"
+ },
+ "Bujnaksk": {
+  "title": "Buynaksk",
+  "name": "Buynaksk"
+ },
+ "Buzuluk": {
+  "title": "Buzuluk, Orenburg Oblast",
+  "name": "Buzuluk"
+ },
+ "Chajkovskij": {
+  "title": "Chaykovsky, Perm Krai",
+  "name": "Chaykovsky"
+ },
+ "Chapaevsk": {
+  "title": "Chapayevsk",
+  "name": "Chapayevsk"
+ },
+ "Chebarkul'": {
+  "title": "Chebarkul",
+  "name": "Chebarkul"
+ },
+ "Cheboksary": {
+  "title": "Cheboksary",
+  "name": "Cheboksary"
+ },
+ "Chehov": {
+  "title": "Chekhov, Moscow Oblast",
+  "name": "Chekhov"
+ },
+ "Cheljabinsk": {
+  "title": "Chelyabinsk",
+  "name": "Chelyabinsk"
+ },
+ "Cheremhovo": {
+  "title": "Cheremkhovo",
+  "name": "Cheremkhovo"
+ },
+ "Cherepanovo": {
+  "title": "Cherepanovo, Novosibirsk Oblast",
+  "name": "Cherepanovo"
+ },
+ "Cherepovec": {
+  "title": "Cherepovets",
+  "name": "Cherepovets"
+ },
+ "Cherkessk": {
+  "title": "Cherkessk",
+  "name": "Cherkessk"
+ },
+ "Chernjahovsk": {
+  "title": "Chernyakhovsk",
+  "name": "Chernyakhovsk"
+ },
+ "Chernogorsk": {
+  "title": "Chernogorsk",
+  "name": "Chernogorsk"
+ },
+ "Chernushka": {
+  "title": "Chernushka, Chernushinsky District, Perm Krai",
+  "name": "Chernushka"
+ },
+ "Chistopol'": {
+  "title": "Chistopol",
+  "name": "Chistopol"
+ },
+ "Chita": {
+  "title": "Chita, Zabaykalsky Krai",
+  "name": "Chita"
+ },
+ "Chusovoj": {
+  "title": "Chusovoy",
+  "name": "Chusovoy"
+ },
+ "Dagestanskie Ogni": {
+  "title": "Dagestanskiye Ogni",
+  "name": "Dagestanskiye Ogni"
+ },
+ "Dal'negorsk": {
+  "title": "Dalnegorsk",
+  "name": "Dalnegorsk"
+ },
+ "Dal'nerechensk": {
+  "title": "Dalnerechensk",
+  "name": "Dalnerechensk"
+ },
+ "Dankov": {
+  "title": "Dankov",
+  "name": "Dankov"
+ },
+ "Davlekanovo": {
+  "title": "Davlekanovo",
+  "name": "Davlekanovo"
+ },
+ "Dedovsk": {
+  "title": "Dedovsk",
+  "name": "Dedovsk"
+ },
+ "Derbent": {
+  "title": "Derbent",
+  "name": "Derbent"
+ },
+ "Desnogorsk": {
+  "title": "Desnogorsk",
+  "name": "Desnogorsk"
+ },
+ "Dimitrovgrad": {
+  "title": "Dimitrovgrad, Russia",
+  "name": "Dimitrovgrad"
+ },
+ "Divnogorsk": {
+  "title": "Divnogorsk",
+  "name": "Divnogorsk"
+ },
+ "Djat'kovo": {
+  "title": "Dyatkovo",
+  "name": "Dyatkovo"
+ },
+ "Djurtjuli": {
+  "title": "Dyurtyuli",
+  "name": "Dyurtyuli"
+ },
+ "Dmitrov": {
+  "title": "Dmitrov",
+  "name": "Dmitrov"
+ },
+ "Dobrjanka": {
+  "title": "Dobryanka, Perm Krai",
+  "name": "Dobryanka"
+ },
+ "Dolgoprudnyj": {
+  "title": "Dolgoprudny",
+  "name": "Dolgoprudny"
+ },
+ "Domodedovo": {
+  "title": "Domodedovo (town)",
+  "name": "Domodedovo"
+ },
+ "Doneck": {
+  "title": "Donetsk, Rostov Oblast",
+  "name": "Donetsk"
+ },
+ "Donskoj": {
+  "title": "Donskoy, Tula Oblast",
+  "name": "Donskoy"
+ },
+ "Dubna": {
+  "title": "Dubna",
+  "name": "Dubna"
+ },
+ "Dzerzhinsk": {
+  "title": "Dzerzhinsk, Russia",
+  "name": "Dzerzhinsk"
+ },
+ "Dzerzhinskij": {
+  "title": "Dzerzhinsky, Moscow Oblast",
+  "name": "Dzerzhinsky"
+ },
+ "Fokino": {
+  "title": "Fokino, Primorsky Krai",
+  "name": "Fokino"
+ },
+ "Frjazino": {
+  "title": "Fryazino",
+  "name": "Fryazino"
+ },
+ "Frolovo": {
+  "title": "Frolovo",
+  "name": "Frolovo"
+ },
+ "Furmanov": {
+  "title": "Furmanov, Ivanovo Oblast",
+  "name": "Furmanov"
+ },
+ "Gagarin": {
+  "title": "Gagarin, Smolensk Oblast",
+  "name": "Gagarin"
+ },
+ "Gaj": {
+  "title": "Gay, Orenburg Oblast",
+  "name": "Gay"
+ },
+ "Gatchina": {
+  "title": "Gatchina",
+  "name": "Gatchina"
+ },
+ "Gelendzhik": {
+  "title": "Gelendzhik",
+  "name": "Gelendzhik"
+ },
+ "Georgievsk": {
+  "title": "Georgiyevsk",
+  "name": "Georgiyevsk"
+ },
+ "Glazov": {
+  "title": "Glazov",
+  "name": "Glazov"
+ },
+ "Golicyno": {
+  "title": "Golitsyno, Moscow Oblast",
+  "name": "Golitsyno"
+ },
+ "Gorjachij Kljuch": {
+  "title": "Goryachy Klyuch, Krasnodar Krai",
+  "name": "Goryachy Klyuch"
+ },
+ "Gorno-Altajsk": {
+  "title": "Gorno-Altaysk",
+  "name": "Gorno-Altaysk"
+ },
+ "Gorodec": {
+  "title": "Gorodets, Nizhny Novgorod Oblast",
+  "name": "Gorodets"
+ },
+ "Grjazi": {
+  "title": "Gryazi",
+  "name": "Gryazi"
+ },
+ "Gubaha": {
+  "title": "Gubakha",
+  "name": "Gubakha"
+ },
+ "Gubkin": {
+  "title": "Gubkin",
+  "name": "Gubkin"
+ },
+ "Gukovo": {
+  "title": "Gukovo",
+  "name": "Gukovo"
+ },
+ "Gus'-Hrustal'nyj": {
+  "title": "Gus-Khrustalny (town)",
+  "name": "Gus-Khrustalny"
+ },
+ "Gusev": {
+  "title": "Gusev, Kaliningrad Oblast",
+  "name": "Gusev"
+ },
+ "Habarovsk": {
+  "title": "Khabarovsk",
+  "name": "Khabarovsk"
+ },
+ "Hanty-Mansijsk": {
+  "title": "Khanty-Mansiysk",
+  "name": "Khanty-Mansiysk"
+ },
+ "Hasavjurt": {
+  "title": "Khasavyurt",
+  "name": "Khasavyurt"
+ },
+ "Himki": {
+  "title": "Khimki",
+  "name": "Khimki"
+ },
+ "Holmsk": {
+  "title": "Kholmsk",
+  "name": "Kholmsk"
+ },
+ "Hot'kovo": {
+  "title": "Khotkovo, Moscow Oblast",
+  "name": "Khotkovo"
+ },
+ "Inta": {
+  "title": "Inta",
+  "name": "Inta"
+ },
+ "Inza": {
+  "title": "Inza, Russia",
+  "name": "Inza"
+ },
+ "Irbit": {
+  "title": "Irbit",
+  "name": "Irbit"
+ },
+ "Irkutsk": {
+  "title": "Irkutsk",
+  "name": "Irkutsk"
+ },
+ "Ishim": {
+  "title": "Ishim, Tyumen Oblast",
+  "name": "Ishim"
+ },
+ "Ishimbaj": {
+  "title": "Ishimbay",
+  "name": "Ishimbay"
+ },
+ "Isil'kul'": {
+  "title": "Isilkul",
+  "name": "Isilkul"
+ },
+ "Iskitim": {
+  "title": "Iskitim",
+  "name": "Iskitim"
+ },
+ "Istra": {
+  "title": "Istra, Istrinsky District, Moscow Oblast",
+  "name": "Istra"
+ },
+ "Ivanovo": {
+  "title": "Ivanovo",
+  "name": "Ivanovo"
+ },
+ "Ivanteevka": {
+  "title": "Ivanteyevka, Moscow Oblast",
+  "name": "Ivanteyevka"
+ },
+ "Izberbash": {
+  "title": "Izberbash",
+  "name": "Izberbash"
+ },
+ "Izhevsk": {
+  "title": "Izhevsk",
+  "name": "Izhevsk"
+ },
+ "Izobil'nyj": {
+  "title": "Izobilny, Stavropol Krai",
+  "name": "Izobilny"
+ },
+ "Jakutsk": {
+  "title": "Yakutsk",
+  "name": "Yakutsk"
+ },
+ "Jalutorovsk": {
+  "title": "Yalutorovsk",
+  "name": "Yalutorovsk"
+ },
+ "Janaul": {
+  "title": "Yanaul",
+  "name": "Yanaul"
+ },
+ "Jaransk": {
+  "title": "Yaransk",
+  "name": "Yaransk"
+ },
+ "Jarcevo": {
+  "title": "Yartsevo, Smolensk Oblast",
+  "name": "Yartsevo"
+ },
+ "Jaroslavl'": {
+  "title": "Yaroslavl",
+  "name": "Yaroslavl"
+ },
+ "Jarovoe": {
+  "title": "Yarovoye, Altai Krai",
+  "name": "Yarovoye"
+ },
+ "Jefremov": {
+  "title": "Yefremov (town)",
+  "name": "Yefremov"
+ },
+ "Jegor'evsk": {
+  "title": "Yegoryevsk",
+  "name": "Yegoryevsk"
+ },
+ "Jejsk": {
+  "title": "Yeysk",
+  "name": "Yeysk"
+ },
+ "Jekaterinburg": {
+  "title": "Yekaterinburg",
+  "name": "Yekaterinburg"
+ },
+ "Jelabuga": {
+  "title": "Yelabuga",
+  "name": "Yelabuga"
+ },
+ "Jelec": {
+  "title": "Yelets",
+  "name": "Yelets"
+ },
+ "Jelektrostal'": {
+  "title": "Elektrostal",
+  "name": "Elektrostal"
+ },
+ "Jelista": {
+  "title": "Elista",
+  "name": "Elista"
+ },
+ "Jelizovo": {
+  "title": "Yelizovo",
+  "name": "Yelizovo"
+ },
+ "Jemanzhelinsk": {
+  "title": "Yemanzhelinsk",
+  "name": "Yemanzhelinsk"
+ },
+ "Jengel's": {
+  "title": "Engels, Saratov Oblast",
+  "name": "Engels"
+ },
+ "Jenisejsk": {
+  "title": "Yeniseysk",
+  "name": "Yeniseysk"
+ },
+ "Jessentuki": {
+  "title": "Yessentuki",
+  "name": "Yessentuki"
+ },
+ "Joshkar-Ola": {
+  "title": "Yoshkar-Ola",
+  "name": "Yoshkar-Ola"
+ },
+ "Jubilejnyj": {
+  "title": "Yubileyny, Moscow Oblast",
+  "name": "Yubileyny"
+ },
+ "Jugorsk": {
+  "title": "Yugorsk",
+  "name": "Yugorsk"
+ },
+ "Jur'ev-Pol'skij": {
+  "title": "Yuryev-Polsky (town)",
+  "name": "Yuryev-Polsky"
+ },
+ "Jurga": {
+  "title": "Yurga",
+  "name": "Yurga"
+ },
+ "Juzhno-Sahalinsk": {
+  "title": "Yuzhno-Sakhalinsk",
+  "name": "Yuzhno-Sakhalinsk"
+ },
+ "Juzhnoural'sk": {
+  "title": "Yuzhnouralsk",
+  "name": "Yuzhnouralsk"
+ },
+ "Kachkanar": {
+  "title": "Kachkanar",
+  "name": "Kachkanar"
+ },
+ "Kalachinsk": {
+  "title": "Kalachinsk",
+  "name": "Kalachinsk"
+ },
+ "Kaliningrad": {
+  "title": "Kaliningrad",
+  "name": "Kaliningrad"
+ },
+ "Kalininsk": {
+  "title": "Kalininsk, Saratov Oblast",
+  "name": "Kalininsk"
+ },
+ "Kaltan": {
+  "title": "Kaltan",
+  "name": "Kaltan"
+ },
+ "Kaluga": {
+  "title": "Kaluga",
+  "name": "Kaluga"
+ },
+ "Kamen'-na-Obi": {
+  "title": "Kamen-na-Obi",
+  "name": "Kamen-na-Obi"
+ },
+ "Kamensk-Shahtinskij": {
+  "title": "Kamensk-Shakhtinsky",
+  "name": "Kamensk-Shakhtinsky"
+ },
+ "Kamensk-Ural'skij": {
+  "title": "Kamensk-Uralsky",
+  "name": "Kamensk-Uralsky"
+ },
+ "Kamyshin": {
+  "title": "Kamyshin",
+  "name": "Kamyshin"
+ },
+ "Kamyshlov": {
+  "title": "Kamyshlov",
+  "name": "Kamyshlov"
+ },
+ "Kanash": {
+  "title": "Kanash",
+  "name": "Kanash"
+ },
+ "Kandalaksha": {
+  "title": "Kandalaksha",
+  "name": "Kandalaksha"
+ },
+ "Kansk": {
+  "title": "Kansk",
+  "name": "Kansk"
+ },
+ "Karabulak": {
+  "title": "Karabulak, Republic of Ingushetia",
+  "name": "Karabulak"
+ },
+ "Karachev": {
+  "title": "Karachev",
+  "name": "Karachev"
+ },
+ "Karpinsk": {
+  "title": "Karpinsk",
+  "name": "Karpinsk"
+ },
+ "Kartaly": {
+  "title": "Kartaly",
+  "name": "Kartaly"
+ },
+ "Kashira": {
+  "title": "Kashira",
+  "name": "Kashira"
+ },
+ "Kasimov": {
+  "title": "Kasimov",
+  "name": "Kasimov"
+ },
+ "Kaspijsk": {
+  "title": "Kaspiysk",
+  "name": "Kaspiysk"
+ },
+ "Katav-Ivanovsk": {
+  "title": "Katav-Ivanovsk",
+  "name": "Katav-Ivanovsk"
+ },
+ "Kazan'": {
+  "title": "Kazan",
+  "name": "Kazan"
+ },
+ "Kemerovo": {
+  "title": "Kemerovo",
+  "name": "Kemerovo"
+ },
+ "Kimovsk": {
+  "title": "Kimovsk",
+  "name": "Kimovsk"
+ },
+ "Kimry": {
+  "title": "Kimry",
+  "name": "Kimry"
+ },
+ "Kinel'": {
+  "title": "Kinel",
+  "name": "Kinel"
+ },
+ "Kineshma": {
+  "title": "Kineshma",
+  "name": "Kineshma"
+ },
+ "Kingisepp": {
+  "title": "Kingisepp",
+  "name": "Kingisepp"
+ },
+ "Kireevsk": {
+  "title": "Kireyevsk",
+  "name": "Kireyevsk"
+ },
+ "Kirishi": {
+  "title": "Kirishi",
+  "name": "Kirishi"
+ },
+ "Kirov": {
+  "title": "Kirov, Kaluga Oblast",
+  "name": "Kirov"
+ },
+ "Kirovgrad": {
+  "title": "Kirovgrad",
+  "name": "Kirovgrad"
+ },
+ "Kirovo-Chepeck": {
+  "title": "Kirovo-Chepetsk",
+  "name": "Kirovo-Chepetsk"
+ },
+ "Kirovsk": {
+  "title": "Kirovsk, Leningrad Oblast",
+  "name": "Kirovsk"
+ },
+ "Kirzhach": {
+  "title": "Kirzhach",
+  "name": "Kirzhach"
+ },
+ "Kiselevsk": {
+  "title": "Kiselyovsk",
+  "name": "Kiselyovsk"
+ },
+ "Kislovodsk": {
+  "title": "Kislovodsk",
+  "name": "Kislovodsk"
+ },
+ "Kizel": {
+  "title": "Kizel",
+  "name": "Kizel"
+ },
+ "Kiziljurt": {
+  "title": "Kizilyurt",
+  "name": "Kizilyurt"
+ },
+ "Kizljar": {
+  "title": "Kizlyar",
+  "name": "Kizlyar"
+ },
+ "Klimovsk": {
+  "title": "Klimovsk",
+  "name": "Klimovsk"
+ },
+ "Klin": {
+  "title": "Klin, Klinsky District, Moscow Oblast",
+  "name": "Klin"
+ },
+ "Klincy": {
+  "title": "Klintsy",
+  "name": "Klintsy"
+ },
+ "Kohma": {
+  "title": "Kokhma",
+  "name": "Kokhma"
+ },
+ "Kol'chugino": {
+  "title": "Kolchugino, Vladimir Oblast",
+  "name": "Kolchugino"
+ },
+ "Kolomna": {
+  "title": "Kolomna",
+  "name": "Kolomna"
+ },
+ "Kolpashevo": {
+  "title": "Kolpashevo",
+  "name": "Kolpashevo"
+ },
+ "Komsomol'sk-na-Amure": {
+  "title": "Komsomolsk-on-Amur",
+  "name": "Komsomolsk-on-Amur"
+ },
+ "Konakovo": {
+  "title": "Konakovo",
+  "name": "Konakovo"
+ },
+ "Kondopoga": {
+  "title": "Kondopoga",
+  "name": "Kondopoga"
+ },
+ "Kopejsk": {
+  "title": "Kopeysk",
+  "name": "Kopeysk"
+ },
+ "Korjazhma": {
+  "title": "Koryazhma",
+  "name": "Koryazhma"
+ },
+ "Korkino": {
+  "title": "Korkino, Chelyabinsk Oblast",
+  "name": "Korkino"
+ },
+ "Korolev": {
+  "title": "Korolyov, Moscow Oblast",
+  "name": "Korolyov"
+ },
+ "Korsakov": {
+  "title": "Korsakov (town)",
+  "name": "Korsakov"
+ },
+ "Kostomuksha": {
+  "title": "Kostomuksha",
+  "name": "Kostomuksha"
+ },
+ "Kostroma": {
+  "title": "Kostroma",
+  "name": "Kostroma"
+ },
+ "Kotel'nich": {
+  "title": "Kotelnich",
+  "name": "Kotelnich"
+ },
+ "Kotel'nikovo": {
+  "title": "Kotelnikovo, Volgograd Oblast",
+  "name": "Kotelnikovo"
+ },
+ "Kotlas": {
+  "title": "Kotlas",
+  "name": "Kotlas"
+ },
+ "Kotovo": {
+  "title": "Kotovo, Volgograd Oblast",
+  "name": "Kotovo"
+ },
+ "Kotovsk": {
+  "title": "Kotovsk, Russia",
+  "name": "Kotovsk"
+ },
+ "Kovdor": {
+  "title": "Kovdor",
+  "name": "Kovdor"
+ },
+ "Kovrov": {
+  "title": "Kovrov",
+  "name": "Kovrov"
+ },
+ "Kovylkino": {
+  "title": "Kovylkino",
+  "name": "Kovylkino"
+ },
+ "Koz'modem'jansk": {
+  "title": "Kozmodemyansk, Mari El Republic",
+  "name": "Kozmodemyansk"
+ },
+ "Kozel'sk": {
+  "title": "Kozelsk",
+  "name": "Kozelsk"
+ },
+ "Krasnoarmejsk": {
+  "title": "Krasnoarmeysk, Moscow Oblast",
+  "name": "Krasnoarmeysk"
+ },
+ "Krasnodar": {
+  "title": "Krasnodar",
+  "name": "Krasnodar"
+ },
+ "Krasnogorsk": {
+  "title": "Krasnogorsk, Moscow Oblast",
+  "name": "Krasnogorsk"
+ },
+ "Krasnojarsk": {
+  "title": "Krasnoyarsk",
+  "name": "Krasnoyarsk"
+ },
+ "Krasnokamensk": {
+  "title": "Krasnokamensk, Zabaykalsky Krai",
+  "name": "Krasnokamensk"
+ },
+ "Krasnokamsk": {
+  "title": "Krasnokamsk",
+  "name": "Krasnokamsk"
+ },
+ "Krasnotur'insk": {
+  "title": "Krasnoturyinsk",
+  "name": "Krasnoturyinsk"
+ },
+ "Krasnoufimsk": {
+  "title": "Krasnoufimsk",
+  "name": "Krasnoufimsk"
+ },
+ "Krasnoural'sk": {
+  "title": "Krasnouralsk",
+  "name": "Krasnouralsk"
+ },
+ "Krasnyj Sulin": {
+  "title": "Krasny Sulin",
+  "name": "Krasny Sulin"
+ },
+ "Kropotkin": {
+  "title": "Kropotkin, Krasnodar Krai",
+  "name": "Kropotkin"
+ },
+ "Krymsk": {
+  "title": "Krymsk",
+  "name": "Krymsk"
+ },
+ "Kstovo": {
+  "title": "Kstovo",
+  "name": "Kstovo"
+ },
+ "Kudymkar": {
+  "title": "Kudymkar",
+  "name": "Kudymkar"
+ },
+ "Kujbyshev": {
+  "title": "Kuybyshev, Novosibirsk Oblast",
+  "name": "Kuybyshev"
+ },
+ "Kulebaki": {
+  "title": "Kulebaki",
+  "name": "Kulebaki"
+ },
+ "Kumertau": {
+  "title": "Kumertau",
+  "name": "Kumertau"
+ },
+ "Kungur": {
+  "title": "Kungur",
+  "name": "Kungur"
+ },
+ "Kurchatov": {
+  "title": "Kurchatov, Russia",
+  "name": "Kurchatov"
+ },
+ "Kurgan": {
+  "title": "Kurgan, Kurgan Oblast",
+  "name": "Kurgan"
+ },
+ "Kurovskoe": {
+  "title": "Kurovskoye, Moscow Oblast",
+  "name": "Kurovskoye"
+ },
+ "Kursk": {
+  "title": "Kursk",
+  "name": "Kursk"
+ },
+ "Kushva": {
+  "title": "Kushva",
+  "name": "Kushva"
+ },
+ "Kuvandyk": {
+  "title": "Kuvandyk",
+  "name": "Kuvandyk"
+ },
+ "Kuzneck": {
+  "title": "Kuznetsk",
+  "name": "Kuznetsk"
+ },
+ "Kyshtym": {
+  "title": "Kyshtym",
+  "name": "Kyshtym"
+ },
+ "Kyzyl": {
+  "title": "Kyzyl",
+  "name": "Kyzyl"
+ },
+ "L'gov": {
+  "title": "Lgov, Kursk Oblast",
+  "name": "Lgov"
+ },
+ "Labinsk": {
+  "title": "Labinsk",
+  "name": "Labinsk"
+ },
+ "Labytnangi": {
+  "title": "Labytnangi",
+  "name": "Labytnangi"
+ },
+ "Langepas": {
+  "title": "Langepas",
+  "name": "Langepas"
+ },
+ "Lebedjan'": {
+  "title": "Lebedyan",
+  "name": "Lebedyan"
+ },
+ "Leninogorsk": {
+  "title": "Leninogorsk, Russia",
+  "name": "Leninogorsk"
+ },
+ "Leninsk-Kuzneckij": {
+  "title": "Leninsk-Kuznetsky (city)",
+  "name": "Leninsk-Kuznetsky"
+ },
+ "Lensk": {
+  "title": "Lensk",
+  "name": "Lensk"
+ },
+ "Lermontov": {
+  "title": "Lermontov (town)",
+  "name": "Lermontov"
+ },
+ "Lesnoj": {
+  "title": "Lesnoy, Sverdlovsk Oblast",
+  "name": "Lesnoy"
+ },
+ "Lesosibirsk": {
+  "title": "Lesosibirsk",
+  "name": "Lesosibirsk"
+ },
+ "Lesozavodsk": {
+  "title": "Lesozavodsk",
+  "name": "Lesozavodsk"
+ },
+ "Lipeck": {
+  "title": "Lipetsk",
+  "name": "Lipetsk"
+ },
+ "Liski": {
+  "title": "Liski, Voronezh Oblast",
+  "name": "Liski"
+ },
+ "Livny": {
+  "title": "Livny",
+  "name": "Livny"
+ },
+ "Ljantor": {
+  "title": "Lyantor",
+  "name": "Lyantor"
+ },
+ "Ljubercy": {
+  "title": "Lyubertsy",
+  "name": "Lyubertsy"
+ },
+ "Ljudinovo": {
+  "title": "Lyudinovo",
+  "name": "Lyudinovo"
+ },
+ "Lobnja": {
+  "title": "Lobnya",
+  "name": "Lobnya"
+ },
+ "Lodejnoe Pole": {
+  "title": "Lodeynoye Pole",
+  "name": "Lodeynoye Pole"
+ },
+ "Losino-Petrovskij": {
+  "title": "Losino-Petrovsky",
+  "name": "Losino-Petrovsky"
+ },
+ "Luga": {
+  "title": "Luga, Leningrad Oblast",
+  "name": "Luga"
+ },
+ "Lys'va": {
+  "title": "Lysva",
+  "name": "Lysva"
+ },
+ "Lytkarino": {
+  "title": "Lytkarino",
+  "name": "Lytkarino"
+ },
+ "Magadan": {
+  "title": "Magadan",
+  "name": "Magadan"
+ },
+ "Magnitogorsk": {
+  "title": "Magnitogorsk",
+  "name": "Magnitogorsk"
+ },
+ "Mahachkala": {
+  "title": "Makhachkala",
+  "name": "Makhachkala"
+ },
+ "Majkop": {
+  "title": "Maykop",
+  "name": "Maykop"
+ },
+ "Malgobek": {
+  "title": "Malgobek",
+  "name": "Malgobek"
+ },
+ "Malojaroslavec": {
+  "title": "Maloyaroslavets",
+  "name": "Maloyaroslavets"
+ },
+ "Manturovo": {
+  "title": "Manturovo, Kostroma Oblast",
+  "name": "Manturovo"
+ },
+ "Mariinsk": {
+  "title": "Mariinsk",
+  "name": "Mariinsk"
+ },
+ "Marks": {
+  "title": "Marks, Russia",
+  "name": "Marks"
+ },
+ "Mcensk": {
+  "title": "Mtsensk",
+  "name": "Mtsensk"
+ },
+ "Mednogorsk": {
+  "title": "Mednogorsk",
+  "name": "Mednogorsk"
+ },
+ "Megion": {
+  "title": "Megion",
+  "name": "Megion"
+ },
+ "Meleuz": {
+  "title": "Meleuz",
+  "name": "Meleuz"
+ },
+ "Mendeleevsk": {
+  "title": "Mendeleyevsk",
+  "name": "Mendeleyevsk"
+ },
+ "Mezhdurechensk": {
+  "title": "Mezhdurechensk, Kemerovo Oblast",
+  "name": "Mezhdurechensk"
+ },
+ "Miass": {
+  "title": "Miass",
+  "name": "Miass"
+ },
+ "Michurinsk": {
+  "title": "Michurinsk",
+  "name": "Michurinsk"
+ },
+ "Mihajlovka": {
+  "title": "Mikhaylovka, Volgograd Oblast",
+  "name": "Mikhaylovka"
+ },
+ "Millerovo": {
+  "title": "Millerovo, Millerovsky District, Rostov Oblast",
+  "name": "Millerovo"
+ },
+ "Mineral'nye Vody": {
+  "title": "Mineralnye Vody",
+  "name": "Mineralnye Vody"
+ },
+ "Minusinsk": {
+  "title": "Minusinsk",
+  "name": "Minusinsk"
+ },
+ "Mirnyj": {
+  "title": "Mirny, Arkhangelsk Oblast",
+  "name": "Mirny"
+ },
+ "Monchegorsk": {
+  "title": "Monchegorsk",
+  "name": "Monchegorsk"
+ },
+ "Morozovsk": {
+  "title": "Morozovsk",
+  "name": "Morozovsk"
+ },
+ "Morshansk": {
+  "title": "Morshansk",
+  "name": "Morshansk"
+ },
+ "Mozdok": {
+  "title": "Mozdok",
+  "name": "Mozdok"
+ },
+ "Mozhajsk": {
+  "title": "Mozhaysk",
+  "name": "Mozhaysk"
+ },
+ "Mozhga": {
+  "title": "Mozhga",
+  "name": "Mozhga"
+ },
+ "Muravlenko": {
+  "title": "Muravlenko",
+  "name": "Muravlenko"
+ },
+ "Murmansk": {
+  "title": "Murmansk",
+  "name": "Murmansk"
+ },
+ "Murom": {
+  "title": "Murom",
+  "name": "Murom"
+ },
+ "Myski": {
+  "title": "Myski",
+  "name": "Myski"
+ },
+ "Mytishhi": {
+  "title": "Mytishchi",
+  "name": "Mytishchi"
+ },
+ "Naberezhnye Chelny": {
+  "title": "Naberezhnye Chelny",
+  "name": "Naberezhnye Chelny"
+ },
+ "Nadym": {
+  "title": "Nadym",
+  "name": "Nadym"
+ },
+ "Nahodka": {
+  "title": "Nakhodka",
+  "name": "Nakhodka"
+ },
+ "Nal'chik": {
+  "title": "Nalchik",
+  "name": "Nalchik"
+ },
+ "Naro-Fominsk": {
+  "title": "Naro-Fominsk",
+  "name": "Naro-Fominsk"
+ },
+ "Nartkala": {
+  "title": "Nartkala",
+  "name": "Nartkala"
+ },
+ "Nazarovo": {
+  "title": "Nazarovo, Krasnoyarsk Krai",
+  "name": "Nazarovo"
+ },
+ "Nazran'": {
+  "title": "Nazran",
+  "name": "Nazran"
+ },
+ "Neftejugansk": {
+  "title": "Nefteyugansk",
+  "name": "Nefteyugansk"
+ },
+ "Neftekamsk": {
+  "title": "Neftekamsk",
+  "name": "Neftekamsk"
+ },
+ "Neftekumsk": {
+  "title": "Neftekumsk",
+  "name": "Neftekumsk"
+ },
+ "Nelidovo": {
+  "title": "Nelidovo, Nelidovsky District, Tver Oblast",
+  "name": "Nelidovo"
+ },
+ "Nerehta": {
+  "title": "Nerekhta, Kostroma Oblast",
+  "name": "Nerekhta"
+ },
+ "Nev'jansk": {
+  "title": "Nevyansk",
+  "name": "Nevyansk"
+ },
+ "Nevel'": {
+  "title": "Nevel (town)",
+  "name": "Nevel"
+ },
+ "Nevel'sk": {
+  "title": "Nevelsk",
+  "name": "Nevelsk"
+ },
+ "Nevinnomyssk": {
+  "title": "Nevinnomyssk",
+  "name": "Nevinnomyssk"
+ },
+ "Nikolaevsk-na-Amure": {
+  "title": "Nikolayevsk-on-Amur",
+  "name": "Nikolayevsk-on-Amur"
+ },
+ "Nizhnekamsk": {
+  "title": "Nizhnekamsk",
+  "name": "Nizhnekamsk"
+ },
+ "Nizhneudinsk": {
+  "title": "Nizhneudinsk",
+  "name": "Nizhneudinsk"
+ },
+ "Nizhnevartovsk": {
+  "title": "Nizhnevartovsk",
+  "name": "Nizhnevartovsk"
+ },
+ "Nizhnij Lomov": {
+  "title": "Nizhny Lomov",
+  "name": "Nizhny Lomov"
+ },
+ "Nizhnij Novgorod": {
+  "title": "Nizhny Novgorod",
+  "name": "Nizhny Novgorod"
+ },
+ "Nizhnij Tagil": {
+  "title": "Nizhny Tagil",
+  "name": "Nizhny Tagil"
+ },
+ "Nizhnjaja Tura": {
+  "title": "Nizhnyaya Tura",
+  "name": "Nizhnyaya Tura"
+ },
+ "Njagan'": {
+  "title": "Nyagan",
+  "name": "Nyagan"
+ },
+ "Noginsk": {
+  "title": "Noginsk",
+  "name": "Noginsk"
+ },
+ "Nojabr'sk": {
+  "title": "Noyabrsk",
+  "name": "Noyabrsk"
+ },
+ "Noril'sk": {
+  "title": "Norilsk",
+  "name": "Norilsk"
+ },
+ "Novoaltajsk": {
+  "title": "Novoaltaysk",
+  "name": "Novoaltaysk"
+ },
+ "Novocheboksarsk": {
+  "title": "Novocheboksarsk",
+  "name": "Novocheboksarsk"
+ },
+ "Novocherkassk": {
+  "title": "Novocherkassk",
+  "name": "Novocherkassk"
+ },
+ "Novodvinsk": {
+  "title": "Novodvinsk",
+  "name": "Novodvinsk"
+ },
+ "Novokubansk": {
+  "title": "Novokubansk",
+  "name": "Novokubansk"
+ },
+ "Novokujbyshevsk": {
+  "title": "Novokuybyshevsk",
+  "name": "Novokuybyshevsk"
+ },
+ "Novokuzneck": {
+  "title": "Novokuznetsk",
+  "name": "Novokuznetsk"
+ },
+ "Novomichurinsk": {
+  "title": "Novomichurinsk",
+  "name": "Novomichurinsk"
+ },
+ "Novomoskovsk": {
+  "title": "Novomoskovsk, Russia",
+  "name": "Novomoskovsk"
+ },
+ "Novopavlovsk": {
+  "title": "Novopavlovsk",
+  "name": "Novopavlovsk"
+ },
+ "Novorossijsk": {
+  "title": "Novorossiysk",
+  "name": "Novorossiysk"
+ },
+ "Novoshahtinsk": {
+  "title": "Novoshakhtinsk",
+  "name": "Novoshakhtinsk"
+ },
+ "Novosibirsk": {
+  "title": "Novosibirsk",
+  "name": "Novosibirsk"
+ },
+ "Novotroick": {
+  "title": "Novotroitsk",
+  "name": "Novotroitsk"
+ },
+ "Novoural'sk": {
+  "title": "Novouralsk",
+  "name": "Novouralsk"
+ },
+ "Novovoronezh": {
+  "title": "Novovoronezh",
+  "name": "Novovoronezh"
+ },
+ "Novozybkov": {
+  "title": "Novozybkov",
+  "name": "Novozybkov"
+ },
+ "Novyj Oskol": {
+  "title": "Novy Oskol",
+  "name": "Novy Oskol"
+ },
+ "Novyj Urengoj": {
+  "title": "Novy Urengoy",
+  "name": "Novy Urengoy"
+ },
+ "Nurlat": {
+  "title": "Nurlat",
+  "name": "Nurlat"
+ },
+ "Nytva": {
+  "title": "Nytva",
+  "name": "Nytva"
+ },
+ "Ob'": {
+  "title": "Ob, Russia",
+  "name": "Ob"
+ },
+ "Obninsk": {
+  "title": "Obninsk",
+  "name": "Obninsk"
+ },
+ "Odincovo": {
+  "title": "Odintsovo",
+  "name": "Odintsovo"
+ },
+ "Oha": {
+  "title": "Okha, Russia",
+  "name": "Okha"
+ },
+ "Oktjabr'sk": {
+  "title": "Oktyabrsk",
+  "name": "Oktyabrsk"
+ },
+ "Oktjabr'skij": {
+  "title": "Oktyabrsky, Bashkortostan, Russia",
+  "name": "Oktyabrsky"
+ },
+ "Olenegorsk": {
+  "title": "Olenegorsk, Murmansk Oblast",
+  "name": "Olenegorsk"
+ },
+ "Omsk": {
+  "title": "Omsk",
+  "name": "Omsk"
+ },
+ "Omutninsk": {
+  "title": "Omutninsk",
+  "name": "Omutninsk"
+ },
+ "Orehovo-Zuevo": {
+  "title": "Orekhovo-Zuyevo",
+  "name": "Orekhovo-Zuyevo"
+ },
+ "Orel": {
+  "title": "Oryol",
+  "name": "Oryol"
+ },
+ "Orenburg": {
+  "title": "Orenburg",
+  "name": "Orenburg"
+ },
+ "Orsk": {
+  "title": "Orsk",
+  "name": "Orsk"
+ },
+ "Osa": {
+  "title": "Osa, Perm Krai",
+  "name": "Osa"
+ },
+ "Osinniki": {
+  "title": "Osinniki",
+  "name": "Osinniki"
+ },
+ "Ostashkov": {
+  "title": "Ostashkov",
+  "name": "Ostashkov"
+ },
+ "Ostrogozhsk": {
+  "title": "Ostrogozhsk",
+  "name": "Ostrogozhsk"
+ },
+ "Ostrov": {
+  "title": "Ostrov, Ostrovsky District, Pskov Oblast",
+  "name": "Ostrov"
+ },
+ "Otradnoe": {
+  "title": "Otradnoye, Kirovsky District, Leningrad Oblast",
+  "name": "Otradnoye"
+ },
+ "Otradnyj": {
+  "title": "Otradny, Samara Oblast",
+  "name": "Otradny"
+ },
+ "Partizansk": {
+  "title": "Partizansk",
+  "name": "Partizansk"
+ },
+ "Pavlovo": {
+  "title": "Pavlovo, Pavlovsky District, Nizhny Novgorod Oblast",
+  "name": "Pavlovo"
+ },
+ "Pavlovskij Posad": {
+  "title": "Pavlovsky Posad",
+  "name": "Pavlovsky Posad"
+ },
+ "Pechora": {
+  "title": "Pechora",
+  "name": "Pechora"
+ },
+ "Penza": {
+  "title": "Penza",
+  "name": "Penza"
+ },
+ "Pereslavl'-Zalesskij": {
+  "title": "Pereslavl-Zalessky",
+  "name": "Pereslavl-Zalessky"
+ },
+ "Perm'": {
+  "title": "Perm, Russia",
+  "name": "Perm"
+ },
+ "Pervoural'sk": {
+  "title": "Pervouralsk",
+  "name": "Pervouralsk"
+ },
+ "Petropavlovsk-Kamchatskij": {
+  "title": "Petropavlovsk-Kamchatsky",
+  "name": "Petropavlovsk-Kamchatsky"
+ },
+ "Petrovsk": {
+  "title": "Petrovsk, Saratov Oblast",
+  "name": "Petrovsk"
+ },
+ "Petrovsk-Zabajkal'skij": {
+  "title": "Petrovsk-Zabaykalsky (town)",
+  "name": "Petrovsk-Zabaykalsky"
+ },
+ "Petrozavodsk": {
+  "title": "Petrozavodsk",
+  "name": "Petrozavodsk"
+ },
+ "Pikalevo": {
+  "title": "Pikalyovo, Leningrad Oblast",
+  "name": "Pikalyovo"
+ },
+ "Pjatigorsk": {
+  "title": "Pyatigorsk",
+  "name": "Pyatigorsk"
+ },
+ "Podol'sk": {
+  "title": "Podolsk",
+  "name": "Podolsk"
+ },
+ "Podporozh'e": {
+  "title": "Podporozhye, Leningrad Oblast",
+  "name": "Podporozhye"
+ },
+ "Pohvistnevo": {
+  "title": "Pokhvistnevo, Samara Oblast",
+  "name": "Pokhvistnevo"
+ },
+ "Polevskoj": {
+  "title": "Polevskoy",
+  "name": "Polevskoy"
+ },
+ "Polysaevo": {
+  "title": "Polysayevo",
+  "name": "Polysayevo"
+ },
+ "Poronajsk": {
+  "title": "Poronaysk",
+  "name": "Poronaysk"
+ },
+ "Prohladnyj": {
+  "title": "Prokhladny, Kabardino-Balkarian Republic",
+  "name": "Prokhladny"
+ },
+ "Prokop'evsk": {
+  "title": "Prokopyevsk",
+  "name": "Prokopyevsk"
+ },
+ "Protvino": {
+  "title": "Protvino",
+  "name": "Protvino"
+ },
+ "Pskov": {
+  "title": "Pskov",
+  "name": "Pskov"
+ },
+ "Pugachev": {
+  "title": "Pugachyov",
+  "name": "Pugachyov"
+ },
+ "Pushhino": {
+  "title": "Pushchino",
+  "name": "Pushchino"
+ },
+ "Pushkino": {
+  "title": "Pushkino, Pushkinsky District, Moscow Oblast",
+  "name": "Pushkino"
+ },
+ "Pyt'-Jah": {
+  "title": "Pyt-Yakh",
+  "name": "Pyt-Yakh"
+ },
+ "Rajchihinsk": {
+  "title": "Raychikhinsk",
+  "name": "Raychikhinsk"
+ },
+ "Ramenskoe": {
+  "title": "Ramenskoye, Moscow Oblast",
+  "name": "Ramenskoye"
+ },
+ "Rasskazovo": {
+  "title": "Rasskazovo",
+  "name": "Rasskazovo"
+ },
+ "Reutov": {
+  "title": "Reutov",
+  "name": "Reutov"
+ },
+ "Revda": {
+  "title": "Revda, Sverdlovsk Oblast",
+  "name": "Revda"
+ },
+ "Rezh": {
+  "title": "Rezh",
+  "name": "Rezh"
+ },
+ "Rjazan'": {
+  "title": "Ryazan",
+  "name": "Ryazan"
+ },
+ "Rodniki": {
+  "title": "Rodniki, Ivanovo Oblast",
+  "name": "Rodniki"
+ },
+ "Roshal'": {
+  "title": "Roshal (town)",
+  "name": "Roshal"
+ },
+ "Roslavl'": {
+  "title": "Roslavl",
+  "name": "Roslavl"
+ },
+ "Rossosh'": {
+  "title": "Rossosh, Rossoshansky District, Voronezh Oblast",
+  "name": "Rossosh"
+ },
+ "Rostov": {
+  "title": "Rostov Veliky",
+  "name": "Rostov Veliky"
+ },
+ "Rostov-na-Donu": {
+  "title": "Rostov-on-Don",
+  "name": "Rostov-on-Don"
+ },
+ "Rtishhevo": {
+  "title": "Rtishchevo",
+  "name": "Rtishchevo"
+ },
+ "Rubcovsk": {
+  "title": "Rubtsovsk",
+  "name": "Rubtsovsk"
+ },
+ "Ruzaevka": {
+  "title": "Ruzayevka",
+  "name": "Ruzayevka"
+ },
+ "Rybinsk": {
+  "title": "Rybinsk",
+  "name": "Rybinsk"
+ },
+ "Rzhev": {
+  "title": "Rzhev",
+  "name": "Rzhev"
+ },
+ "Safonovo": {
+  "title": "Safonovo, Safonovsky District, Smolensk Oblast",
+  "name": "Safonovo"
+ },
+ "Sajanogorsk": {
+  "title": "Sayanogorsk",
+  "name": "Sayanogorsk"
+ },
+ "Sajansk": {
+  "title": "Sayansk",
+  "name": "Sayansk"
+ },
+ "Sal'sk": {
+  "title": "Salsk",
+  "name": "Salsk"
+ },
+ "Salavat": {
+  "title": "Salavat, Russia",
+  "name": "Salavat"
+ },
+ "Samara": {
+  "title": "Samara",
+  "name": "Samara"
+ },
+ "Saransk": {
+  "title": "Saransk",
+  "name": "Saransk"
+ },
+ "Sarapul": {
+  "title": "Sarapul",
+  "name": "Sarapul"
+ },
+ "Saratov": {
+  "title": "Saratov",
+  "name": "Saratov"
+ },
+ "Sarov": {
+  "title": "Sarov",
+  "name": "Sarov"
+ },
+ "Sasovo": {
+  "title": "Sasovo, Ryazan Oblast",
+  "name": "Sasovo"
+ },
+ "Segezha": {
+  "title": "Segezha",
+  "name": "Segezha"
+ },
+ "Semenov": {
+  "title": "Semyonov, Nizhny Novgorod Oblast",
+  "name": "Semyonov"
+ },
+ "Semikarakorsk": {
+  "title": "Semikarakorsk",
+  "name": "Semikarakorsk"
+ },
+ "Semiluki": {
+  "title": "Semiluki",
+  "name": "Semiluki"
+ },
+ "Serdobsk": {
+  "title": "Serdobsk",
+  "name": "Serdobsk"
+ },
+ "Sergiev Posad": {
+  "title": "Sergiyev Posad",
+  "name": "Sergiyev Posad"
+ },
+ "Serov": {
+  "title": "Serov (town)",
+  "name": "Serov"
+ },
+ "Serpuhov": {
+  "title": "Serpukhov",
+  "name": "Serpukhov"
+ },
+ "Sertolovo": {
+  "title": "Sertolovo",
+  "name": "Sertolovo"
+ },
+ "Severobajkal'sk": {
+  "title": "Severobaykalsk",
+  "name": "Severobaykalsk"
+ },
+ "Severodvinsk": {
+  "title": "Severodvinsk",
+  "name": "Severodvinsk"
+ },
+ "Severomorsk": {
+  "title": "Severomorsk",
+  "name": "Severomorsk"
+ },
+ "Severoural'sk": {
+  "title": "Severouralsk",
+  "name": "Severouralsk"
+ },
+ "Seversk": {
+  "title": "Seversk",
+  "name": "Seversk"
+ },
+ "Shadrinsk": {
+  "title": "Shadrinsk",
+  "name": "Shadrinsk"
+ },
+ "Shahty": {
+  "title": "Shakhty",
+  "name": "Shakhty"
+ },
+ "Shar'ja": {
+  "title": "Sharya",
+  "name": "Sharya"
+ },
+ "Sharypovo": {
+  "title": "Sharypovo, Krasnoyarsk Krai",
+  "name": "Sharypovo"
+ },
+ "Shatura": {
+  "title": "Shatura",
+  "name": "Shatura"
+ },
+ "Shebekino": {
+  "title": "Shebekino",
+  "name": "Shebekino"
+ },
+ "Shelehov": {
+  "title": "Shelekhov",
+  "name": "Shelekhov"
+ },
+ "Shhekino": {
+  "title": "Shchekino",
+  "name": "Shchekino"
+ },
+ "Shherbinka": {
+  "title": "Shcherbinka",
+  "name": "Shcherbinka"
+ },
+ "Shhigry": {
+  "title": "Shchigry, Kursk Oblast",
+  "name": "Shchigry"
+ },
+ "Shimanovsk": {
+  "title": "Shimanovsk",
+  "name": "Shimanovsk"
+ },
+ "Shuja": {
+  "title": "Shuya, Ivanovo Oblast",
+  "name": "Shuya"
+ },
+ "Shumerlja": {
+  "title": "Shumerlya",
+  "name": "Shumerlya"
+ },
+ "Shumiha": {
+  "title": "Shumikha, Kurgan Oblast",
+  "name": "Shumikha"
+ },
+ "Sibaj": {
+  "title": "Sibay",
+  "name": "Sibay"
+ },
+ "Skopin": {
+  "title": "Skopin, Russia",
+  "name": "Skopin"
+ },
+ "Slancy": {
+  "title": "Slantsy, Leningrad Oblast",
+  "name": "Slantsy"
+ },
+ "Slavgorod": {
+  "title": "Slavgorod",
+  "name": "Slavgorod"
+ },
+ "Slavjansk-na-Kubani": {
+  "title": "Slavyansk-on-Kuban",
+  "name": "Slavyansk-on-Kuban"
+ },
+ "Slobodskoj": {
+  "title": "Slobodskoy, Kirov Oblast",
+  "name": "Slobodskoy"
+ },
+ "Smolensk": {
+  "title": "Smolensk",
+  "name": "Smolensk"
+ },
+ "Snezhinsk": {
+  "title": "Snezhinsk",
+  "name": "Snezhinsk"
+ },
+ "Sobinka": {
+  "title": "Sobinka",
+  "name": "Sobinka"
+ },
+ "Sochi": {
+  "title": "Sochi",
+  "name": "Sochi"
+ },
+ "Sokol": {
+  "title": "Sokol, Vologda Oblast",
+  "name": "Sokol"
+ },
+ "Sol'-Ileck": {
+  "title": "Sol-Iletsk",
+  "name": "Sol-Iletsk"
+ },
+ "Solikamsk": {
+  "title": "Solikamsk",
+  "name": "Solikamsk"
+ },
+ "Solnechnogorsk": {
+  "title": "Solnechnogorsk",
+  "name": "Solnechnogorsk"
+ },
+ "Sorochinsk": {
+  "title": "Sorochinsk",
+  "name": "Sorochinsk"
+ },
+ "Sortavala": {
+  "title": "Sortavala",
+  "name": "Sortavala"
+ },
+ "Sosnogorsk": {
+  "title": "Sosnogorsk",
+  "name": "Sosnogorsk"
+ },
+ "Sosnovoborsk": {
+  "title": "Sosnovoborsk, Krasnoyarsk Krai",
+  "name": "Sosnovoborsk"
+ },
+ "Sosnovyj Bor": {
+  "title": "Sosnovy Bor, Leningrad Oblast",
+  "name": "Sosnovy Bor"
+ },
+ "Sovetsk": {
+  "title": "Sovetsk, Kaliningrad Oblast",
+  "name": "Sovetsk"
+ },
+ "Sovetskaja Gavan'": {
+  "title": "Sovetskaya Gavan",
+  "name": "Sovetskaya Gavan"
+ },
+ "Sovetskij": {
+  "title": "Sovetsky, Khanty-Mansi Autonomous Okrug",
+  "name": "Sovetsky"
+ },
+ "Spassk-Dal'nij": {
+  "title": "Spassk-Dalny",
+  "name": "Spassk-Dalny"
+ },
+ "Staraja Russa": {
+  "title": "Staraya Russa",
+  "name": "Staraya Russa"
+ },
+ "Staryj Oskol": {
+  "title": "Stary Oskol",
+  "name": "Stary Oskol"
+ },
+ "Stavropol'": {
+  "title": "Stavropol",
+  "name": "Stavropol"
+ },
+ "Sterlitamak": {
+  "title": "Sterlitamak",
+  "name": "Sterlitamak"
+ },
+ "Strezhevoj": {
+  "title": "Strezhevoy",
+  "name": "Strezhevoy"
+ },
+ "Stupino": {
+  "title": "Stupino, Stupinsky District, Moscow Oblast",
+  "name": "Stupino"
+ },
+ "Suhoj Log": {
+  "title": "Sukhoy Log, Sverdlovsk Oblast",
+  "name": "Sukhoy Log"
+ },
+ "Surgut": {
+  "title": "Surgut",
+  "name": "Surgut"
+ },
+ "Suvorov": {
+  "title": "Suvorov, Tula Oblast",
+  "name": "Suvorov"
+ },
+ "Svetlyj": {
+  "title": "Svetly, Kaliningrad Oblast",
+  "name": "Svetly"
+ },
+ "Svobodnyj": {
+  "title": "Svobodny, Amur Oblast",
+  "name": "Svobodny"
+ },
+ "Syktyvkar": {
+  "title": "Syktyvkar",
+  "name": "Syktyvkar"
+ },
+ "Sysert'": {
+  "title": "Sysert",
+  "name": "Sysert"
+ },
+ "Syzran'": {
+  "title": "Syzran",
+  "name": "Syzran"
+ },
+ "Taganrog": {
+  "title": "Taganrog",
+  "name": "Taganrog"
+ },
+ "Tajga": {
+  "title": "Tayga",
+  "name": "Tayga"
+ },
+ "Tajshet": {
+  "title": "Tayshet",
+  "name": "Tayshet"
+ },
+ "Tambov": {
+  "title": "Tambov",
+  "name": "Tambov"
+ },
+ "Tara": {
+  "title": "Tara, Omsk Oblast",
+  "name": "Tara"
+ },
+ "Tashtagol": {
+  "title": "Tashtagol",
+  "name": "Tashtagol"
+ },
+ "Tatarsk": {
+  "title": "Tatarsk, Novosibirsk Oblast",
+  "name": "Tatarsk"
+ },
+ "Tavda": {
+  "title": "Tavda",
+  "name": "Tavda"
+ },
+ "Tejkovo": {
+  "title": "Teykovo",
+  "name": "Teykovo"
+ },
+ "Tihoreck": {
+  "title": "Tikhoretsk",
+  "name": "Tikhoretsk"
+ },
+ "Tihvin": {
+  "title": "Tikhvin",
+  "name": "Tikhvin"
+ },
+ "Tjumen'": {
+  "title": "Tyumen",
+  "name": "Tyumen"
+ },
+ "Tobol'sk": {
+  "title": "Tobolsk",
+  "name": "Tobolsk"
+ },
+ "Toguchin": {
+  "title": "Toguchin",
+  "name": "Toguchin"
+ },
+ "Tol'jatti": {
+  "title": "Tolyatti",
+  "name": "Tolyatti"
+ },
+ "Tomsk": {
+  "title": "Tomsk",
+  "name": "Tomsk"
+ },
+ "Topki": {
+  "title": "Topki (town), Kemerovo Oblast",
+  "name": "Topki"
+ },
+ "Torzhok": {
+  "title": "Torzhok",
+  "name": "Torzhok"
+ },
+ "Tosno": {
+  "title": "Tosno",
+  "name": "Tosno"
+ },
+ "Trehgornyj": {
+  "title": "Tryokhgorny",
+  "name": "Tryokhgorny"
+ },
+ "Tuapse": {
+  "title": "Tuapse",
+  "name": "Tuapse"
+ },
+ "Tujmazy": {
+  "title": "Tuymazy",
+  "name": "Tuymazy"
+ },
+ "Tula": {
+  "title": "Tula, Russia",
+  "name": "Tula"
+ },
+ "Tulun": {
+  "title": "Tulun",
+  "name": "Tulun"
+ },
+ "Turinsk": {
+  "title": "Turinsk",
+  "name": "Turinsk"
+ },
+ "Tutaev": {
+  "title": "Tutayev",
+  "name": "Tutayev"
+ },
+ "Tver'": {
+  "title": "Tver",
+  "name": "Tver"
+ },
+ "Tynda": {
+  "title": "Tynda",
+  "name": "Tynda"
+ },
+ "Tyrnjauz": {
+  "title": "Tyrnyauz",
+  "name": "Tyrnyauz"
+ },
+ "Uchaly": {
+  "title": "Uchaly (town)",
+  "name": "Uchaly"
+ },
+ "Udomlja": {
+  "title": "Udomlya",
+  "name": "Udomlya"
+ },
+ "Ufa": {
+  "title": "Ufa",
+  "name": "Ufa"
+ },
+ "Uglich": {
+  "title": "Uglich",
+  "name": "Uglich"
+ },
+ "Uhta": {
+  "title": "Ukhta",
+  "name": "Ukhta"
+ },
+ "Ul'janovsk": {
+  "title": "Ulyanovsk",
+  "name": "Ulyanovsk"
+ },
+ "Ulan-Ude": {
+  "title": "Ulan-Ude",
+  "name": "Ulan-Ude"
+ },
+ "Unecha": {
+  "title": "Unecha",
+  "name": "Unecha"
+ },
+ "Urjupinsk": {
+  "title": "Uryupinsk",
+  "name": "Uryupinsk"
+ },
+ "Usinsk": {
+  "title": "Usinsk",
+  "name": "Usinsk"
+ },
+ "Usman'": {
+  "title": "Usman, Russia",
+  "name": "Usman"
+ },
+ "Usol'e-Sibirskoe": {
+  "title": "Usolye-Sibirskoye",
+  "name": "Usolye-Sibirskoye"
+ },
+ "Ussurijsk": {
+  "title": "Ussuriysk",
+  "name": "Ussuriysk"
+ },
+ "Ust'-Dzheguta": {
+  "title": "Ust-Dzheguta",
+  "name": "Ust-Dzheguta"
+ },
+ "Ust'-Ilimsk": {
+  "title": "Ust-Ilimsk",
+  "name": "Ust-Ilimsk"
+ },
+ "Ust'-Katav": {
+  "title": "Ust-Katav",
+  "name": "Ust-Katav"
+ },
+ "Ust'-Kut": {
+  "title": "Ust-Kut",
+  "name": "Ust-Kut"
+ },
+ "Uvarovo": {
+  "title": "Uvarovo, Tambov Oblast",
+  "name": "Uvarovo"
+ },
+ "Uzlovaja": {
+  "title": "Uzlovaya",
+  "name": "Uzlovaya"
+ },
+ "Valujki": {
+  "title": "Valuyki, Belgorod Oblast",
+  "name": "Valuyki"
+ },
+ "Vel'sk": {
+  "title": "Velsk",
+  "name": "Velsk"
+ },
+ "Velikie Luki": {
+  "title": "Velikiye Luki",
+  "name": "Velikiye Luki"
+ },
+ "Velikij Novgorod": {
+  "title": "Veliky Novgorod",
+  "name": "Veliky Novgorod"
+ },
+ "Velikij Ustjug": {
+  "title": "Veliky Ustyug",
+  "name": "Veliky Ustyug"
+ },
+ "Vereshhagino": {
+  "title": "Vereshchagino, Vereshchaginsky District, Perm Krai",
+  "name": "Vereshchagino"
+ },
+ "Verhnij Ufalej": {
+  "title": "Verkhny Ufaley",
+  "name": "Verkhny Ufaley"
+ },
+ "Verhnjaja Pyshma": {
+  "title": "Verkhnyaya Pyshma",
+  "name": "Verkhnyaya Pyshma"
+ },
+ "Verhnjaja Salda": {
+  "title": "Verkhnyaya Salda",
+  "name": "Verkhnyaya Salda"
+ },
+ "Vichuga": {
+  "title": "Vichuga",
+  "name": "Vichuga"
+ },
+ "Vidnoe": {
+  "title": "Vidnoye, Moscow Oblast",
+  "name": "Vidnoye"
+ },
+ "Vihorevka": {
+  "title": "Vikhorevka",
+  "name": "Vikhorevka"
+ },
+ "Viljuchinsk": {
+  "title": "Vilyuchinsk",
+  "name": "Vilyuchinsk"
+ },
+ "Vjatskie Poljany": {
+  "title": "Vyatskiye Polyany",
+  "name": "Vyatskiye Polyany"
+ },
+ "Vjaz'ma": {
+  "title": "Vyazma",
+  "name": "Vyazma"
+ },
+ "Vladikavkaz": {
+  "title": "Vladikavkaz",
+  "name": "Vladikavkaz"
+ },
+ "Vladimir": {
+  "title": "Vladimir, Russia",
+  "name": "Vladimir"
+ },
+ "Vladivostok": {
+  "title": "Vladivostok",
+  "name": "Vladivostok"
+ },
+ "Vol'sk": {
+  "title": "Volsk",
+  "name": "Volsk"
+ },
+ "Volgodonsk": {
+  "title": "Volgodonsk",
+  "name": "Volgodonsk"
+ },
+ "Volgograd": {
+  "title": "Volgograd",
+  "name": "Volgograd"
+ },
+ "Volhov": {
+  "title": "Volkhov",
+  "name": "Volkhov"
+ },
+ "Vologda": {
+  "title": "Vologda",
+  "name": "Vologda"
+ },
+ "Volzhsk": {
+  "title": "Volzhsk",
+  "name": "Volzhsk"
+ },
+ "Volzhskij": {
+  "title": "Volzhsky, Volgograd Oblast",
+  "name": "Volzhsky"
+ },
+ "Vorkuta": {
+  "title": "Vorkuta",
+  "name": "Vorkuta"
+ },
+ "Voronezh": {
+  "title": "Voronezh",
+  "name": "Voronezh"
+ },
+ "Voskresensk": {
+  "title": "Voskresensk, Moscow Oblast",
+  "name": "Voskresensk"
+ },
+ "Votkinsk": {
+  "title": "Votkinsk",
+  "name": "Votkinsk"
+ },
+ "Vsevolozhsk": {
+  "title": "Vsevolozhsk",
+  "name": "Vsevolozhsk"
+ },
+ "Vyborg": {
+  "title": "Vyborg",
+  "name": "Vyborg"
+ },
+ "Vyksa": {
+  "title": "Vyksa",
+  "name": "Vyksa"
+ },
+ "Vyshnij Volochek": {
+  "title": "Vyshny Volochyok",
+  "name": "Vyshny Volochyok"
+ },
+ "ZHeleznodorozhnyj": {
+  "title": "Zheleznodorozhny, Moscow Oblast",
+  "name": "Zheleznodorozhny"
+ },
+ "ZHeleznogorsk-Ilimskij": {
+  "title": "Zheleznogorsk-Ilimsky",
+  "name": "Zheleznogorsk-Ilimsky"
+ },
+ "ZHeleznovodsk": {
+  "title": "Zheleznovodsk",
+  "name": "Zheleznovodsk"
+ },
+ "ZHigulevsk": {
+  "title": "Zhigulevsk",
+  "name": "Zhigulevsk"
+ },
+ "ZHukovskij": {
+  "title": "Zhukovsky, Moscow Oblast",
+  "name": "Zhukovsky"
+ },
+ "Zainsk": {
+  "title": "Zainsk",
+  "name": "Zainsk"
+ },
+ "Zarajsk": {
+  "title": "Zaraysk",
+  "name": "Zaraysk"
+ },
+ "Zarechnyj": {
+  "title": "Zarechny, Penza Oblast",
+  "name": "Zarechny"
+ },
+ "Zarinsk": {
+  "title": "Zarinsk",
+  "name": "Zarinsk"
+ },
+ "Zavodoukovsk": {
+  "title": "Zavodoukovsk",
+  "name": "Zavodoukovsk"
+ },
+ "Zeja": {
+  "title": "Zeya, Russia",
+  "name": "Zeya"
+ },
+ "Zelenodol'sk": {
+  "title": "Zelenodolsk, Republic of Tatarstan",
+  "name": "Zelenodolsk"
+ },
+ "Zelenogorsk": {
+  "title": "Zelenogorsk, Krasnoyarsk Krai",
+  "name": "Zelenogorsk"
+ },
+ "Zima": {
+  "title": "Zima (town)",
+  "name": "Zima"
+ },
+ "Zlatoust": {
+  "title": "Zlatoust",
+  "name": "Zlatoust"
+ },
+ "Znamensk": {
+  "title": "Znamensk, Astrakhan Oblast",
+  "name": "Znamensk"
+ },
+ "Zverevo": {
+  "title": "Zverevo",
+  "name": "Zverevo"
+ }
+}

@@ -103,7 +103,7 @@ lon_full_degrees <- c(
   "30401" = 158, "30402" = 158, "30535" = 158,                                               # Kamchatka
   "44401" = 150,                                                                             # Magadan
   "64401" = 142, "64415" = 142, "64420" = 141, "64425" = 142, "64430" = 143, "64440" = 142,  # Sakhalin
-  "76401" = 113, "76209501" = 115, "76221501" = 118, "76236501" = 108,                       # Zabaykalsky
+  "76401" = 113, "76209501" = 116, "76221501" = 118, "76236501" = 108,                       # Zabaykalsky
   "81401" = 107, "81420" = 109,                                                              # Buryatia
   "98401" = 129, "98227501" = 114,                                                           # Yakutia
   "99401" = 132                                                                              # Jewish AO
@@ -130,7 +130,8 @@ data$young_share <- (exp(data$lA20_24_y2010) + exp(data$lA25_29_y2010)) / adults
 
 map_vars <- c("vk_share", "logvk", "dumprot", "n_ave", "logprot", "pop",
               "wage_city", "educ", "young_share", "ef2010", "ip_2011", "University_exists",
-              "SPbSU1", "SPbSU2", "SPbSU3")
+              "SPbSU1", "SPbSU2", "SPbSU3", "dumoldprot", "logoldprot",
+              "statusquo1_07", "statusquo1_08", "statusquo1_11", "statusquo1_12", "statusquo1_16")
 features <- lapply(seq_len(nrow(data)), function(i) {
   props <- c(list(city = as.character(data$city_name_eng[i])),
              lapply(setNames(map_vars, map_vars), function(v) unname(round(as.numeric(data[[v]][i]), 4))))
@@ -160,7 +161,9 @@ effect_outcomes <- list(
   statusquo1_08 = list(label = "Medvedev, 2008",       weighted = TRUE),
   statusquo1_11 = list(label = "United Russia, 2011",  weighted = TRUE),
   statusquo1_12 = list(label = "Putin, 2012",          weighted = TRUE),
-  statusquo1_16 = list(label = "United Russia, 2016",  weighted = TRUE)
+  statusquo1_16 = list(label = "United Russia, 2016",  weighted = TRUE),
+  dumoldprot    = list(label = "Protest in the USSR, 1987-1992 (0/1)",     weighted = FALSE),
+  logoldprot    = list(label = "Log number of protesters, USSR 1987-1992", weighted = FALSE)
 )
 est <- function(m, type) list(b = unname(coef(m)["logvk"]), se = unname(cl_se(m, type)["logvk"]))
 effects <- lapply(names(effect_outcomes), function(y) {
@@ -175,7 +178,9 @@ effects <- lapply(names(effect_outcomes), function(y) {
     list(controls = l$label, iv = est(iv, "HC0"), ols = est(ols, "HC1"))
   })
   list(key = y, label = o$label, mean = mean(data[[y]]),
-       mean_protesters = if (y == "logprot") mean(data$n_ave[data$dumprot == 1]) else NULL,
+       mean_protesters = if (y == "logprot") mean(data$n_ave[data$dumprot == 1])
+                         else if (y == "logoldprot") mean(exp(data$logoldprot[data$dumoldprot == 1]) - 1)
+                         else NULL,
        specs = specs)
 })
 write_json(list(outcomes = effects), "data/effects.json", auto_unbox = TRUE, digits = 6, pretty = TRUE)
@@ -183,7 +188,7 @@ write_json(list(outcomes = effects), "data/effects.json", auto_unbox = TRUE, dig
 # --- 5. Bundle every data file into data/site_data.js ----------------------------------
 # Lets the site work when index.html is opened by double-clicking (no local server needed).
 bundle_files <- c(list.files("data/tables", pattern = "\\.json$", full.names = TRUE),
-                  "data/cities.geojson", "data/effects.json",
+                  "data/cities.geojson", "data/effects.json", "data/city_wiki.json",
                   list.files("data/geo", pattern = "\\.geojson$", full.names = TRUE))
 entries <- vapply(bundle_files, function(f) {
   paste0(toJSON(f, auto_unbox = TRUE), ":", paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n"))

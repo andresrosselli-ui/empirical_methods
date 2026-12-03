@@ -517,6 +517,153 @@
           }
         }
       ]
+    },
+    {
+      "key": "dumoldprot",
+      "label": "Protest in the USSR, 1987-1992 (0/1)",
+      "mean": 0.216,
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 0.149838,
+            "se": 0.079925
+          },
+          "ols": {
+            "b": 0.161552,
+            "se": 0.018179
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.022441,
+            "se": 0.220898
+          },
+          "ols": {
+            "b": -0.002641,
+            "se": 0.027657
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.054012,
+            "se": 0.229767
+          },
+          "ols": {
+            "b": 0.017737,
+            "se": 0.029231
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.046555,
+            "se": 0.25306
+          },
+          "ols": {
+            "b": 0.030803,
+            "se": 0.029648
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.009205,
+            "se": 0.281092
+          },
+          "ols": {
+            "b": 0.023601,
+            "se": 0.028091
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.022812,
+            "se": 0.281435
+          },
+          "ols": {
+            "b": 0.011724,
+            "se": 0.030038
+          }
+        }
+      ]
+    },
+    {
+      "key": "logoldprot",
+      "label": "Log number of protesters, USSR 1987-1992",
+      "mean": 1.41411096304,
+      "specs": [
+        {
+          "controls": "No controls",
+          "iv": {
+            "b": 1.040478,
+            "se": 0.538658
+          },
+          "ols": {
+            "b": 0.982825,
+            "se": 0.110933
+          }
+        },
+        {
+          "controls": "+ Population",
+          "iv": {
+            "b": 0.437718,
+            "se": 1.551216
+          },
+          "ols": {
+            "b": -0.144418,
+            "se": 0.206714
+          }
+        },
+        {
+          "controls": "+ Geography & wages",
+          "iv": {
+            "b": 0.763488,
+            "se": 1.63294
+          },
+          "ols": {
+            "b": -0.000608,
+            "se": 0.208997
+          }
+        },
+        {
+          "controls": "+ Age & education",
+          "iv": {
+            "b": 0.768204,
+            "se": 1.718686
+          },
+          "ols": {
+            "b": 0.148115,
+            "se": 0.21082
+          }
+        },
+        {
+          "controls": "+ University, internet, ethnicity",
+          "iv": {
+            "b": 0.533189,
+            "se": 1.903723
+          },
+          "ols": {
+            "b": 0.09052,
+            "se": 0.199306
+          }
+        },
+        {
+          "controls": "+ Past election results",
+          "iv": {
+            "b": 0.495052,
+            "se": 1.936887
+          },
+          "ols": {
+            "b": -0.018921,
+            "se": 0.219429
+          }
+        }
+      ],
+      "mean_protesters": 4609.26170721233
     }
   ]
 }
