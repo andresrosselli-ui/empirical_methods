@@ -130,7 +130,8 @@ data$young_share <- (exp(data$lA20_24_y2010) + exp(data$lA25_29_y2010)) / adults
 
 map_vars <- c("vk_share", "logvk", "dumprot", "n_ave", "logprot", "pop",
               "wage_city", "educ", "young_share", "ef2010", "ip_2011", "University_exists",
-              "SPbSU1", "SPbSU2", "SPbSU3")
+              "SPbSU1", "SPbSU2", "SPbSU3", "dumoldprot", "logoldprot",
+              "statusquo1_07", "statusquo1_08", "statusquo1_11", "statusquo1_12", "statusquo1_16")
 features <- lapply(seq_len(nrow(data)), function(i) {
   props <- c(list(city = as.character(data$city_name_eng[i])),
              lapply(setNames(map_vars, map_vars), function(v) unname(round(as.numeric(data[[v]][i]), 4))))
