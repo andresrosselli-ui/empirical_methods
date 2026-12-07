@@ -557,5 +557,42 @@ table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
 .crowd-num { font-size: 0.95rem; margin-top: 0.2rem; }
 
 /* ---------- cities: one chart + motivation ---------- */
-.chart-single { max-width: 720px; margin: 1rem 0; }
+.chart-single { max-width: none; margin: 1rem 0; }
 .motivation { max-width: 760px; font-size: 1.02rem; }
+
+/* ---------- for the curious: expandable cards ---------- */
+.curious-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.curious-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: box-shadow 0.15s; }
+.curious-card:hover { box-shadow: 0 6px 20px rgba(29, 35, 48, 0.1); }
+.curious-card.open { grid-column: 1 / -1; cursor: default; }
+.curious-head { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; width: 100%; text-align: left; background: none; border: 0; padding: 1rem 1.2rem 0.6rem; cursor: pointer; font: inherit; letter-spacing: 0; }
+.curious-title { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--text); }
+.curious-desc { grid-column: 1; font-family: var(--font-body); font-weight: 400; font-size: 0.92rem; color: var(--muted); }
+.curious-toggle { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-display); font-size: 0.9rem; color: var(--accent); white-space: nowrap; }
+.curious-body { position: relative; padding: 0 1.2rem 1.2rem; }
+.curious-card:not(.open) .curious-body { max-height: 230px; overflow: hidden; pointer-events: none; }
+.curious-card:not(.open) .curious-body::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 85%);
+}
+
+/* ---------- team to-dos (remove before publishing) ---------- */
+.todo-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; }
+li > .todo-tags { margin-bottom: 0.2rem; }
+.todo-tag {
+  display: inline-block; font-family: var(--font-display); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.03em;
+  color: #b0101f; background: #fff0f0; border: 1px solid #f3b8be; border-radius: 4px; padding: 0.05rem 0.4rem; line-height: 1.4;
+}
+.hero .todo-tag { background: rgba(255, 240, 240, 0.92); text-shadow: none; }
+.todo-number { text-decoration: underline dotted #c8102e; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+#todo-items { columns: 1; padding-left: 1.4rem; }
+#todo-items li { margin: 0.3rem 0; }
+#todo-items a { color: #b0101f; text-decoration: none; }
+#todo-items a:hover { text-decoration: underline; }
+.todo-switch {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1100; border: 1px solid #c8102e; background: #fff; color: #b0101f;
+  border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; font-size: 0.85rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+body.hide-todos .todo-tags, body.hide-todos .team-note, body.hide-todos #todo-list,
+body.hide-todos .site-header nav a[href="#todo-list"] { display: none; }
+body.hide-todos .todo-number { text-decoration: none; }

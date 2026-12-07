@@ -27,7 +27,7 @@
   // Cities in 10 equal-sized groups by population; column = share of the group with a protest.
   function sizeVsProtest(el, C, tip) {
     if (!el) return;
-    const W = 520, H = 330, m = { t: 20, r: 12, b: 62, l: 44 };
+    const W = 1000, H = 250, m = { t: 22, r: 12, b: 52, l: 44 };   // wide and low, so it reads at a glance
     const sorted = C.slice().sort((a, b) => a.people - b.people);
     const groups = d3.range(10).map(i => {
       const g = sorted.slice(Math.round(i * sorted.length / 10), Math.round((i + 1) * sorted.length / 10));

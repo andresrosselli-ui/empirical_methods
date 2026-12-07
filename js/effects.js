@@ -8,19 +8,8 @@
     iv:  { label: "IV",  color: "#d9622b" },
   };
   const GREY = "#6b7280", FADE = "#e1e4e9";
-  // Crowd figure designs (toggle above the crowd). Drawn in currentColor so one colour attribute styles all.
-  const DESIGNS = {
-    silhouette: { label: "Silhouettes",
-      shape: '<g fill="currentColor"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>' },
-    stick: { label: "Stick figures",
-      shape: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
-             '<circle cy="-7" r="2.6" fill="currentColor" stroke="none"/><path d="M0,-4.2 L0,3 M-4.5,-1 L0,-2.6 L4.5,-1 M-3.8,9.5 L0,3 L3.8,9.5"/></g>' },
-    marcher: { label: "Marchers with flags",
-      shape: '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
-             '<circle cx="-1.5" cy="-5.5" r="2.2"/><path d="M-1.5,-3.3 L-2,3 M-2,3 L-5,9.5 M-2,3 L1.5,6 L1,9.5 M-1.8,-1.8 L-4.8,1.5 M-1.6,-2 L2.8,-5"/>' +
-             '<path d="M3,-11.5 L3,2"/><path d="M3,-11.5 Q5.5,-12.8 8,-11.5 L8,-7.5 Q5.5,-8.8 3,-7.5"/></g>' },
-  };
-  let crowdDesign = "silhouette";
+  // Crowd figures: silhouettes, drawn in currentColor so one colour attribute styles them.
+  const FIGURE = '<g fill="currentColor"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>';
   // Two specifications everywhere: without controls, and with all controls except the electoral ones
   // (Table II/III column 1, which gives the paper's headline numbers). The steps with election controls
   // stay in data/effects.json for a later robustness section.
@@ -34,7 +23,6 @@
     const types = cityTypes(cities);
 
     makePanel(document.getElementById("crowd-panel"), {
-      crowdDesigns: true,                  // toggle between figure designs for the crowd
       slopes: true,                        // OLS and IV on one slope chart
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
@@ -77,7 +65,6 @@
         <div class="control-row est-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
         <div class="control-row"><span class="control-label">Specification</span><div class="pill-row spec-toggle"></div></div>
       </div>
-      ${config.crowdDesigns ? '<div class="pill-row small design-row" hidden><span class="control-label">Figures:</span></div>' : ""}
       <div class="effect-viz"></div>
       <p class="effect-summary"></p>
       ${config.slopes ? '<div class="slopes"></div>' : ""}`;
@@ -107,8 +94,6 @@
     SPECS.forEach((sp, i) => specEl.appendChild(pill(sp.label, () => { state.spec = i; update(); }, String(i))));
 
     const viz = d3.select(el.querySelector(".effect-viz"));
-    const designRow = el.querySelector(".design-row");
-    if (designRow) Object.entries(DESIGNS).forEach(([k, d]) => designRow.appendChild(pill(d.label, () => { crowdDesign = k; update(); }, k)));
     const slopes = config.slopes ? makeSlopes(el.querySelector(".slopes"), {
       title: "OLS vs IV on one chart",
       footLeft: "VK users today", footRight: x => `VK users +${Math.round(x * 100)}%`,
@@ -130,10 +115,6 @@
       specEl.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.spec));
       el.querySelector(".est-row").hidden = crowd;        // the crowd shows OLS and IV side by side
       if (lastOutcome !== state.outcome) { viz.selectAll("*").remove(); lastOutcome = state.outcome; }
-      if (designRow) {
-        designRow.hidden = !crowd;
-        designRow.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.id === crowdDesign));
-      }
       el.querySelector(".effect-summary").innerHTML = crowd
         ? renderCrowdPair(viz, data, step, state.x, o)
         : o.render(viz, data, est, state.x, o);
@@ -170,6 +151,8 @@
     function check() {
       ticking = false;
       const top = header ? header.getBoundingClientRect().bottom : 0;
+      const card = slot.closest(".curious-card");
+      if (card && !card.classList.contains("open")) return set("normal");   // collapsed card: no floating
       const r = slot.getBoundingClientRect();
       const endBottom = endEl.getBoundingClientRect().bottom;
       if (r.top >= top + 8) return set("normal");
@@ -390,7 +373,7 @@
       const col = pair.select(`.crowd-col[data-est=${k}]`);
       iconGrid(col.select(".crowd-grid"), {
         base, point: r.n / PER, hi: r.hi / PER, max: MAX, cols: 20, w: 16, h: 24, color: EST[k].color,
-        shape: DESIGNS[crowdDesign].shape, id: "crowd-icon-" + k,
+        shape: FIGURE, id: "crowd-icon-" + k,
       });
       col.select(".crowd-num").html(`≈ <strong>${fmtInt(r.n)}</strong> protesters (${signedPct(r.n / base0 - 1)})`);
       return r;

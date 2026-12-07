@@ -27,10 +27,9 @@
       <a href="#cities">Cities</a>
       <a href="#first-stage">Instrument</a>
       <a href="#crowd">Protests</a>
-      <a href="#ballots">Elections</a>
       <a href="#evaluation">Trust</a>
-      <a href="#extension">Extension</a>
-      <a href="#results">Appendix</a>
+      <a href="#curious">For the curious</a>
+      <a href="#todo-list">To-dos</a>
     </nav>
   </div>
 </header>
@@ -88,6 +87,9 @@
         </ol>
       </div>
       <h3>The data</h3>
+      <div class="team-note" role="note"><p class="team-note-title">To do (team): present the data here</p>
+        <p>Unit of observation (cities), the 625 cities in the sample, the sources for protests, VK users and the controls,
+          and the main variables.</p></div>
       <p>[Unit of observation, sample of 625 cities, sources for protests, VK users, controls.]</p>
       <h3>The natural experiment: Durov's classmates</h3>
       <div class="equation">
@@ -182,10 +184,39 @@
     </div>
   </section>
 
-  <!-- ===================================================== ELECTIONS -->
-  <section id="ballots">
+  <!-- ===================================================== EVALUATION -->
+  <section id="evaluation">
     <div class="wrap">
-      <h2>Did VK turn voters against the government?</h2>
+      <h2>Can we trust the result?</h2>
+      <div class="team-note" role="note"><p class="team-note-title">To do (team): include robustness checks, explained in plain language</p>
+        <ol>
+          <li><strong>Placebo test:</strong> VK use in 2011 should not predict protests in 1987–92, before VK existed.</li>
+          <li><strong>Past election results as controls:</strong> the effect barely changes when we control for how a city voted in 1995, 1999 or 2003.</li>
+          <li><strong>Instrument strength:</strong> how strongly Durov's cohort predicts VK use (first-stage F-statistic).</li>
+          <li><strong>Weak-instrument-robust confidence intervals:</strong> they stay valid even if the instrument were weak.</li>
+        </ol>
+        <p>The data for 1–2 is already in the site (placebo tabs and election-control steps, kept in the code).</p></div>
+      <h3>What could go wrong</h3>
+      <p>[Text.]</p>
+      <h3>Our verdict</h3>
+      <p>[Text.]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== FOR THE CURIOUS -->
+  <section id="curious" class="alt">
+    <div class="wrap">
+      <h2>For the curious</h2>
+      <p>More results and the data behind them. Click a card to open it.</p>
+      <div class="curious-grid">
+        <article class="curious-card" id="ballots">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="ballots-body">
+            <span class="curious-title">Did VK turn voters against the government?</span>
+            <span class="curious-desc">The same OLS vs IV comparison for five elections, 2007–2016, shown as ballot boxes.</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="ballots-body">
+
       <p>The same comparison for elections: the vote share of the pro-government party or candidate
         (United Russia in parliamentary elections, Medvedev and Putin in presidential ones). Pick an election on the timeline.</p>
       <div class="effect-panel" id="ballot-panel"></div>
@@ -196,24 +227,17 @@
           about <strong>2.6 percentage points</strong> higher per 10% more VK users, which is not statistically significant.
           So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
       </div>
-    </div>
-  </section>
+    
+          </div>
+        </article>
+        <article class="curious-card" id="extension">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="extension-body">
+            <span class="curious-title">Putting it to the test</span>
+            <span class="curious-desc">Our own extension: is the effect of VK larger in bigger cities?</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="extension-body">
 
-  <!-- ===================================================== EVALUATION -->
-  <section id="evaluation" class="alt">
-    <div class="wrap">
-      <h2>Can we trust the result?</h2>
-      <h3>What could go wrong</h3>
-      <p>[Text.]</p>
-      <h3>Our verdict</h3>
-      <p>[Text.]</p>
-    </div>
-  </section>
-
-  <!-- ===================================================== EXTENSION -->
-  <section id="extension">
-    <div class="wrap">
-      <h2>Putting it to the test</h2>
       <p class="subtitle">Is the effect of VK larger in bigger cities?</p>
       <p>The paper's model gives every city the same effect of VK. But protests in 2011 happened almost only in
         big cities, so it is natural to ask whether VK mattered more there. To find out, we let the effect of VK
@@ -230,35 +254,46 @@
           income, education and universities, so the interaction may pick up any of these rather than size itself;
           and this is our own extension with one specification, not a result of the paper.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================================================== APPENDIX: ALL CITIES -->
-  <section id="all-cities" class="alt">
-    <div class="wrap">
-      <details class="appendix" id="appendix-cities">
-        <summary><span class="appendix-title">For the curious: all 625 cities</span><span class="appendix-hint">Show table</span></summary>
-        <div class="appendix-body">
+    
+          </div>
+        </article>
+        <article class="curious-card" id="all-cities">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="all-cities-body">
+            <span class="curious-title">All 625 cities</span>
+            <span class="curious-desc">Sort, search and compare every city in the data.</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="all-cities-body">
           <p class="tip">Sort with the menu or by clicking a column heading. Drag a heading to move a column, drag its right edge
             to make it wider or narrower, and add or remove columns under <strong>Columns</strong>.</p>
           <div id="city-table" class="city-table"></div>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ===================================================== APPENDIX: REGRESSION TABLES -->
-  <section id="results">
-    <div class="wrap">
-      <details class="appendix" id="appendix">
-        <summary><span class="appendix-title">Appendix: regression tables</span><span class="appendix-hint">Show tables</span></summary>
-        <div class="appendix-body">
+        
+          </div>
+        </article>
+        <article class="curious-card" id="results">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="results-body">
+            <span class="curious-title">Regression tables</span>
+            <span class="curious-desc">The paper's regression tables: the first stage, protests and elections.</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="results-body">
       <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
         experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
       <div class="table-tabs" id="table-tabs"></div>
       <div id="table-container" class="table-container"></div>
-        </div>
-      </details>
+        
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== TO-DO LIST (generated by js/todo.js) -->
+  <section id="todo-list">
+    <div class="wrap">
+      <h2>To-do list</h2>
+      <p class="todo-intro">All to-dos on this page (generated automatically; click one to jump to it).</p>
+      <ol id="todo-items"></ol>
     </div>
   </section>
 
@@ -283,5 +318,7 @@
 <script src="js/cities.js"></script>
 <script src="js/extension.js"></script>
 <script src="js/quiz.js"></script>
+<script src="js/curious.js"></script>
+<script src="js/todo.js"></script>   <!-- team to-dos: remove before publishing -->
 </body>
 </html>

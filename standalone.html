@@ -573,8 +573,45 @@ table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
 .crowd-num { font-size: 0.95rem; margin-top: 0.2rem; }
 
 /* ---------- cities: one chart + motivation ---------- */
-.chart-single { max-width: 720px; margin: 1rem 0; }
+.chart-single { max-width: none; margin: 1rem 0; }
 .motivation { max-width: 760px; font-size: 1.02rem; }
+
+/* ---------- for the curious: expandable cards ---------- */
+.curious-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.curious-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: box-shadow 0.15s; }
+.curious-card:hover { box-shadow: 0 6px 20px rgba(29, 35, 48, 0.1); }
+.curious-card.open { grid-column: 1 / -1; cursor: default; }
+.curious-head { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; width: 100%; text-align: left; background: none; border: 0; padding: 1rem 1.2rem 0.6rem; cursor: pointer; font: inherit; letter-spacing: 0; }
+.curious-title { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--text); }
+.curious-desc { grid-column: 1; font-family: var(--font-body); font-weight: 400; font-size: 0.92rem; color: var(--muted); }
+.curious-toggle { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-display); font-size: 0.9rem; color: var(--accent); white-space: nowrap; }
+.curious-body { position: relative; padding: 0 1.2rem 1.2rem; }
+.curious-card:not(.open) .curious-body { max-height: 230px; overflow: hidden; pointer-events: none; }
+.curious-card:not(.open) .curious-body::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 85%);
+}
+
+/* ---------- team to-dos (remove before publishing) ---------- */
+.todo-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; }
+li > .todo-tags { margin-bottom: 0.2rem; }
+.todo-tag {
+  display: inline-block; font-family: var(--font-display); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.03em;
+  color: #b0101f; background: #fff0f0; border: 1px solid #f3b8be; border-radius: 4px; padding: 0.05rem 0.4rem; line-height: 1.4;
+}
+.hero .todo-tag { background: rgba(255, 240, 240, 0.92); text-shadow: none; }
+.todo-number { text-decoration: underline dotted #c8102e; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+#todo-items { columns: 1; padding-left: 1.4rem; }
+#todo-items li { margin: 0.3rem 0; }
+#todo-items a { color: #b0101f; text-decoration: none; }
+#todo-items a:hover { text-decoration: underline; }
+.todo-switch {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1100; border: 1px solid #c8102e; background: #fff; color: #b0101f;
+  border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; font-size: 0.85rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+body.hide-todos .todo-tags, body.hide-todos .team-note, body.hide-todos #todo-list,
+body.hide-todos .site-header nav a[href="#todo-list"] { display: none; }
+body.hide-todos .todo-number { text-decoration: none; }
 
 </style>
 </head>
@@ -590,10 +627,9 @@ table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
       <a href="#cities">Cities</a>
       <a href="#first-stage">Instrument</a>
       <a href="#crowd">Protests</a>
-      <a href="#ballots">Elections</a>
       <a href="#evaluation">Trust</a>
-      <a href="#extension">Extension</a>
-      <a href="#results">Appendix</a>
+      <a href="#curious">For the curious</a>
+      <a href="#todo-list">To-dos</a>
     </nav>
   </div>
 </header>
@@ -651,6 +687,9 @@ table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
         </ol>
       </div>
       <h3>The data</h3>
+      <div class="team-note" role="note"><p class="team-note-title">To do (team): present the data here</p>
+        <p>Unit of observation (cities), the 625 cities in the sample, the sources for protests, VK users and the controls,
+          and the main variables.</p></div>
       <p>[Unit of observation, sample of 625 cities, sources for protests, VK users, controls.]</p>
       <h3>The natural experiment: Durov's classmates</h3>
       <div class="equation">
@@ -745,10 +784,39 @@ table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
     </div>
   </section>
 
-  <!-- ===================================================== ELECTIONS -->
-  <section id="ballots">
+  <!-- ===================================================== EVALUATION -->
+  <section id="evaluation">
     <div class="wrap">
-      <h2>Did VK turn voters against the government?</h2>
+      <h2>Can we trust the result?</h2>
+      <div class="team-note" role="note"><p class="team-note-title">To do (team): include robustness checks, explained in plain language</p>
+        <ol>
+          <li><strong>Placebo test:</strong> VK use in 2011 should not predict protests in 1987–92, before VK existed.</li>
+          <li><strong>Past election results as controls:</strong> the effect barely changes when we control for how a city voted in 1995, 1999 or 2003.</li>
+          <li><strong>Instrument strength:</strong> how strongly Durov's cohort predicts VK use (first-stage F-statistic).</li>
+          <li><strong>Weak-instrument-robust confidence intervals:</strong> they stay valid even if the instrument were weak.</li>
+        </ol>
+        <p>The data for 1–2 is already in the site (placebo tabs and election-control steps, kept in the code).</p></div>
+      <h3>What could go wrong</h3>
+      <p>[Text.]</p>
+      <h3>Our verdict</h3>
+      <p>[Text.]</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== FOR THE CURIOUS -->
+  <section id="curious" class="alt">
+    <div class="wrap">
+      <h2>For the curious</h2>
+      <p>More results and the data behind them. Click a card to open it.</p>
+      <div class="curious-grid">
+        <article class="curious-card" id="ballots">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="ballots-body">
+            <span class="curious-title">Did VK turn voters against the government?</span>
+            <span class="curious-desc">The same OLS vs IV comparison for five elections, 2007–2016, shown as ballot boxes.</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="ballots-body">
+
       <p>The same comparison for elections: the vote share of the pro-government party or candidate
         (United Russia in parliamentary elections, Medvedev and Putin in presidential ones). Pick an election on the timeline.</p>
       <div class="effect-panel" id="ballot-panel"></div>
@@ -759,24 +827,17 @@ table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
           about <strong>2.6 percentage points</strong> higher per 10% more VK users, which is not statistically significant.
           So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
       </div>
-    </div>
-  </section>
+    
+          </div>
+        </article>
+        <article class="curious-card" id="extension">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="extension-body">
+            <span class="curious-title">Putting it to the test</span>
+            <span class="curious-desc">Our own extension: is the effect of VK larger in bigger cities?</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="extension-body">
 
-  <!-- ===================================================== EVALUATION -->
-  <section id="evaluation" class="alt">
-    <div class="wrap">
-      <h2>Can we trust the result?</h2>
-      <h3>What could go wrong</h3>
-      <p>[Text.]</p>
-      <h3>Our verdict</h3>
-      <p>[Text.]</p>
-    </div>
-  </section>
-
-  <!-- ===================================================== EXTENSION -->
-  <section id="extension">
-    <div class="wrap">
-      <h2>Putting it to the test</h2>
       <p class="subtitle">Is the effect of VK larger in bigger cities?</p>
       <p>The paper's model gives every city the same effect of VK. But protests in 2011 happened almost only in
         big cities, so it is natural to ask whether VK mattered more there. To find out, we let the effect of VK
@@ -793,35 +854,46 @@ table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
           income, education and universities, so the interaction may pick up any of these rather than size itself;
           and this is our own extension with one specification, not a result of the paper.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================================================== APPENDIX: ALL CITIES -->
-  <section id="all-cities" class="alt">
-    <div class="wrap">
-      <details class="appendix" id="appendix-cities">
-        <summary><span class="appendix-title">For the curious: all 625 cities</span><span class="appendix-hint">Show table</span></summary>
-        <div class="appendix-body">
+    
+          </div>
+        </article>
+        <article class="curious-card" id="all-cities">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="all-cities-body">
+            <span class="curious-title">All 625 cities</span>
+            <span class="curious-desc">Sort, search and compare every city in the data.</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="all-cities-body">
           <p class="tip">Sort with the menu or by clicking a column heading. Drag a heading to move a column, drag its right edge
             to make it wider or narrower, and add or remove columns under <strong>Columns</strong>.</p>
           <div id="city-table" class="city-table"></div>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ===================================================== APPENDIX: REGRESSION TABLES -->
-  <section id="results">
-    <div class="wrap">
-      <details class="appendix" id="appendix">
-        <summary><span class="appendix-title">Appendix: regression tables</span><span class="appendix-hint">Show tables</span></summary>
-        <div class="appendix-body">
+        
+          </div>
+        </article>
+        <article class="curious-card" id="results">
+          <button type="button" class="curious-head" aria-expanded="false" aria-controls="results-body">
+            <span class="curious-title">Regression tables</span>
+            <span class="curious-desc">The paper's regression tables: the first stage, protests and elections.</span>
+            <span class="curious-toggle">Click to expand</span>
+          </button>
+          <div class="curious-body" id="results-body">
       <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
         experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
       <div class="table-tabs" id="table-tabs"></div>
       <div id="table-container" class="table-container"></div>
-        </div>
-      </details>
+        
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== TO-DO LIST (generated by js/todo.js) -->
+  <section id="todo-list">
+    <div class="wrap">
+      <h2>To-do list</h2>
+      <p class="todo-intro">All to-dos on this page (generated automatically; click one to jump to it).</p>
+      <ol id="todo-items"></ol>
     </div>
   </section>
 
@@ -5039,19 +5111,8 @@ window.VK = {
     iv:  { label: "IV",  color: "#d9622b" },
   };
   const GREY = "#6b7280", FADE = "#e1e4e9";
-  // Crowd figure designs (toggle above the crowd). Drawn in currentColor so one colour attribute styles all.
-  const DESIGNS = {
-    silhouette: { label: "Silhouettes",
-      shape: '<g fill="currentColor"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>' },
-    stick: { label: "Stick figures",
-      shape: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
-             '<circle cy="-7" r="2.6" fill="currentColor" stroke="none"/><path d="M0,-4.2 L0,3 M-4.5,-1 L0,-2.6 L4.5,-1 M-3.8,9.5 L0,3 L3.8,9.5"/></g>' },
-    marcher: { label: "Marchers with flags",
-      shape: '<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
-             '<circle cx="-1.5" cy="-5.5" r="2.2"/><path d="M-1.5,-3.3 L-2,3 M-2,3 L-5,9.5 M-2,3 L1.5,6 L1,9.5 M-1.8,-1.8 L-4.8,1.5 M-1.6,-2 L2.8,-5"/>' +
-             '<path d="M3,-11.5 L3,2"/><path d="M3,-11.5 Q5.5,-12.8 8,-11.5 L8,-7.5 Q5.5,-8.8 3,-7.5"/></g>' },
-  };
-  let crowdDesign = "silhouette";
+  // Crowd figures: silhouettes, drawn in currentColor so one colour attribute styles them.
+  const FIGURE = '<g fill="currentColor"><circle cy="-6.5" r="3.3"/><path d="M-5.2,9 Q-5.4,-2 0,-2 Q5.4,-2 5.2,9 Z"/></g>';
   // Two specifications everywhere: without controls, and with all controls except the electoral ones
   // (Table II/III column 1, which gives the paper's headline numbers). The steps with election controls
   // stay in data/effects.json for a later robustness section.
@@ -5065,7 +5126,6 @@ window.VK = {
     const types = cityTypes(cities);
 
     makePanel(document.getElementById("crowd-panel"), {
-      crowdDesigns: true,                  // toggle between figure designs for the crowd
       slopes: true,                        // OLS and IV on one slope chart
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
@@ -5108,7 +5168,6 @@ window.VK = {
         <div class="control-row est-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
         <div class="control-row"><span class="control-label">Specification</span><div class="pill-row spec-toggle"></div></div>
       </div>
-      ${config.crowdDesigns ? '<div class="pill-row small design-row" hidden><span class="control-label">Figures:</span></div>' : ""}
       <div class="effect-viz"></div>
       <p class="effect-summary"></p>
       ${config.slopes ? '<div class="slopes"></div>' : ""}`;
@@ -5138,8 +5197,6 @@ window.VK = {
     SPECS.forEach((sp, i) => specEl.appendChild(pill(sp.label, () => { state.spec = i; update(); }, String(i))));
 
     const viz = d3.select(el.querySelector(".effect-viz"));
-    const designRow = el.querySelector(".design-row");
-    if (designRow) Object.entries(DESIGNS).forEach(([k, d]) => designRow.appendChild(pill(d.label, () => { crowdDesign = k; update(); }, k)));
     const slopes = config.slopes ? makeSlopes(el.querySelector(".slopes"), {
       title: "OLS vs IV on one chart",
       footLeft: "VK users today", footRight: x => `VK users +${Math.round(x * 100)}%`,
@@ -5161,10 +5218,6 @@ window.VK = {
       specEl.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.spec));
       el.querySelector(".est-row").hidden = crowd;        // the crowd shows OLS and IV side by side
       if (lastOutcome !== state.outcome) { viz.selectAll("*").remove(); lastOutcome = state.outcome; }
-      if (designRow) {
-        designRow.hidden = !crowd;
-        designRow.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.id === crowdDesign));
-      }
       el.querySelector(".effect-summary").innerHTML = crowd
         ? renderCrowdPair(viz, data, step, state.x, o)
         : o.render(viz, data, est, state.x, o);
@@ -5201,6 +5254,8 @@ window.VK = {
     function check() {
       ticking = false;
       const top = header ? header.getBoundingClientRect().bottom : 0;
+      const card = slot.closest(".curious-card");
+      if (card && !card.classList.contains("open")) return set("normal");   // collapsed card: no floating
       const r = slot.getBoundingClientRect();
       const endBottom = endEl.getBoundingClientRect().bottom;
       if (r.top >= top + 8) return set("normal");
@@ -5421,7 +5476,7 @@ window.VK = {
       const col = pair.select(`.crowd-col[data-est=${k}]`);
       iconGrid(col.select(".crowd-grid"), {
         base, point: r.n / PER, hi: r.hi / PER, max: MAX, cols: 20, w: 16, h: 24, color: EST[k].color,
-        shape: DESIGNS[crowdDesign].shape, id: "crowd-icon-" + k,
+        shape: FIGURE, id: "crowd-icon-" + k,
       });
       col.select(".crowd-num").html(`≈ <strong>${fmtInt(r.n)}</strong> protesters (${signedPct(r.n / base0 - 1)})`);
       return r;
@@ -5672,7 +5727,7 @@ window.VK = {
   // Cities in 10 equal-sized groups by population; column = share of the group with a protest.
   function sizeVsProtest(el, C, tip) {
     if (!el) return;
-    const W = 520, H = 330, m = { t: 20, r: 12, b: 62, l: 44 };
+    const W = 1000, H = 250, m = { t: 22, r: 12, b: 52, l: 44 };   // wide and low, so it reads at a glance
     const sorted = C.slice().sort((a, b) => a.people - b.people);
     const groups = d3.range(10).map(i => {
       const g = sorted.slice(Math.round(i * sorted.length / 10), Math.round((i + 1) * sorted.length / 10));
@@ -6196,5 +6251,111 @@ window.VK = {
 })();
 
 </script>
+<script>
+// "For the curious": cards that show a faded preview and expand to full width when clicked.
+(function () {
+  const cards = [...document.querySelectorAll(".curious-card")];
+  function set(card, open) {
+    card.classList.toggle("open", open);
+    const head = card.querySelector(".curious-head"), body = card.querySelector(".curious-body");
+    head.setAttribute("aria-expanded", open);
+    head.querySelector(".curious-toggle").textContent = open ? "Click to close" : "Click to expand";
+    body.inert = !open;                       // the preview is not interactive until the card is open
+    window.dispatchEvent(new Event("resize")); // let charts and floating bars re-measure
+  }
+  cards.forEach(card => {
+    set(card, false);
+    card.querySelector(".curious-head").addEventListener("click", e => { e.stopPropagation(); set(card, !card.classList.contains("open")); });
+    card.addEventListener("click", () => { if (!card.classList.contains("open")) set(card, true); });
+  });
+  // used by the to-do list: open the card that contains an element before jumping to it
+  window.openCurious = el => { const card = el && el.closest(".curious-card"); if (card && !card.classList.contains("open")) set(card, true); };
+})();
+
+</script>
+<script>
+// Team to-dos (remove this script, its <script> tag and the .team-note boxes before publishing).
+// - Under every written paragraph / list item: "To do: check text, rewrite if necessary".
+// - Numbers typed into the text get a red dotted underline and a "check numbers (n)" tag.
+//   Text written by the charts (computed from the data) is not marked.
+// - The to-do list at the end of the page links to every to-do; a switch hides them all.
+(function () {
+  const SKIP = ".team-note, .effect-panel, .city-table, #table-container, #table-tabs, #todo-list, .map-stage, " +
+               ".curious-head, .chart-card, .map-caption, .effect-summary, .ext-table, .site-header, .site-footer";
+  const NUM = /\d[\d,.]*(?:\s?(?:%|percentage points?|pp))?/g;
+  let n = 0;
+
+  function markNumbers(el) {
+    let count = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: t => (t.parentElement.closest("code, kbd, sub, sup, .todo-tags") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(t => {
+      const text = t.nodeValue;
+      if (!NUM.test(text)) return;
+      NUM.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = NUM.exec(text))) {
+        frag.append(text.slice(last, m.index));
+        const span = document.createElement("span");
+        span.className = "todo-number"; span.textContent = m[0];
+        frag.append(span);
+        last = m.index + m[0].length; count++;
+      }
+      frag.append(text.slice(last));
+      t.replaceWith(frag);
+    });
+    return count;
+  }
+
+  [...document.querySelectorAll("main p, main li")].forEach(el => {
+    if (el.closest(SKIP) || !el.textContent.trim() || el.closest(".todo-tags")) return;
+    const nums = markNumbers(el);
+    const tags = document.createElement("span");
+    tags.className = "todo-tags";
+    tags.id = "todo-" + (++n);
+    tags.dataset.label = el.textContent.trim().replace(/\s+/g, " ").slice(0, 80);
+    tags.dataset.nums = nums;
+    tags.innerHTML = '<span class="todo-tag">To do: check text, rewrite if necessary</span>' +
+      (nums ? `<span class="todo-tag todo-num">To do: check numbers (${nums})</span>` : "");
+    el.appendChild(tags);
+  });
+  document.querySelectorAll(".team-note").forEach((note, i) => { note.id = note.id || "todo-note-" + (i + 1); });
+
+  // ---- the list at the end, in page order
+  const list = document.getElementById("todo-items");
+  if (list) {
+    [...document.querySelectorAll(".team-note, .todo-tags")].forEach(t => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + t.id;
+      if (t.classList.contains("team-note")) {
+        a.innerHTML = `<strong>${t.querySelector(".team-note-title").textContent}</strong>`;
+      } else {
+        a.textContent = `Check text${+t.dataset.nums ? ` and ${t.dataset.nums} number${t.dataset.nums > 1 ? "s" : ""}` : ""}: “${t.dataset.label}${t.dataset.label.length >= 80 ? "…" : ""}”`;
+      }
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        if (window.openCurious) window.openCurious(t);
+        setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+
+  // ---- switch to preview the page without to-dos
+  const sw = document.createElement("button");
+  sw.type = "button"; sw.className = "todo-switch";
+  const label = () => { sw.textContent = document.body.classList.contains("hide-todos") ? "Show to-dos" : "Hide to-dos"; };
+  sw.addEventListener("click", () => { document.body.classList.toggle("hide-todos"); label(); });
+  label();
+  document.body.appendChild(sw);
+})();
+
+</script>   <!-- team to-dos: remove before publishing -->
 </body>
 </html>
