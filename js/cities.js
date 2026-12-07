@@ -1,4 +1,4 @@
-// "Bigger cities, more VK users, more protests": two charts on city size, and a table of all 625 cities
+// "Bigger cities, more VK users, more protests": protests by city size, and (in an appendix) a table of all 625 cities
 // (sortable, searchable, 10 rows per page; columns can be added, resized and reordered).
 // Data: data/cities.geojson and data/city_wiki.json (English names).
 (function () {
@@ -13,7 +13,6 @@
     });
     const tip = d3.select("body").append("div").attr("class", "chart-tooltip").style("opacity", 0);
     sizeVsProtest(document.getElementById("size-protest-chart"), C, tip);
-    sizeVsVK(document.getElementById("size-vk-chart"), C, tip);
     cityTable(document.getElementById("city-table"), C);
   }).catch(err => console.error("Cities section:", err));
 
@@ -68,45 +67,6 @@
     if (h <= 0) return "";
     r = Math.min(r, h, w / 2);
     return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
-  }
-
-  // ------------------------------------------------------------------ chart 2: VK users by city size
-  function sizeVsVK(el, C, tip) {
-    if (!el) return;
-    const W = 520, H = 330, m = { t: 20, r: 16, b: 62, l: 56 };
-    const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-      .attr("aria-label", "VK users against population, one dot per city, log scales");
-    // fit the axes to the data (a "nice" log domain would add whole empty decades)
-    const pad = ([a, b]) => [a / 1.15, b * 1.15];
-    const x = d3.scaleLog().domain(pad(d3.extent(C, c => c.people))).range([m.l, W - m.r]);
-    const y = d3.scaleLog().domain(pad(d3.extent(C, c => c.vk))).range([H - m.b, m.t]);
-    const xt = x.ticks().filter(v => [1, 2, 5].includes(+String(v)[0]) && String(v).replace(/0/g, "").length === 1);
-    const yt = y.ticks().filter(v => [1, 3].includes(+String(v)[0]) && String(v).replace(/0/g, "").length === 1);
-    svg.append("g").attr("class", "grid").selectAll("line").data(yt).join("line")
-      .attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
-    svg.append("g").attr("class", "grid").selectAll("line").data(xt).join("line")
-      .attr("y1", m.t).attr("y2", H - m.b).attr("x1", x).attr("x2", x);
-    svg.append("g").attr("class", "axis-y").selectAll("text").data(yt).join("text")
-      .attr("x", m.l - 8).attr("y", y).attr("dy", "0.35em").text(fmtK);
-    svg.append("g").attr("class", "axis-x").selectAll("text").data(xt).join("text")
-      .attr("x", x).attr("y", H - m.b + 16).text(fmtK);
-    // protest cities on top
-    const pts = C.slice().sort((a, b) => a.dumprot - b.dumprot);
-    svg.append("g").selectAll("circle").data(pts).join("circle").attr("class", "dot")
-      .attr("cx", c => x(c.people)).attr("cy", c => y(c.vk)).attr("r", 4)
-      .attr("fill", c => (c.dumprot ? RED : GREY))
-      .on("mousemove", (ev, c) => showTip(tip, ev, `<strong>${c.name}</strong><br>Population: ${fmtInt(c.people)}<br>
-        VK users: ${fmtInt(c.vk)} (${Math.round(c.vk / c.people * 100)} per 100 people)<br>
-        Protest Dec 2011: ${c.dumprot ? "yes, ~" + fmtInt(c.n_ave) + " people" : "no"}`))
-      .on("mouseleave", () => hideTip(tip));
-    svg.append("text").attr("class", "axis-title").attr("x", (m.l + W - m.r) / 2).attr("y", H - 30).text("Population (log scale)");
-    svg.append("text").attr("class", "axis-title").attr("transform", `translate(14,${(m.t + H - m.b) / 2}) rotate(-90)`).text("VK users (log scale)");
-    const lg = svg.append("g").attr("class", "chart-legend").attr("transform", `translate(${m.l + 8},${m.t + 6})`);
-    [[RED, "Protest in Dec 2011"], [GREY, "No protest"]].forEach(([c, t], i) => {
-      const g = lg.append("g").attr("transform", `translate(0,${i * 18})`);
-      g.append("circle").attr("r", 4).attr("cx", 4).attr("fill", c);
-      g.append("text").attr("x", 14).attr("dy", "0.35em").text(t);
-    });
   }
 
   // ------------------------------------------------------------------ table of all cities

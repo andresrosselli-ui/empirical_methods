@@ -21,6 +21,11 @@
              '<path d="M3,-11.5 L3,2"/><path d="M3,-11.5 Q5.5,-12.8 8,-11.5 L8,-7.5 Q5.5,-8.8 3,-7.5"/></g>' },
   };
   let crowdDesign = "silhouette";
+  // Two specifications everywhere: without controls, and with all controls except the electoral ones
+  // (Table II/III column 1, which gives the paper's headline numbers). The steps with election controls
+  // stay in data/effects.json for a later robustness section.
+  const WITH_CONTROLS = "+ University, internet, ethnicity";
+  const X_EFFECT = 0.1;          // effects are shown for 10% more VK users, as in the paper's headline numbers
   const z = 1.96;
   const fmtInt = VK.fmtInt, pp = VK.pp;
 
@@ -34,8 +39,9 @@
       outcomes: [
         { key: "logprot", tab: "Number of protesters", render: renderCrowd },
         { key: "dumprot", tab: "Chance of a protest", render: renderThermometer },
-        { key: "logoldprot", tab: "Placebo: protesters 1987–92", render: renderCrowd, placebo: true },
-        { key: "dumoldprot", tab: "Placebo: chance of protest 1987–92", render: renderThermometer, placebo: true },
+        // For a later robustness section (placebo: protests in 1987-92, before VK existed):
+        // { key: "logoldprot", tab: "Placebo: protesters 1987–92", render: renderCrowd, placebo: true },
+        // { key: "dumoldprot", tab: "Placebo: chance of protest 1987–92", render: renderThermometer, placebo: true },
       ],
     }, byKey, types);
 
@@ -62,33 +68,23 @@
   // ------------------------------------------------------------------ panel with shared controls
   function makePanel(el, config, byKey, types) {
     const steps = byKey[config.outcomes[0].key].specs.map(s => s.controls);
-    // open on the full specification (all controls + 2003 election results), as quoted in the text
-    const state = { outcome: 0, est: "ols", step: steps.length - 1, x: 0.5 };
+    const SPECS = [{ label: "Without controls", step: 0 }, { label: "With controls", step: steps.indexOf(WITH_CONTROLS) }];
+    const state = { outcome: 0, est: "ols", spec: 1, x: X_EFFECT };
 
     el.innerHTML = `
       <div class="${config.timeline ? "timeline" : "pill-row"} outcome-tabs"></div>
       <div class="effect-controls">
-        <div class="control-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
-        <div class="control-row">
-          <span class="control-label">Controls added (cumulative)<span class="step-now"></span></span>
-          <div class="step-track" style="--n:${steps.length}">
-            <input type="range" class="step-range" min="0" max="${steps.length - 1}" step="1" value="${state.step}">
-            <div class="step-ticks">${steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
-          </div>
-        </div>
-        <div class="control-row"><span class="control-label">VK users higher by: <strong class="x-label"></strong></span>
-          <input type="range" class="x-range" min="10" max="100" step="10" value="${state.x * 100}"></div>
+        <div class="control-row est-row"><span class="control-label">Estimator</span><div class="est-toggle"></div></div>
+        <div class="control-row"><span class="control-label">Specification</span><div class="pill-row spec-toggle"></div></div>
       </div>
       ${config.crowdDesigns ? '<div class="pill-row small design-row" hidden><span class="control-label">Figures:</span></div>' : ""}
       <div class="effect-viz"></div>
       <p class="effect-summary"></p>
-      ${config.slopes ? '<div class="slopes"></div>' : ""}
-      <div class="ladder"></div>`;
+      ${config.slopes ? '<div class="slopes"></div>' : ""}`;
 
     const tabs = el.querySelector(".outcome-tabs");
-    const ctl = el.querySelector(".effect-controls");
     config.outcomes.forEach((o, i) => {
-      const select = () => { state.outcome = i; update(true); };
+      const select = () => { state.outcome = i; update(); };
       if (config.timeline) {
         const b = document.createElement("button");
         b.type = "button"; b.className = "tl-stop";
@@ -97,9 +93,7 @@
         b.addEventListener("click", select);
         tabs.appendChild(b);
       } else {
-        const b = pill(o.tab, select);
-        if (o.placebo) b.classList.add("placebo");
-        tabs.appendChild(b);
+        tabs.appendChild(pill(o.tab, select));
       }
     });
     const estEl = el.querySelector(".est-toggle");
@@ -109,58 +103,46 @@
       b.style.setProperty("--pill", e.color);
       estEl.appendChild(b);
     });
-    ctl.querySelector(".step-range").addEventListener("input", e => { state.step = +e.target.value; update(); });
-    ctl.querySelector(".x-range").addEventListener("input", e => { state.x = e.target.value / 100; update(); });
-    ctl.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { state.step = +t.dataset.i; update(); }));
+    const specEl = el.querySelector(".spec-toggle");
+    SPECS.forEach((sp, i) => specEl.appendChild(pill(sp.label, () => { state.spec = i; update(); }, String(i))));
 
-    const slopes = config.slopes ? makeSlopes(el.querySelector(".slopes"), {
-      title: "OLS vs IV on one chart",
-      steps, defaultStep: steps.length - 1, stepTitle: "Controls added (cumulative)",
-      xTitle: "VK users higher by", footLeft: "VK users today", footRight: x => `VK users +${Math.round(x * 100)}%`,
-      types,
-      compute: (st, type) => outcomeSlopes(config.outcomes[state.outcome], byKey[config.outcomes[state.outcome].key], type, st),
-    }) : null;
     const viz = d3.select(el.querySelector(".effect-viz"));
     const designRow = el.querySelector(".design-row");
-    if (designRow) Object.entries(DESIGNS).forEach(([k, d]) => {
-      const b = pill(d.label, () => { crowdDesign = k; update(); }, k);
-      designRow.appendChild(b);
-    });
-    const ladder = d3.select(el.querySelector(".ladder"));
+    if (designRow) Object.entries(DESIGNS).forEach(([k, d]) => designRow.appendChild(pill(d.label, () => { crowdDesign = k; update(); }, k)));
+    const slopes = config.slopes ? makeSlopes(el.querySelector(".slopes"), {
+      title: "OLS vs IV on one chart",
+      footLeft: "VK users today", footRight: x => `VK users +${Math.round(x * 100)}%`,
+      state: () => ({ step: SPECS[state.spec].step, x: state.x, steps: SPECS.map(sp => sp.step) }),
+      compute: st => outcomeSlopes(config.outcomes[state.outcome], byKey[config.outcomes[state.outcome].key], types.avg, st),
+    }) : null;
     let lastOutcome = -1;
 
     function update() {
       const o = config.outcomes[state.outcome];
       const data = byKey[o.key];
-      const s = data.specs[state.step][state.est];
+      const step = SPECS[state.spec].step;
+      const s = data.specs[step][state.est];
       const est = { b: s.b, lo: s.b - z * s.se, hi: s.b + z * s.se, color: EST[state.est].color, label: EST[state.est].label };
+      const crowd = o.render === renderCrowd;
 
       tabs.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.outcome));
       estEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.est === state.est));
-      ctl.querySelectorAll(".step-tick").forEach((t, i) => {
-        t.classList.toggle("on", i <= state.step);
-        t.classList.toggle("current", i === state.step);
-      });
-      ctl.querySelector(".step-now").textContent = ": " + steps[state.step];
-      ctl.querySelector(".x-label").textContent = Math.round(state.x * 100) + "%";
-      ctl.querySelector(".step-range").value = state.step;
-
+      specEl.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === state.spec));
+      el.querySelector(".est-row").hidden = crowd;        // the crowd shows OLS and IV side by side
       if (lastOutcome !== state.outcome) { viz.selectAll("*").remove(); lastOutcome = state.outcome; }
       if (designRow) {
-        designRow.hidden = o.render !== renderCrowd;
+        designRow.hidden = !crowd;
         designRow.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.id === crowdDesign));
       }
-      el.querySelector(".effect-summary").innerHTML = o.render(viz, data, est, state.x, o);
-      drawLadder(ladder, data, state, steps, (step, estKey) => { state.step = step; state.est = estKey; update(); });
+      el.querySelector(".effect-summary").innerHTML = crowd
+        ? renderCrowdPair(viz, data, step, state.x, o)
+        : o.render(viz, data, est, state.x, o);
       if (slopes) slopes.draw();
     }
     update();
 
-    // Keep the estimator buttons (protests) or the election timeline (elections) floating under the menu
-    // bar while the visuals below them are on screen; fade out once the slope chart has scrolled past.
-    const floatEl = config.timeline ? tabs : estEl.closest(".control-row");
-    const endEl = el.querySelector(".slopes") || el.querySelector(".effect-viz");
-    floating(floatEl, endEl);
+    // Elections: keep the timeline floating under the menu bar while the visuals below it are on screen.
+    if (config.timeline) floating(tabs, el.querySelector(".slopes") || el.querySelector(".effect-viz"));
   }
 
   function floating(target, endEl) {
@@ -216,7 +198,7 @@
   }
 
   // Lines and starting value for the protest and election panels, with the visuals' own formulas.
-  function outcomeSlopes(o, data, type, st) {
+  function outcomeSlopes(o, data, type, st) {   // type: the average city
     let m;
     if (o.render === renderCrowd) {
       const base = data.mean_protesters;
@@ -233,55 +215,41 @@
       const sp = data.specs[step][k];
       return { k, label: EST[k].label, color: EST[k].color, v: m.at(sp.b, x), ci: [m.at(sp.b - z * sp.se, x), m.at(sp.b + z * sp.se, x)] };
     });
-    return { m, lines: linesAt(st.step, st.x), nSteps: data.specs.length, linesAt };
+    return { m, lines: linesAt(st.step, st.x), linesAt };
   }
 
+  // opt.state() supplies { step, x, steps } from the panel; without it the block gets its own
+  // two-option specification toggle (opt.specs) and a fixed x (opt.x).
   function makeSlopes(root, opt) {
-    const st = { step: opt.defaultStep, x: 0.5, type: "avg" };
-    const n = opt.steps.length;
+    const own = { spec: opt.defaultSpec ?? 1 };
     root.innerHTML = `
       <h3 class="slopes-title">${opt.title}</h3>
-      <div class="slopes-controls">
-        <div class="control-row">
-          <span class="control-label">${opt.stepTitle}</span>
-          <div class="step-track" style="--n:${n}">
-            <input type="range" class="step-range" min="0" max="${n - 1}" step="1" value="${st.step}" aria-label="${opt.stepTitle}">
-            <div class="step-ticks">${opt.steps.map((s, i) => `<button type="button" class="step-tick" data-i="${i}">${s}</button>`).join("")}</div>
-          </div>
-        </div>
-        <div class="control-row"><span class="control-label">${opt.xTitle}: <strong class="x-label"></strong></span>
-          <input type="range" class="x-range" min="10" max="100" step="10" value="50" aria-label="${opt.xTitle}"></div>
-      </div>
+      ${opt.specs ? '<div class="slopes-controls"><div class="control-row"><span class="control-label">Specification</span><div class="pill-row spec-toggle"></div></div></div>' : ""}
       <div class="slope-chart both"></div>`;
-    const range = root.querySelector(".step-range"), xr = root.querySelector(".x-range");
-    range.addEventListener("input", () => { st.step = +range.value; draw(); });
-    xr.addEventListener("input", () => { st.x = xr.value / 100; draw(); });
-    root.querySelectorAll(".step-tick").forEach(t => t.addEventListener("click", () => { st.step = +t.dataset.i; draw(); }));
+    if (opt.specs) {
+      const specEl = root.querySelector(".spec-toggle");
+      opt.specs.forEach((sp, i) => specEl.appendChild(pill(sp.label, () => { own.spec = i; draw(); }, String(i))));
+    }
     const both = d3.select(root.querySelector(".slope-chart.both"));
 
     function draw() {
-      const type = opt.types[st.type];
-      const res = opt.compute(st, type);
-      root.querySelectorAll(".step-tick").forEach((t, i) => { t.classList.toggle("on", opt.cumulative === false ? i === st.step : i <= st.step); t.classList.toggle("current", i === st.step); });
-      range.value = st.step;
-      root.querySelector(".x-label").textContent = Math.round(st.x * 100) + "%";
-      // fixed scale per outcome and city type (all steps, all lines, 10-100%): sliders move the lines, not the axis
+      const st = opt.state ? opt.state() : { step: opt.specs[own.spec].step, x: opt.x, steps: opt.specs.map(sp => sp.step) };
+      if (opt.specs) root.querySelectorAll(".spec-toggle button").forEach((b, i) => b.classList.toggle("active", i === own.spec));
+      const res = opt.compute(st);
+      // the scale covers both specifications, so switching moves the lines, not the axis;
+      // the first stage zooms in on the selected one (small changes on a large base)
       const vals = [res.m.base];
-      // first stage: scale follows the selected specification (otherwise column 1 squashes the others)
-      const scaleSteps = opt.zeroBased === false ? [st.step] : d3.range(res.nSteps);
-      scaleSteps.forEach(i => [0.1, 1].forEach(x => res.linesAt(i, x).forEach(l => vals.push(l.v))));
-      // zero-based by default; the first stage zooms in on its range (small changes on a large base)
-      const [vmin, vmax] = d3.extent(vals), pad = (vmax - vmin) * 0.1 || 1;
+      (opt.zeroBased === false ? [st.step] : st.steps).forEach(i => res.linesAt(i, st.x).forEach(l => vals.push(l.v)));
+      const [vmin, vmax] = d3.extent(vals), pad = (vmax - vmin) * 0.12 || 1;
       const domain = opt.zeroBased === false ? [vmin - pad, vmax + pad] : [Math.min(0, vmin), Math.max(vmax * 1.08, 1)];
-      const labels = { left: opt.footLeft, right: opt.footRight(st.x) };
-      slopeChart(both, res.lines, res.m, labels, domain, true, "");
+      slopeChart(both, res.lines, res.m, { left: opt.footLeft, right: opt.footRight(st.x) }, domain, true, "");
     }
 
     draw();
     return { draw };
   }
 
-  // First stage: VK users before and after x% more SPbSU students from each cohort (Table I).
+  // First stage: VK users before and after 50% more SPbSU students from each cohort (Table I).
   function firstStage(root, table1, types) {
     if (!root) return;
     const COH = [
@@ -293,21 +261,19 @@
     const rowOf = text => table1.body.findIndex(r => r[0].includes(text));
     const cols = table1.columns.length - 1;
     const coefs = COH.map(c => { const i = rowOf(c.row); return d3.range(cols).map(j => ({ b: num(table1.body[i][j + 1]), se: num(table1.body[i + 1][j + 1]) })); });
-    const STEPS = ["(1) No controls", "(2) + Population", "(3) + Regional center", "(4) + Geography, wages, age, education",
-                   "(5) + University, internet, OK, ethnicity", "(6) + 1995 elections", "(7) + 1999 elections", "(8) + 2003 elections"].slice(0, cols);
     makeSlopes(root, {
-      title: "VK users before and after more students from each cohort",
-      steps: STEPS, defaultStep: cols - 1, zeroBased: false, stepTitle: "Specification (Table I column; (6)–(8) each add one election year to (5))", cumulative: false,
-      xTitle: "Students from the cohort higher by", footLeft: "Students today", footRight: x => `Students +${Math.round(x * 100)}%`,
-      types,
-      compute: (st, type) => {
-        const base = type.vk;
+      title: "VK users before and after 50% more students from each cohort",
+      // Table I column (1) = no controls; column (5) = all controls except the electoral ones
+      specs: [{ label: "Without controls", step: 0 }, { label: "With controls", step: 4 }], x: 0.5, zeroBased: false,
+      footLeft: "Students today", footRight: x => `Students +${Math.round(x * 100)}%`,
+      compute: st => {
+        const base = types.avg.vk;
         const m = { base, at: (b, x) => VK.protesters(base, b, x), fmt: v => fmtInt(v), unit: "VK users" };
         const linesAt = (step, x) => COH.map((c, i) => {
           const { b, se } = coefs[i][step];
           return { k: c.k, label: c.label, color: c.color, dash: c.dash, v: m.at(b, x), ci: [m.at(b - z * se, x), m.at(b + z * se, x)] };
         });
-        return { m, lines: linesAt(st.step, st.x), nSteps: cols, linesAt };
+        return { m, lines: linesAt(st.step, st.x), linesAt };
       },
     });
   }
@@ -365,16 +331,16 @@
   // ------------------------------------------------------------------ icon grid shared by crowd & cities
   // Icons [0, base) = before; up to `point` = with more VK users; up to `hi` = faded (95% CI upper bound).
   // The crowd grows from left to right and shrinks from right to left (figures are in reading order).
-  function iconGrid(viz, { base, point, hi, max, cols, w, h, shape, color }) {
+  function iconGrid(viz, { base, point, hi, max, cols, w, h, shape, color, id = "crowd-icon" }) {
     point = clamp(point, 0, max); hi = clamp(Math.max(hi, point), 0, max);
     const n = Math.max(base, hi);
     const rows = Math.ceil(Math.max(n, cols) / cols);
     let svg = viz.select("svg.icons");
     if (svg.empty()) {
       svg = viz.append("svg").attr("class", "icons");
-      svg.append("defs").append("g").attr("id", "crowd-icon");
+      svg.append("defs").append("g").attr("id", id);
     }
-    if (svg.property("_shape") !== shape) { svg.select("#crowd-icon").html(shape); svg.property("_shape", shape); }
+    if (svg.property("_shape") !== shape) { svg.select("#" + id).html(shape); svg.property("_shape", shape); }
     svg.attr("viewBox", `0 0 ${cols * w} ${Math.max(rows, 4) * h}`);
     const prevN = svg.property("_n") || 0, prevPoint = svg.property("_point") ?? Math.round(point);
     const P = Math.round(point), growing = P >= prevPoint;
@@ -385,7 +351,7 @@
     const STEP = 4;   // ms between neighbouring figures
 
     svg.selectAll("use").data(d3.range(n), d => d).join(
-      enter => enter.append("use").attr("href", "#crowd-icon").attr("transform", i => at(i, 0))
+      enter => enter.append("use").attr("href", "#" + id).attr("transform", i => at(i, 0))
         .attr("color", i => col[kind(i)])
         .call(e => e.transition("grow").duration(350).delay(i => Math.max(0, i - prevN) * STEP).attr("transform", i => at(i, 1))),
       update => update,
@@ -398,22 +364,42 @@
       .attr("color", i => col[kind(i)]);
   }
 
-  // ------------------------------------------------------------------ crowd of protesters
-  function renderCrowd(viz, data, est, x, o) {
+  // ------------------------------------------------------------------ crowd of protesters: OLS and IV side by side
+  // renderCrowd only marks the protester tabs (the panel then draws renderCrowdPair with both estimators).
+  function renderCrowd() { return ""; }
+
+  function renderCrowdPair(viz, data, step, x, o) {
     const base0 = data.mean_protesters;                    // average protest size in protesting cities
-    const PER = Math.max(10, Math.ceil(base0 / 1000) * 10), MAX = 400;
-    const mult = b => VK.protesters(1, b, x);              // log-log: protesters scale by (1+x)^b
+    const PER = Math.max(10, Math.ceil(base0 / 1000) * 10), MAX = 200;
     const base = Math.round(base0 / PER);
-    iconGrid(viz, {
-      base, point: base * mult(est.b), hi: base * mult(est.hi), max: MAX, cols: 40, w: 16, h: 24, color: est.color,
-      shape: DESIGNS[crowdDesign].shape,
+    let pair = viz.select(".crowd-pair");
+    if (pair.empty()) {
+      pair = viz.append("div").attr("class", "crowd-pair");
+      ["ols", "iv"].forEach(k => {
+        const col = pair.append("div").attr("class", "crowd-col").attr("data-est", k);
+        col.append("div").attr("class", "crowd-head").style("--c", EST[k].color)
+          .html(`<span class="crowd-dot"></span>${k === "ols" ? "OLS · simple comparison" : "IV · natural experiment"}`);
+        col.append("div").attr("class", "crowd-grid");
+        col.append("div").attr("class", "crowd-num");
+      });
+    }
+    const parts = ["ols", "iv"].map(k => {
+      const s = data.specs[step][k];
+      const at = b => VK.protesters(base0, b, x);
+      const r = { k, n: at(s.b), lo: at(s.b - z * s.se), hi: at(s.b + z * s.se) };
+      const col = pair.select(`.crowd-col[data-est=${k}]`);
+      iconGrid(col.select(".crowd-grid"), {
+        base, point: r.n / PER, hi: r.hi / PER, max: MAX, cols: 20, w: 16, h: 24, color: EST[k].color,
+        shape: DESIGNS[crowdDesign].shape, id: "crowd-icon-" + k,
+      });
+      col.select(".crowd-num").html(`≈ <strong>${fmtInt(r.n)}</strong> protesters (${signedPct(r.n / base0 - 1)})`);
+      return r;
     });
-    const n = base0 * mult(est.b);
-    const capped = base * mult(est.hi) > MAX ? ` (faded figures are capped at ${fmtInt(MAX * PER)})` : "";
-    return placeboNote(o) + `Each figure = ${PER} people. In cities that had a protest, the average protest had <strong>${fmtInt(base0)}</strong> people (grey).
-      With ${Math.round(x * 100)}% more VK users, <strong style="color:${est.color}">${est.label}</strong> predicts
-      <strong>≈ ${fmtInt(n)}</strong> protesters (${signedPct(mult(est.b) - 1)}).
-      95% confidence interval: ${fmtInt(base0 * mult(est.lo))} to ${fmtInt(base0 * mult(est.hi))}; faded figures show the upper end${capped}.`;
+    const [ols, iv] = parts;
+    return `Each figure = ${PER} people. Grey: the average protest, <strong>${fmtInt(base0)}</strong> people (in cities that had one).
+      With ${Math.round(x * 100)}% more VK users, <strong style="color:${EST.ols.color}">OLS</strong> predicts ≈ ${fmtInt(ols.n)}
+      (95% CI ${fmtInt(ols.lo)} to ${fmtInt(ols.hi)}) and <strong style="color:${EST.iv.color}">IV</strong> ≈ ${fmtInt(iv.n)}
+      (95% CI ${fmtInt(iv.lo)} to ${fmtInt(iv.hi)}). Faded figures show the upper end of each interval.`;
   }
 
   // ------------------------------------------------------------------ thermometer: chance of a protest
@@ -544,6 +530,7 @@
   }
 
   // ------------------------------------------------------------------ coefficient ladder
+  // Not shown in the panels any more (only two specifications); kept for a later robustness section.
   function drawLadder(container, data, state, steps, onPick) {
     const W = 760, H = 230, m = { t: 28, r: 12, b: 46, l: 48 };
     let svg = container.select("svg");

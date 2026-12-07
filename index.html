@@ -73,6 +73,20 @@
   <section id="data" class="alt">
     <div class="wrap">
       <h2>How do you prove that social media causes protests?</h2>
+      <div class="team-note" role="note">
+        <p class="team-note-title">To do (team): tell this as a step-by-step story</p>
+        <ol>
+          <li><strong>OLS.</strong> Compare cities with more and fewer VK users: do cities with more VK users protest more?</li>
+          <li><strong>Omitted variables: why OLS alone is not enough.</strong> Bigger, richer, more educated cities have both
+            more VK users and more protests, so OLS mixes these effects up. Even after adding controls, other omitted
+            variables may remain (things we cannot measure, such as how politically engaged a city's people are), so
+            controls alone cannot settle it. Idea: a small arrow diagram (city size → VK users, city size → protests,
+            VK users → protests?).</li>
+          <li><strong>IV.</strong> Use only the part of VK use that comes from something unrelated to protests.</li>
+          <li><strong>Why Durov's cohort is a good instrument.</strong> His fellow students' home towns got VK early by
+            chance. The cohorts just before and after are the control: the same kind of towns, but no link to Durov.</li>
+        </ol>
+      </div>
       <h3>The data</h3>
       <p>[Unit of observation, sample of 625 cities, sources for protests, VK users, controls.]</p>
       <h3>The natural experiment: Durov's classmates</h3>
@@ -120,22 +134,15 @@
   <section id="cities" class="alt">
     <div class="wrap">
       <h2>Bigger cities, more VK users, more protests</h2>
-      <p>Protests were concentrated in big cities, and big cities also had the most VK users. That is exactly why
-        a simple comparison of cities with many and few VK users can mislead: city size drives both.</p>
-      <div class="chart-pair">
-        <figure class="chart-card">
-          <figcaption class="chart-title">Share of cities with a protest, by city size</figcaption>
-          <div id="size-protest-chart"></div>
-        </figure>
-        <figure class="chart-card">
-          <figcaption class="chart-title">VK users and population, one dot per city</figcaption>
-          <div id="size-vk-chart"></div>
-        </figure>
-      </div>
-      <h3 class="table-title">All 625 cities</h3>
-      <p class="tip">Sort with the menu or by clicking a column heading. Drag a heading to move a column, drag its right edge
-        to make it wider or narrower, and add or remove columns under <strong>Columns</strong>.</p>
-      <div id="city-table" class="city-table"></div>
+      <p>Protests were concentrated in big cities, and big cities also had the most VK users.</p>
+      <figure class="chart-card chart-single">
+        <figcaption class="chart-title">Share of cities with a protest, by city size</figcaption>
+        <div id="size-protest-chart"></div>
+      </figure>
+      <p class="motivation">Big cities have more of everything: more people, more VK users, more universities, more
+        protests. That is exactly why comparing cities cannot tell us whether VK <em>caused</em> the protests: we need
+        variation in VK use that does not come from city size or anything related to it, i.e. <strong>exogenous
+        variation</strong>. That is the motivation for the instrument below.</p>
     </div>
   </section>
 
@@ -147,8 +154,8 @@
       <p>A good instrument must clearly move VK use. Cities that sent more students to St Petersburg State
         University in <strong class="c-iv">Durov's cohort</strong> should have more VK users. The neighbouring cohorts,
         one year younger and one year older, are a placebo: their students did not know Durov, so they should not
-        predict VK use once the city's size and other characteristics are held fixed. Move the specification slider
-        to see why the controls matter: without them, every cohort "predicts" VK use, simply because big cities send
+        predict VK use once the city's size and other characteristics are held fixed. Switch between
+        <em>without</em> and <em>with controls</em> to see why the controls matter: without them, every cohort "predicts" VK use, simply because big cities send
         more students. All numbers come from the paper's Table I.</p>
       <div class="effect-panel"><div class="slopes" id="first-stage-slopes"></div></div>
     </div>
@@ -162,8 +169,8 @@
       <p>Cities with many VK users differ from other cities in many ways, for example they are bigger and richer.
         A <strong class="c-ols">simple comparison (OLS)</strong> mixes these differences into the estimate. The
         <strong class="c-iv">natural experiment (IV)</strong> only uses the part of VK use that comes from the founder's
-        fellow students. Switch between the two, and add controls, to see how the predicted crowd changes.
-        The placebo tabs repeat the exercise for protests from 1987–1992, before VK existed.</p>
+        fellow students. Compare the two crowds, and switch the controls on and off, to see how the prediction changes.
+        All effects are shown for 10% more VK users.</p>
       <div class="effect-panel" id="crowd-panel"></div>
       <div class="bottom-line">
         <span class="bottom-line-label">Bottom line</span>
@@ -185,9 +192,9 @@
       <div class="bottom-line">
         <span class="bottom-line-label">Bottom line</span>
         <p>No. VK did not lower support for the government. The paper finds that VK penetration even increased
-          pro-government support. In the estimates shown here (all controls, including the 2003 election results), the vote share of
-          United Russia in 2011 is about <strong>1.9 percentage points</strong> higher per 10% more VK users, which is not statistically
-          significant. So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
+          pro-government support. In the estimates shown here (with controls), the vote share of United Russia in 2011 is
+          about <strong>2.6 percentage points</strong> higher per 10% more VK users, which is not statistically significant.
+          So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
       </div>
     </div>
   </section>
@@ -210,8 +217,8 @@
       <p class="subtitle">Is the effect of VK larger in bigger cities?</p>
       <p>The paper's model gives every city the same effect of VK. But protests in 2011 happened almost only in
         big cities, so it is natural to ask whether VK mattered more there. To find out, we let the effect of VK
-        users vary with city size. We use the same natural experiment and the same controls as above, including
-        the 2003 election results, and instrument the city-size interaction with the founder's-cohort instrument times
+        users vary with city size. We use the same natural experiment and the same controls as above (all
+        controls except the electoral ones), and instrument the city-size interaction with the founder's-cohort instrument times
         city size. The line shows the estimated effect of 10% more VK users at each city size, with its 95% confidence
         band; the two dots are separate estimates for the smaller and the bigger half of the cities.</p>
       <div class="effect-panel" id="extension-chart"></div>
@@ -226,8 +233,22 @@
     </div>
   </section>
 
+  <!-- ===================================================== APPENDIX: ALL CITIES -->
+  <section id="all-cities" class="alt">
+    <div class="wrap">
+      <details class="appendix" id="appendix-cities">
+        <summary><span class="appendix-title">For the curious: all 625 cities</span><span class="appendix-hint">Show table</span></summary>
+        <div class="appendix-body">
+          <p class="tip">Sort with the menu or by clicking a column heading. Drag a heading to move a column, drag its right edge
+            to make it wider or narrower, and add or remove columns under <strong>Columns</strong>.</p>
+          <div id="city-table" class="city-table"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <!-- ===================================================== APPENDIX: REGRESSION TABLES -->
-  <section id="results" class="alt">
+  <section id="results">
     <div class="wrap">
       <details class="appendix" id="appendix">
         <summary><span class="appendix-title">Appendix: regression tables</span><span class="appendix-hint">Show tables</span></summary>

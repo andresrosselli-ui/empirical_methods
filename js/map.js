@@ -459,8 +459,7 @@
     function buildModeControls() {
       modeControls.replaceChildren();
       if (mode === "instrument") {
-        Object.entries(COHORTS).forEach(([key, c]) => modeControls.appendChild(
-          button(c.label, key === cohort, () => { cohort = key; buildModeControls(); drawInstrument(); })));
+        // only Durov's cohort on the map; the placebo cohorts are shown in the first-stage chart
       } else {
         Object.entries(VARIABLES[mode]).forEach(([key, v]) => modeControls.appendChild(
           button(v.short || v.label, key === varKey, () => { varKey = key; buildModeControls(); drawVariable(); })));

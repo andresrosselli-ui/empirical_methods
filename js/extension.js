@@ -4,8 +4,9 @@
 (function () {
   const IV = "#d9622b", RED = "#b8322a", GREY = "#c3c6cc", z = 1.96;
   const OUT = {
-    dumprot: { tab: "Chance of a protest", unit: "percentage points", f: b => b * Math.log(1.1) * 100, fmt: v => d3.format("+.1f")(v) + " pp" },
-    logprot: { tab: "Number of protesters", unit: "% more protesters", f: b => (Math.pow(1.1, b) - 1) * 100, fmt: v => d3.format("+.0f")(v) + "%" },
+    // the paper's convention (js/formulas.js): 10% more VK users -> b x 10%
+    dumprot: { tab: "Chance of a protest", unit: "percentage points", f: b => VK.protestChange(b, 0.1), fmt: v => d3.format("+.1f")(v) + " pp" },
+    logprot: { tab: "Number of protesters", unit: "% more protesters", f: b => b * 0.1 * 100, fmt: v => d3.format("+.0f")(v) + "%" },
   };
   const root = document.getElementById("extension-chart");
   if (!root) return;
@@ -39,7 +40,7 @@
       };
       const pts = d3.range(0, 1.0001, 0.01).map(t => at(Math.exp(Math.log(x.domain()[0]) + t * (Math.log(x.domain()[1]) - Math.log(x.domain()[0])))));
       const spec = E.outcomes.find(d => d.key === key).specs;
-      const ref = o.f(spec[spec.length - 1].iv.b);         // one effect for all cities (Table II col. 4)
+      const ref = o.f(spec.find(s => s.controls === "+ University, internet, ethnicity").iv.b);   // one effect for all (Table II col. 1)
       const small = { b: S.b[0], se: Math.sqrt(S.V[0][0]) }, big = { b: S.b[0] + S.b[1], se: Math.sqrt(S.V[0][0] + S.V[1][1] + 2 * S.V[0][1]) };
       const pops = H.cities.map(c => c.p).sort(d3.ascending);
       const groups = [

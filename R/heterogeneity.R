@@ -1,6 +1,6 @@
 # Extension: does the effect of VK on protests differ by city size?
 #
-# IV regressions as in Table II, column (4) (all controls + 2003 election results, standard errors
+# IV regressions as in Table II, column (1) (all controls except the electoral ones; standard errors
 # clustered by region), with log VK users interacted with city size. The interaction is instrumented
 # with the instrument (log SPbSU students, Durov's cohort) times city size.
 #   A) continuous: city size = log population, centred at its mean
@@ -23,8 +23,7 @@ data$age_control   <- mk(c("lA20_24_y2010", "lA25_29_y2010", "lA30_34_y2010", "l
 data$educ_control  <- mk(c("he2010_A20_24", "he2010_A25_29", "he2010_A30_34", "he2010_A35_39",
                            "he2010_A40_44", "he2010_A45_49", "he2010_A50_more"))
 data$other_control <- mk(c("University_exists", "ip_2011", "logok2014", "ef2010"))
-data$elect_03      <- mk(c("yabloko_03", "communists_03", "statusquo_03", "ldpr_03", "turnout_03"))
-controls <- "logspbsu1 + logspbsu3 + ac + disttopiter + disttomoscow + city2 + logwage11 + other_control + pop_control + age_control + educ_control + educ2002 + elect_03"
+controls <- "logspbsu1 + logspbsu3 + ac + disttopiter + disttomoscow + city2 + logwage11 + other_control + pop_control + age_control + educ_control + educ2002"
 vc <- function(m, type) vcovCL(m, cluster = data$okato_reg, type = type)
 
 data$lpop_c <- data$logpop - mean(data$logpop)
@@ -42,7 +41,7 @@ fit <- function(y, inter, zint, mod) {
 }
 
 out <- list(
-  spec = "Table II, column (4): all controls + 2003 election results; SE clustered by region",
+  spec = "Table II, column (1): all controls except the electoral ones; SE clustered by region",
   mean_logpop = mean(data$logpop), median_pop = median(data$pop) * 1000,
   pop_range = range(data$pop) * 1000,
   cities = lapply(seq_len(nrow(data)), function(i) list(p = data$pop[i] * 1000, d = data$dumprot[i])),

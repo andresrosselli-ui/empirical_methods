@@ -538,3 +538,24 @@ table.ct tbody tr:hover td { background: #e6e6e6; }
 .ext-table { overflow-x: auto; margin-top: 0.75rem; }
 .ext-table table.reg { min-width: 0; width: 100%; }
 table.reg th, .ext-table th { font-variant-numeric: lining-nums; }
+
+/* ---------- team note (to-do for the team, in red) ---------- */
+.team-note { margin: 0.5rem 0 1.5rem; padding: 0.9rem 1.2rem; border: 2px dashed #c8102e; border-radius: var(--radius); background: #fff5f5; color: #b0101f; }
+.team-note-title { margin: 0 0 0.4rem; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.team-note ol { margin: 0; padding-left: 1.3rem; }
+.team-note li { margin: 0.3rem 0; }
+.team-note strong { color: #8f0c19; }
+
+/* ---------- crowd: OLS and IV side by side ---------- */
+.control-row[hidden] { display: none; }
+.crowd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.crowd-head { display: flex; align-items: center; gap: 0.45rem; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.3rem; }
+.crowd-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.crowd-col { border-top: 4px solid transparent; padding-top: 0.4rem; }
+.crowd-col[data-est="ols"] { border-top-color: #2a5db0; }
+.crowd-col[data-est="iv"] { border-top-color: #d9622b; }
+.crowd-num { font-size: 0.95rem; margin-top: 0.2rem; }
+
+/* ---------- cities: one chart + motivation ---------- */
+.chart-single { max-width: 720px; margin: 1rem 0; }
+.motivation { max-width: 760px; font-size: 1.02rem; }
