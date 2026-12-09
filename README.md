@@ -20,6 +20,17 @@ without internet the browser uses similar system fonts) and the city photos from
 map boxes (without internet the boxes appear without a photo).
 (A local server also works: `python3 -m http.server 8000`, then open <http://localhost:8000>.)
 
+## Editing the text without code
+
+1. Open `standalone.html` (double-click) and click **Edit text** (bottom right).
+2. Click any heading or paragraph and type. Changed text is highlighted in yellow. Charts and the numbers
+   they calculate are not editable.
+3. Click **Save my changes**: a file `website-text-changes-<date>.json` downloads. Send it to the team.
+4. To apply it: `python3 tools/apply_text_changes.py website-text-changes-<date>.json`, then
+   `python3 tools/build_standalone.py`.
+
+Edits stay in your browser until they are saved and applied; closing the page without saving loses them.
+
 ## Structure
 
 ```

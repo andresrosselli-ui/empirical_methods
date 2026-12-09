@@ -596,3 +596,19 @@ li > .todo-tags { margin-bottom: 0.2rem; }
 body.hide-todos .todo-tags, body.hide-todos .team-note, body.hide-todos #todo-list,
 body.hide-todos .site-header nav a[href="#todo-list"] { display: none; }
 body.hide-todos .todo-number { text-decoration: none; }
+
+/* ---------- "Edit text" (js/editor.js) ---------- */
+.edit-bar { position: fixed; right: 9.8rem; bottom: 1rem; z-index: 1100; display: flex; align-items: center; gap: 0.5rem; flex-direction: row-reverse; }
+.edit-bar button {
+  border: 1px solid var(--accent); background: #fff; color: var(--accent); border-radius: 999px; padding: 0.4rem 0.9rem;
+  cursor: pointer; font-size: 0.85rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+.edit-bar .edit-save { background: var(--accent); color: #fff; }
+.edit-bar [hidden] { display: none; }
+.edit-hint { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.6rem; font-size: 0.8rem; color: var(--muted); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(42, 93, 176, 0.45); outline-offset: 3px; border-radius: 2px; cursor: text; }
+body.editing [contenteditable="true"]:hover { outline: 2px dashed var(--accent); }
+body.editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); background: rgba(42, 93, 176, 0.04); }
+body.editing .hero [contenteditable="true"] { outline-color: rgba(255, 255, 255, 0.6); }
+body.editing [contenteditable="true"].edited { background: #fff6c8; }
+body.editing .hero [contenteditable="true"].edited { background: rgba(255, 246, 200, 0.25); }

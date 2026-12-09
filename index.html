@@ -210,11 +210,11 @@
       <p>More results and the data behind them. Click a card to open it.</p>
       <div class="curious-grid">
         <article class="curious-card" id="ballots">
-          <button type="button" class="curious-head" aria-expanded="false" aria-controls="ballots-body">
+          <div class="curious-head" role="button" tabindex="0" aria-expanded="false" aria-controls="ballots-body">
             <span class="curious-title">Did VK turn voters against the government?</span>
             <span class="curious-desc">The same OLS vs IV comparison for five elections, 2007–2016, shown as ballot boxes.</span>
             <span class="curious-toggle">Click to expand</span>
-          </button>
+          </div>
           <div class="curious-body" id="ballots-body">
 
       <p>The same comparison for elections: the vote share of the pro-government party or candidate
@@ -231,11 +231,11 @@
           </div>
         </article>
         <article class="curious-card" id="extension">
-          <button type="button" class="curious-head" aria-expanded="false" aria-controls="extension-body">
+          <div class="curious-head" role="button" tabindex="0" aria-expanded="false" aria-controls="extension-body">
             <span class="curious-title">Putting it to the test</span>
             <span class="curious-desc">Our own extension: is the effect of VK larger in bigger cities?</span>
             <span class="curious-toggle">Click to expand</span>
-          </button>
+          </div>
           <div class="curious-body" id="extension-body">
 
       <p class="subtitle">Is the effect of VK larger in bigger cities?</p>
@@ -258,11 +258,11 @@
           </div>
         </article>
         <article class="curious-card" id="all-cities">
-          <button type="button" class="curious-head" aria-expanded="false" aria-controls="all-cities-body">
+          <div class="curious-head" role="button" tabindex="0" aria-expanded="false" aria-controls="all-cities-body">
             <span class="curious-title">All 625 cities</span>
             <span class="curious-desc">Sort, search and compare every city in the data.</span>
             <span class="curious-toggle">Click to expand</span>
-          </button>
+          </div>
           <div class="curious-body" id="all-cities-body">
           <p class="tip">Sort with the menu or by clicking a column heading. Drag a heading to move a column, drag its right edge
             to make it wider or narrower, and add or remove columns under <strong>Columns</strong>.</p>
@@ -271,11 +271,11 @@
           </div>
         </article>
         <article class="curious-card" id="results">
-          <button type="button" class="curious-head" aria-expanded="false" aria-controls="results-body">
+          <div class="curious-head" role="button" tabindex="0" aria-expanded="false" aria-controls="results-body">
             <span class="curious-title">Regression tables</span>
             <span class="curious-desc">The paper's regression tables: the first stage, protests and elections.</span>
             <span class="curious-toggle">Click to expand</span>
-          </button>
+          </div>
           <div class="curious-body" id="results-body">
       <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
         experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
@@ -320,5 +320,6 @@
 <script src="js/quiz.js"></script>
 <script src="js/curious.js"></script>
 <script src="js/todo.js"></script>   <!-- team to-dos: remove before publishing -->
+<script src="js/editor.js"></script> <!-- "Edit text" button: remove before publishing if not wanted -->
 </body>
 </html>
