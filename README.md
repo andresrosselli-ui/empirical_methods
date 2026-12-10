@@ -33,10 +33,15 @@ Edits stay in your browser until they are saved and applied; closing the page wi
 
 ## Team to-dos
 
-The red to-do tags, the to-do list and the "Hide to-dos" switch are switched off. To show them again,
-add `<script src="js/todo.js"></script>` back near the end of `index.html` (see the comment there) and
-rebuild `standalone.html`. The team notes are kept as `<!-- TEAM NOTE (hidden): ... -->` comments in
-`index.html`.
+Red "To do (team)" boxes mark the parts of the page that are still missing (team name, photo credit,
+Method texts, robustness checks, "What could go wrong", "Our verdict", footer link). A list of all
+of them is at the end of the page ("To-dos" in the menu), built by `js/teamnotes.js`.
+
+The boxes can be changed with "Edit text" like any other text. Once a part is written, delete its
+`<div class="team-note" ...>` from `index.html`. Before publishing, also delete the `#todo-list`
+section, its menu link and the `js/teamnotes.js` line.
+
+The older automatic "check text" tags (`js/todo.js`) are switched off.
 
 ## Structure
 

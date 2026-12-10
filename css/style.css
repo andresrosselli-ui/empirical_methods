@@ -637,3 +637,8 @@ sup.fn a { color: var(--accent); text-decoration: none; font-weight: 600; paddin
 .study-q.js.answered .study-q-hint { display: none; }
 .study-q.js.answered .study-q-again { display: inline-block; }
 body.editing .study-q.js .study-q-answer { display: block; }          /* edit mode: show everything */
+.team-note.small { display: inline-block; margin: 0.3rem 0; padding: 0.25rem 0.7rem; border-width: 1.5px; }
+.team-note.small .team-note-title { margin: 0; font-size: 0.8rem; }
+.hero .team-note.small { position: relative; z-index: 2; }
+.site-footer .team-note.small { display: block; width: fit-content; }
+.team-note:target { box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.25); }
