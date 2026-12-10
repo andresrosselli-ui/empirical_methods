@@ -612,3 +612,13 @@ body.editing [contenteditable="true"]:focus { outline: 2px solid var(--accent); 
 body.editing .hero [contenteditable="true"] { outline-color: rgba(255, 255, 255, 0.6); }
 body.editing [contenteditable="true"].edited { background: #fff6c8; }
 body.editing .hero [contenteditable="true"].edited { background: rgba(255, 246, 200, 0.25); }
+
+/* ---------- study questions (plain text) and footnotes ---------- */
+.study-q { margin: 1.25rem 0; padding: 0.9rem 1.2rem; background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--gold); border-radius: var(--radius); }
+.study-q-label { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.study-q-text { margin: 0.3rem 0 0.4rem; font-weight: 600; }
+.study-q-options { margin: 0 0 0.5rem; padding-left: 1.6rem; }
+.study-q-options li { margin: 0.2rem 0; }
+.study-q-answer { margin: 0; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+sup.fn a { color: var(--accent); text-decoration: none; font-weight: 600; padding: 0 0.1em; }
+.footnote { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem !important; }

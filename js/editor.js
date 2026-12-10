@@ -36,17 +36,22 @@
         if (el.closest(SKIP) || !el.textContent.trim() || el.closest(".todo-tags")) return;
         if (el.parentElement.closest(TEXT)) return;         // only the outermost text element
         const html = cleanHtml(el);
-        el.innerHTML = html;                                // drop to-do tags while editing
-        items.push({ el, oldHtml: html, where: where(el) });
+        items.push({ el, oldHtml: html, fullHtml: el.innerHTML, where: where(el) });   // fullHtml keeps the to-do tags
       });
     }
-    items.forEach(it => { it.el.contentEditable = "true"; it.el.spellcheck = true; });
+    items.forEach(it => {
+      if (cleanHtml(it.el) === it.oldHtml) it.el.innerHTML = it.oldHtml;              // hide to-do tags while editing
+      it.el.contentEditable = "true"; it.el.spellcheck = true;
+    });
     update();
   }
   function stop() {
     editing = false;
     document.body.classList.remove("editing");
-    items.forEach(it => { it.el.contentEditable = "false"; });
+    items.forEach(it => {
+      it.el.contentEditable = "false";
+      if (cleanHtml(it.el) === it.oldHtml) it.el.innerHTML = it.fullHtml;             // unchanged: bring the to-do tags back
+    });
     update();
   }
   const changes = () => items.map(it => ({ ...it, newHtml: cleanHtml(it.el) })).filter(it => it.newHtml !== it.oldHtml);

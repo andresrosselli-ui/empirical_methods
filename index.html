@@ -39,10 +39,8 @@
   <section class="hero">
     <div class="wrap">
       <p class="kicker">Empirical Methods</p>
-      <h1>Does social media bring people onto the streets?</h1>
-      <p class="lede">In December 2011, tens of thousands of Russians protested against electoral fraud. Did the
-        country's biggest social network, VK, help them get there? Explore the answer from
-        Enikolopov, Makarin &amp; Petrova (2020, <em>Econometrica</em>).</p>
+      <h1>Did social media increase protests in Russia?</h1>
+      <p class="lede">In December 2011, tens of thousands of Russians protested against electoral fraud. Did VK, Russia's largest social network, play a role in these protests? Explore the findings of Enikolopov, Makarin and Petrova (2020) to see whether social media helped bring people onto the streets.</p>
       <p class="authors">[Team name] · Empirical Methods, University of Zurich, HS 2026</p>
     </div>
     <p class="photo-credit">Photo: Rally on Sakharov Avenue, Moscow, 24 December 2011. [Author], Wikimedia Commons, [licence].</p>
@@ -54,11 +52,11 @@
       <div class="summary-box">
         <div class="summary-item">
           <span class="summary-label">The question</span>
-          <p>Does social media make it easier for people to organise protests, or do protest-minded people simply use more social media?</p>
+          <p>Did VK (VKontakte, Russia's largest social network) help people organise protests?</p>
         </div>
         <div class="summary-item">
           <span class="summary-label">Identification strategy</span>
-          <p>VK was launched in 2006 by Pavel Durov, then a student at St Petersburg State University, and spread first among his fellow students. Their home cities therefore received VK earlier, for reasons unrelated to local politics. The authors use the number of students from each city in Durov's cohort, controlling for the cohorts just before and after, as an instrument for VK penetration.</p>
+          <p>VK was founded in 2006 by Pavel Durov, a student at St Petersburg State University. It first spread among his fellow students and then to their home cities. The researchers use the number of students from each city in Durov's university cohort as an instrument for VK use, while controlling for students from the years before and after.</p>
         </div>
         <div class="summary-item">
           <span class="summary-label">The finding</span>
@@ -105,12 +103,10 @@
   <!-- ===================================================== MAP -->
   <section id="map">
     <div class="wrap">
-      <h2>625 cities, one protest wave</h2>
-      <p>The 625 cities in the paper's sample. Look at the protests, at how different the cities are,
-        and at the instrument: where the VK founder's fellow students came from. Hover over a city for details;
-        click or tap it to pin its info box (up to three at once, click empty map space to clear them).
-        Moscow and St Petersburg are marked with gold rings for orientation; the paper leaves them out as outliers.</p>
-      <p class="tip">Tip: click a city to see its details (you can pin up to three). Press <strong>⛶ Full screen</strong> (top right of the map) to explore it on your whole screen; <kbd>Esc</kbd> closes it.</p>
+      <h2>Protests and VK use across 625 Russian cities</h2>
+      <p>The map shows the 625 Russian cities included in the study. Explore which cities experienced protests in December 2011, how many people participated, and how VK use differed across cities. You can also examine city characteristics and where the students from Durov's university cohort came from.</p>
+      <p>Hover over a city to see more information, or click to compare up to three cities. Moscow and St Petersburg are marked with gold circles but excluded from the study because they are outliers.</p>
+      <p class="tip">Tip: click a city to see its details. Press <strong>⛶ Full screen</strong> (top right of the map) to explore it on your whole screen; <kbd>Esc</kbd> closes it.</p>
       <div class="map-stage" id="map-stage">
         <div id="russia-map"></div>
         <div class="map-overlay top-left">
@@ -136,51 +132,58 @@
   <section id="cities" class="alt">
     <div class="wrap">
       <h2>Bigger cities, more VK users, more protests</h2>
-      <p>Protests were concentrated in big cities, and big cities also had the most VK users.</p>
+      <p>Larger cities were more likely to experience protests and also tended to have more VK users.</p>
       <figure class="chart-card chart-single">
         <figcaption class="chart-title">Share of cities with a protest, by city size</figcaption>
         <div id="size-protest-chart"></div>
       </figure>
-      <p class="motivation">Big cities have more of everything: more people, more VK users, more universities, more
-        protests. That is exactly why comparing cities cannot tell us whether VK <em>caused</em> the protests: we need
-        variation in VK use that does not come from city size or anything related to it, i.e. <strong>exogenous
-        variation</strong>. That is the motivation for the instrument below.</p>
+      <p class="motivation">Bigger cities tend to have more people, more VK users, more universities and more protests. That is exactly why comparing cities cannot tell us whether VK <em>caused</em> the protests: we need variation in VK use that does not come from city size or anything related to it, i.e. <strong>exogenous variation</strong>. This is why the researchers use an instrument.</p>
     </div>
   </section>
 
   <!-- ===================================================== FIRST STAGE -->
   <section id="first-stage">
     <div class="wrap">
-      <h2>Is the instrument any good?</h2>
-      <p class="subtitle">The first stage: do the founder's fellow students predict VK use?</p>
-      <p>A good instrument must clearly move VK use. Cities that sent more students to St Petersburg State
-        University in <strong class="c-iv">Durov's cohort</strong> should have more VK users. The neighbouring cohorts,
-        one year younger and one year older, are a placebo: their students did not know Durov, so they should not
-        predict VK use once the city's size and other characteristics are held fixed. Switch between
-        <em>without</em> and <em>with controls</em> to see why the controls matter: without them, every cohort "predicts" VK use, simply because big cities send
-        more students. All numbers come from the paper's Table I.</p>
+      <h2>Does Durov's university cohort predict VK use?</h2>
+      <p class="subtitle">The first stage: testing whether the instrument is relevant.</p>
+      <p>A relevant instrument must clearly predict VK use. Cities that sent more students to St Petersburg State University in <strong class="c-iv">Durov's cohort</strong> should have more VK users. The neighbouring cohorts, one year younger and one year older, serve as a comparison: their students had no direct connection to Durov, so they should not predict VK use once city characteristics are controlled for. The graph shows how the predicted number of VK users changes if a city had 50% more students from each cohort. Switch between without and with controls to see how the results change. All numbers come from the paper's Table I.</p>
       <div class="effect-panel"><div class="slopes" id="first-stage-slopes"></div></div>
+      <div class="study-q">
+        <p class="study-q-label">Question: Instrument relevance</p>
+        <p class="study-q-text">Why do all three university cohorts appear to predict VK use when no controls are included?</p>
+        <ol class="study-q-options" type="A">
+          <li>Larger cities tend to send more students to university and also have more VK users, regardless of the cohort.</li>
+          <li>Students from all three cohorts helped spread VK, but only Durov's cohort remains important after controlling for city size.</li>
+          <li>Larger cities have more VK users because Durov's cohort was larger than the neighbouring cohorts.</li>
+        </ol>
+        <p class="study-q-answer"><strong>Answer: A.</strong> Without controls, larger cities tend to send more students to university and have more VK users. This makes all three cohorts appear to predict VK use. Once city characteristics are controlled for, only Durov's cohort clearly predicts VK use.</p>
+      </div>
     </div>
   </section>
 
   <!-- ===================================================== PROTESTS: OLS vs IV -->
   <section id="crowd" class="alt">
     <div class="wrap">
-      <h2>Does VK bring people onto the streets?</h2>
+      <h2>Does VK increase protest participation?</h2>
       <p class="subtitle">A simple comparison vs. a natural experiment</p>
-      <p>Cities with many VK users differ from other cities in many ways, for example they are bigger and richer.
-        A <strong class="c-ols">simple comparison (OLS)</strong> mixes these differences into the estimate. The
-        <strong class="c-iv">natural experiment (IV)</strong> only uses the part of VK use that comes from the founder's
-        fellow students. Compare the two crowds, and switch the controls on and off, to see how the prediction changes.
-        All effects are shown for 10% more VK users.</p>
+      <p>Cities with many VK users differ from other cities in many ways. For example, they tend to be bigger and richer. A <strong class="c-ols">simple comparison (OLS)</strong> cannot fully separate these differences from the effect of VK. The <strong class="c-iv">natural experiment (IV)</strong> instead uses the variation in VK use linked to Durov's fellow students. Compare the two methods and switch between with and without controls to see how the results change. All effects are shown for 10% more VK users.</p>
       <div class="effect-panel" id="crowd-panel"></div>
       <div class="bottom-line">
         <span class="bottom-line-label">Bottom line</span>
-        <p>According to the paper, a 10% increase in VK penetration increased the probability of a protest by
-          <strong>4.6 percentage points</strong> and the number of protesters by <strong>19%</strong>. The simple comparison
-          finds a much smaller effect. For protests that happened before VK existed, the effect is close to zero, as it should be.</p>
+        <p>According to the paper, a 10% increase in VK penetration increased the probability of a protest by <strong>4.6 percentage points</strong> and the number of protesters by <strong>19%</strong>. The OLS estimates are much smaller than the IV estimates. A placebo test using protests from before VK existed finds an effect close to zero, which supports the credibility of the findings.<sup class="fn"><a href="#fn-placebo" aria-label="Footnote 1">1</a></sup></p>
+        <p class="footnote" id="fn-placebo"><sup>1</sup> The placebo test (protests in 1987–92, before VK existed) is shown
+          in the robustness checks, see <a href="#evaluation">“Can we trust the result?”</a>.</p>
       </div>
-      <!-- Quiz questions for the protest charts go here: <div class="qz" id="protest-quiz"></div> (engine: js/quiz.js) -->
+      <div class="study-q">
+        <p class="study-q-label">Question: OLS vs. IV</p>
+        <p class="study-q-text">Why might the IV estimate of VK's effect on protests be larger than the OLS estimate?</p>
+        <ol class="study-q-options" type="A">
+          <li>Because IV automatically produces larger estimates by correcting for measurement errors.</li>
+          <li>Because unobserved factors may bias the OLS estimate downward, while IV uses variation in VK use linked to Durov's cohort.</li>
+          <li>Because IV includes more cities in the analysis than OLS.</li>
+        </ol>
+        <p class="study-q-answer"><strong>Answer: B.</strong> OLS may be biased because unobserved city characteristics affect both VK use and protests. IV uses variation in VK use associated with Durov's cohort to address this problem. However, the difference between OLS and IV alone does not prove that OLS is biased downward.</p>
+      </div>
     </div>
   </section>
 
@@ -200,6 +203,16 @@
       <p>[Text.]</p>
       <h3>Our verdict</h3>
       <p>[Text.]</p>
+      <div class="study-q">
+        <p class="study-q-label">Question: Placebo test</p>
+        <p class="study-q-text">Suppose the researchers find that their instrument also predicts protests that took place before VK existed. What would this imply?</p>
+        <ol class="study-q-options" type="A">
+          <li>The instrument is stronger than expected because it predicts protest participation across different periods.</li>
+          <li>The exclusion restriction is automatically violated because an instrument must never be correlated with past outcomes.</li>
+          <li>The instrument may be capturing pre-existing differences in political activism across cities, raising doubts about the causal interpretation.</li>
+        </ol>
+        <p class="study-q-answer"><strong>Answer: C.</strong> If the instrument predicts protests before VK existed, this suggests that cities connected to Durov's cohort may already have differed in their tendency to protest. Such differences could also explain protests in 2011, independently of VK. This would raise concerns about the exclusion restriction, although it would not automatically prove a violation.</p>
+      </div>
     </div>
   </section>
 
