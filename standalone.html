@@ -670,7 +670,6 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
       <a href="#crowd">Protests</a>
       <a href="#evaluation">Trust</a>
       <a href="#curious">For the curious</a>
-      <a href="#todo-list">To-dos</a>
     </nav>
   </div>
 </header>
@@ -711,24 +710,9 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
   <section id="data" class="alt">
     <div class="wrap">
       <h2>How do you prove that social media causes protests?</h2>
-      <div class="team-note" role="note">
-        <p class="team-note-title">To do (team): tell this as a step-by-step story</p>
-        <ol>
-          <li><strong>OLS.</strong> Compare cities with more and fewer VK users: do cities with more VK users protest more?</li>
-          <li><strong>Omitted variables: why OLS alone is not enough.</strong> Bigger, richer, more educated cities have both
-            more VK users and more protests, so OLS mixes these effects up. Even after adding controls, other omitted
-            variables may remain (things we cannot measure, such as how politically engaged a city's people are), so
-            controls alone cannot settle it. Idea: a small arrow diagram (city size → VK users, city size → protests,
-            VK users → protests?).</li>
-          <li><strong>IV.</strong> Use only the part of VK use that comes from something unrelated to protests.</li>
-          <li><strong>Why Durov's cohort is a good instrument.</strong> His fellow students' home towns got VK early by
-            chance. The cohorts just before and after are the control: the same kind of towns, but no link to Durov.</li>
-        </ol>
-      </div>
+      <!-- TEAM NOTE (hidden): To do (team): tell this as a step-by-step story OLS. Compare cities with more and fewer VK users: do cities with more VK users protest more? Omitted variables: why OLS alone is not enough. Bigger, richer, more educated cities have both more VK users and more protests, so OLS mixes these effects up. Even after adding controls, other omitted variables may remain (things we cannot measure, such as how politically engaged a city's people are), so controls alone cannot settle it. Idea: a small arrow diagram (city size → VK users, city size → protests, VK users → protests?). IV. Use only the part of VK use that comes from something unrelated to protests. Why Durov's cohort is a good instrument. His fellow students' home towns got VK early by chance. The cohorts just before and after are the control: the same kind of towns, but no link to Durov. -->
       <h3>The data</h3>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): present the data here</p>
-        <p>Unit of observation (cities), the 625 cities in the sample, the sources for protests, VK users and the controls,
-          and the main variables.</p></div>
+      <!-- TEAM NOTE (hidden): To do (team): present the data here Unit of observation (cities), the 625 cities in the sample, the sources for protests, VK users and the controls, and the main variables. -->
       <p>[Unit of observation, sample of 625 cities, sources for protests, VK users, controls.]</p>
       <h3>The natural experiment: Durov's classmates</h3>
       <div class="equation">
@@ -832,14 +816,7 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
   <section id="evaluation">
     <div class="wrap">
       <h2>Can we trust the result?</h2>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): include robustness checks, explained in plain language</p>
-        <ol>
-          <li><strong>Placebo test:</strong> VK use in 2011 should not predict protests in 1987–92, before VK existed.</li>
-          <li><strong>Past election results as controls:</strong> the effect barely changes when we control for how a city voted in 1995, 1999 or 2003.</li>
-          <li><strong>Instrument strength:</strong> how strongly Durov's cohort predicts VK use (first-stage F-statistic).</li>
-          <li><strong>Weak-instrument-robust confidence intervals:</strong> they stay valid even if the instrument were weak.</li>
-        </ol>
-        <p>The data for 1–2 is already in the site (placebo tabs and election-control steps, kept in the code).</p></div>
+      <!-- TEAM NOTE (hidden): To do (team): include robustness checks, explained in plain language Placebo test: VK use in 2011 should not predict protests in 1987–92, before VK existed. Past election results as controls: the effect barely changes when we control for how a city voted in 1995, 1999 or 2003. Instrument strength: how strongly Durov's cohort predicts VK use (first-stage F-statistic). Weak-instrument-robust confidence intervals: they stay valid even if the instrument were weak. The data for 1–2 is already in the site (placebo tabs and election-control steps, kept in the code). -->
       <h3>What could go wrong</h3>
       <p>[Text.]</p>
       <h3>Our verdict</h3>
@@ -939,15 +916,6 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
           </div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================================================== TO-DO LIST (generated by js/todo.js) -->
-  <section id="todo-list">
-    <div class="wrap">
-      <h2>To-do list</h2>
-      <p class="todo-intro">All to-dos on this page (generated automatically; click one to jump to it).</p>
-      <ol id="todo-items"></ol>
     </div>
   </section>
 
@@ -6333,7 +6301,8 @@ window.VK = {
 })();
 
 </script>
-<script>
+<!-- Team to-dos (red tags, to-do list, "Hide to-dos" switch): switched off. To show them again, add:
+     <script>
 // Team to-dos (remove this script, its <script> tag and the .team-note boxes before publishing).
 // - Under every written paragraph / list item: "To do: check text, rewrite if necessary".
 // - Numbers typed into the text get a red dotted underline and a "check numbers (n)" tag.
@@ -6416,7 +6385,7 @@ window.VK = {
   document.body.appendChild(sw);
 })();
 
-</script>   <!-- team to-dos: remove before publishing -->
+</script> -->
 <script>
 // Study questions (.study-q): click an option to check it. Your choice turns green if right, red if
 // wrong; the right option is always shown in green. The answer and explanation appear after a choice.

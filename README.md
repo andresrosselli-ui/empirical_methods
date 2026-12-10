@@ -31,6 +31,13 @@ map boxes (without internet the boxes appear without a photo).
 
 Edits stay in your browser until they are saved and applied; closing the page without saving loses them.
 
+## Team to-dos
+
+The red to-do tags, the to-do list and the "Hide to-dos" switch are switched off. To show them again,
+add `<script src="js/todo.js"></script>` back near the end of `index.html` (see the comment there) and
+rebuild `standalone.html`. The team notes are kept as `<!-- TEAM NOTE (hidden): ... -->` comments in
+`index.html`.
+
 ## Structure
 
 ```
