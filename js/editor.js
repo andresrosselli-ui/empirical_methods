@@ -9,7 +9,7 @@
                ".bottom-line-label, .curious-title, .curious-desc, .site-footer p";
   // Text written by the charts, the to-do notes and the to-do list are not editable.
   const SKIP = ".team-note, .effect-panel, .city-table, #table-container, #table-tabs, #todo-list, .map-stage, " +
-               ".map-caption, .effect-summary, .ext-table, .chart-card svg";
+               ".map-caption, .effect-summary, .ext-table, .chart-card svg, .study-q-hint";
   let editing = false;
   const items = [];                       // { el, oldHtml, where }
 
