@@ -134,7 +134,9 @@ map_vars <- c("vk_share", "logvk", "dumprot", "n_ave", "logprot", "pop",
               "statusquo1_07", "statusquo1_08", "statusquo1_11", "statusquo1_12", "statusquo1_16")
 features <- lapply(seq_len(nrow(data)), function(i) {
   props <- c(list(city = as.character(data$city_name_eng[i])),
-             lapply(setNames(map_vars, map_vars), function(v) unname(round(as.numeric(data[[v]][i]), 4))))
+             lapply(setNames(map_vars, map_vars), function(v)
+               # logvk keeps full precision: the site turns it back into a number of users with exp()
+               unname(if (v == "logvk") signif(as.numeric(data[[v]][i]), 12) else round(as.numeric(data[[v]][i]), 4))))
   list(type = "Feature",
        geometry = list(type = "Point",
                        coordinates = c(round(data$lon_map[i], 3), round(data$lat_map[i], 3))),

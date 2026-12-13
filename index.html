@@ -146,7 +146,7 @@
     <div class="wrap">
       <h2>Does Durov's university cohort predict VK use?</h2>
       <p class="subtitle">The first stage: testing whether the instrument is relevant.</p>
-      <p>A relevant instrument must clearly predict VK use. Cities that sent more students to St Petersburg State University in <strong class="c-iv">Durov's cohort</strong> should have more VK users. The neighbouring cohorts, one year younger and one year older, serve as a comparison: their students had no direct connection to Durov, so they should not predict VK use once city characteristics are controlled for. The graph shows how the predicted number of VK users changes if a city had 50% more students from each cohort. Switch between without and with controls to see how the results change. All numbers come from the paper's Table I.</p>
+      <p>A relevant instrument must clearly predict VK use. Cities that sent more students to St Petersburg State University in <strong class="c-iv">Durov's cohort</strong> should have more VK users. The neighbouring cohorts, students three to seven years younger and three to seven years older than Durov, serve as a comparison: their students had no direct connection to Durov, so they should not predict VK use once city characteristics are controlled for. The graph shows how the predicted number of VK users changes if a city had 50% more students from each cohort. Switch between without and with controls to see how the results change. All numbers come from the paper's Table I.</p>
       <div class="effect-panel"><div class="slopes" id="first-stage-slopes"></div></div>
       <div class="study-q" data-answer="A">
         <p class="study-q-label">Question: Instrument relevance</p>
@@ -239,7 +239,9 @@
         <span class="bottom-line-label">Bottom line</span>
         <p>No. VK did not lower support for the government. The paper finds that VK penetration even increased
           pro-government support. In the estimates shown here (with controls), the vote share of United Russia in 2011 is
-          about <strong>2.6 percentage points</strong> higher per 10% more VK users, which is not statistically significant.
+          about <strong>2.6 percentage points</strong> higher per 10% more VK users. The usual 95% confidence interval includes
+          zero, but the weak-instrument-robust interval, which the paper also reports, does not: a sign of a small increase,
+          measured imprecisely.
           So VK most likely mattered by making it easier to organise, not by spreading anti-government views.</p>
       </div>
     
@@ -288,11 +290,13 @@
         <article class="curious-card" id="results">
           <div class="curious-head" role="button" tabindex="0" aria-expanded="false" aria-controls="results-body">
             <span class="curious-title">Regression tables</span>
-            <span class="curious-desc">The paper's regression tables: the first stage, protests and elections.</span>
+            <span class="curious-desc">The regression tables, re-estimated in R with the authors' data: the first stage, protests and elections.</span>
             <span class="curious-toggle">Click to expand</span>
           </div>
           <div class="curious-body" id="results-body">
-      <p>The paper's regression tables. Columns marked <strong class="c-iv">IV</strong> use the natural
+      <p>The regression tables, re-estimated in R with the authors' data. The coefficients match the paper;
+        the weak-instrument-robust confidence intervals and some test statistics differ slightly because of software
+        differences. Columns marked <strong class="c-iv">IV</strong> use the natural
         experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
       <div class="table-tabs" id="table-tabs"></div>
       <div id="table-container" class="table-container"></div>
