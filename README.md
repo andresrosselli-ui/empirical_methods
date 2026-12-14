@@ -20,29 +20,6 @@ without internet the browser uses similar system fonts) and the city photos from
 map boxes (without internet the boxes appear without a photo).
 (A local server also works: `python3 -m http.server 8000`, then open <http://localhost:8000>.)
 
-## Editing the text without code
-
-1. Open `standalone.html` (double-click) and click **Edit text** (bottom right).
-2. Click any heading or paragraph and type. Changed text is highlighted in yellow. Charts and the numbers
-   they calculate are not editable.
-3. Click **Save my changes**: a file `website-text-changes-<date>.json` downloads. Send it to the team.
-4. To apply it: `python3 tools/apply_text_changes.py website-text-changes-<date>.json`, then
-   `python3 tools/build_standalone.py`.
-
-Edits stay in your browser until they are saved and applied; closing the page without saving loses them.
-
-## Team to-dos
-
-Red "To do (team)" boxes mark the parts of the page that are still missing (team name, photo credit,
-footer link). A list of all
-of them is at the end of the page ("To-dos" in the menu), built by `js/teamnotes.js`.
-
-The boxes can be changed with "Edit text" like any other text. Once a part is written, delete its
-`<div class="team-note" ...>` from `index.html`. Before publishing, also delete the `#todo-list`
-section, its menu link and the `js/teamnotes.js` line.
-
-The older automatic "check text" tags (`js/todo.js`) are switched off.
-
 ## Structure
 
 ```
