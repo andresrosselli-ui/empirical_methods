@@ -34,7 +34,7 @@ Edits stay in your browser until they are saved and applied; closing the page wi
 ## Team to-dos
 
 Red "To do (team)" boxes mark the parts of the page that are still missing (team name, photo credit,
-Method texts, robustness checks, "What could go wrong", "Our verdict", footer link). A list of all
+footer link). A list of all
 of them is at the end of the page ("To-dos" in the menu), built by `js/teamnotes.js`.
 
 The boxes can be changed with "Edit text" like any other text. Once a part is written, delete its

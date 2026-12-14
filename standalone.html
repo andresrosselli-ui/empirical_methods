@@ -659,6 +659,11 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
 .site-footer .team-note.small { display: block; width: fit-content; }
 .team-note:target { box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.25); }
 
+/* ---------- Method story and robustness checks ---------- */
+.story-steps, .robustness-list { padding-left: 1.4rem; }
+.story-steps li, .robustness-list li { margin: 0.6rem 0; }
+.story-steps li strong, .robustness-list li > strong:first-child { color: var(--text); }
+
 </style>
 </head>
 <body>
@@ -718,22 +723,36 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
   <section id="data" class="alt">
     <div class="wrap">
       <h2>How do you prove that social media causes protests?</h2>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): tell this as a step-by-step story</p>
-        <ol>
-          <li><strong>OLS.</strong> Compare cities with more and fewer VK users: do cities with more VK users protest more?</li>
-          <li><strong>Omitted variables: why OLS alone is not enough.</strong> Bigger, richer, more educated cities have both
-            more VK users and more protests, so OLS mixes these effects up. Even after adding controls, other omitted
-            variables may remain (things we cannot measure, such as how politically engaged a city's people are), so
-            controls alone cannot settle it. Idea: a small arrow diagram (city size → VK users, city size → protests,
-            VK users → protests?).</li>
-          <li><strong>IV.</strong> Use only the part of VK use that comes from something unrelated to protests.</li>
-          <li><strong>Why Durov's cohort is a good instrument.</strong> His fellow students' home towns got VK early by
-            chance. The cohorts just before and after are the control: the same kind of towns, but no link to Durov.</li>
-        </ol>
-      </div>
+      <ol class="story-steps">
+        <li><strong>The Starting Point – Does More Social Media Mean More Protests?</strong>
+          The analysis begins by comparing Russian cities with different levels of VKontakte (VK) usage. Using Ordinary
+          Least Squares (OLS), it examines whether cities with more VK users also experience more protests. A positive
+          relationship would suggest that social media and protest participation are connected. But does this mean that
+          social media actually causes protests?</li>
+        <li><strong>The Problem – Correlation is not Causation.</strong> Cities differ in many ways. Larger, wealthier, or
+          more educated cities may have both more VK users and greater protest participation. Political interest and civic
+          engagement could also influence both. Even after controlling for observable characteristics, unobserved
+          differences may remain. Therefore, OLS alone cannot establish whether VK actually causes protests.</li>
+        <li><strong>The Solution – Instrumental Variables (IV).</strong> To address this problem, the researchers use an
+          instrumental variable: something that predicts VK adoption but should not directly influence protest
+          participation. This allows them to isolate variation in VK usage that is less likely to be driven by other
+          factors affecting protests.</li>
+        <li><strong>The Natural Experiment – Pavel Durov's University Network.</strong> VK spread first through the network
+          of its founder's fellow students at Saint Petersburg State University. Cities that sent more students in Durov's
+          cohort therefore got VK earlier, for reasons that have nothing to do with local politics. The details are below.</li>
+      </ol>
       <h3>The data</h3>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): present the data here</p><p>Unit of observation (cities), the 625 cities in the sample, the sources for protests, VK users and the controls, and the main variables.</p></div>
-      <p>[Unit of observation, sample of 625 cities, sources for protests, VK users, controls.]</p>
+      <p>The analysis uses data from 625 Russian cities with populations above 20,000, excluding Moscow and Saint
+        Petersburg as outliers.</p>
+      <p><strong>Social Media Usage:</strong> VK penetration is measured by the number of active VK users in each city in
+        June 2011, before the parliamentary elections and the subsequent protests.</p>
+      <p><strong>Protest Participation:</strong> Two outcomes are examined: whether a city experienced at least one protest
+        during the first weekend of major protests in December 2011, and the total number of protesters in that city.</p>
+      <p><strong>Control Variables:</strong> To account for differences between cities, the analysis includes population
+        size, age distribution, education, average wages, internet penetration, ethnic composition, the presence of a
+        university and geographical location. Past election results are added as a robustness check.</p>
+      <p><strong>Unit of Observation:</strong> Each observation represents one Russian city. The analysis investigates
+        whether differences in VK adoption can explain differences in protest participation across cities.</p>
       <h3>The natural experiment: Durov's classmates</h3>
       <div class="equation">
         Protest<sub>c</sub> = β · VK penetration<sub>c</sub> + γ′X<sub>c</sub> + ε<sub>c</sub>
@@ -741,8 +760,22 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
       <div class="equation">
         VK penetration<sub>c</sub> = π · Instrument<sub>c</sub> + δ′X<sub>c</sub> + u<sub>c</sub>
       </div>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): explain the natural experiment</p><p>The instrument, the exclusion restriction and why it is plausible.</p></div>
-      <p>[Explain the instrument, the exclusion restriction and why it is plausible.]</p>
+      <p>When Pavel Durov launched VK in 2006, students from his cohort at Saint Petersburg State University helped
+        spread the platform through their social networks. As these students originated from different Russian cities,
+        their connections created variation in VK adoption across cities. The researchers therefore use the number of
+        students from Durov's five-year birth cohort originating from each city as an instrument for VK penetration.</p>
+      <p>For this instrument to identify a causal effect, two key assumptions must hold:</p>
+      <p><strong>Relevance:</strong> The instrument must predict VK penetration. Cities with more students from Durov's
+        cohort are expected to have more VK users because of their connections to the founder's university network.</p>
+      <p><strong>Exclusion restriction:</strong> The instrument must affect protest participation exclusively through VK
+        adoption, rather than through any other channel.</p>
+      <p><strong>Why is this plausible?</strong> By controlling for students from adjacent cohorts at the same university,
+        the researchers account for general differences between cities connected to Saint Petersburg State University.
+        The identifying variation therefore comes from the specific connection to Durov's cohort rather than university
+        connections in general.</p>
+      <p>However, the exclusion restriction cannot be directly verified. Students from Durov's cohort may also have
+        facilitated political information exchange and protest coordination through personal networks independently of
+        VK. This remains a potential limitation of the identification strategy.</p>
     </div>
   </section>
 
@@ -783,7 +816,7 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
         <figcaption class="chart-title">Share of cities with a protest, by city size</figcaption>
         <div id="size-protest-chart"></div>
       </figure>
-      <p class="motivation">Bigger cities tend to have more people, more VK users, more universities and more protests. That is exactly why comparing cities cannot tell us whether VK <em>caused</em> the protests: we need variation in VK use that does not come from city size or anything related to it, i.e. <strong>exogenous variation</strong>. This is why the researchers use an instrument.</p>
+      <p class="motivation">Bigger cities tend to have more people, more VK users, more universities and more protests. That is exactly why comparing cities cannot show whether VK <em>caused</em> the protests: the analysis needs variation in VK use that does not come from city size or anything related to it, i.e. <strong>exogenous variation</strong>. This is why the researchers use an instrument.</p>
     </div>
   </section>
 
@@ -818,7 +851,7 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
         <span class="bottom-line-label">Bottom line</span>
         <p>According to the paper, a 10% increase in VK penetration increased the probability of a protest by <strong>4.6 percentage points</strong> and the number of protesters by <strong>19%</strong>. The OLS estimates are much smaller than the IV estimates. A placebo test using protests from before VK existed finds an effect close to zero, which supports the credibility of the findings.<sup class="fn"><a href="#fn-placebo" aria-label="Footnote 1">1</a></sup></p>
         <p class="footnote" id="fn-placebo"><sup>1</sup> The placebo test (protests in 1987–92, before VK existed) is shown
-          in the robustness checks, see <a href="#evaluation">“Can we trust the result?”</a>.</p>
+          in the robustness checks, see <a href="#evaluation">“Can the result be trusted?”</a>.</p>
       </div>
       <div class="study-q" data-answer="B">
         <p class="study-q-label">Question: OLS vs. IV</p>
@@ -836,21 +869,55 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
   <!-- ===================================================== EVALUATION -->
   <section id="evaluation">
     <div class="wrap">
-      <h2>Can we trust the result?</h2>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): include robustness checks, explained in plain language</p>
-        <ol>
-          <li><strong>Placebo test:</strong> VK use in 2011 should not predict protests in 1987–92, before VK existed.</li>
-          <li><strong>Past election results as controls:</strong> the effect barely changes when we control for how a city voted in 1995, 1999 or 2003.</li>
-          <li><strong>Instrument strength:</strong> how strongly Durov's cohort predicts VK use (first-stage F-statistic).</li>
-          <li><strong>Weak-instrument-robust confidence intervals:</strong> they stay valid even if the instrument were weak.</li>
-        </ol>
-        <p>The data for 1–2 is already in the site (placebo tabs and election-control steps, kept in the code).</p></div>
+      <h2>Can the result be trusted?</h2>
+      <ul class="robustness-list">
+        <li><strong>Placebo test:</strong> If VK truly increased protest participation in 2011, its adoption should not
+          explain protests that occurred between 1987 and 1992, long before VK existed. This test helps assess whether the
+          instrument simply captures pre-existing differences in political activism across cities. <strong>The test is
+          passed:</strong> the paper finds no significant effect of VK penetration in 2011 on protests in 1987–92, or on
+          the other protests that took place before VK existed.</li>
+        <li><strong>Historical election results:</strong> Cities may differ in their political preferences and willingness
+          to participate in protests. To account for this, the researchers include electoral outcomes from 1995, 1999 and
+          2003 as additional controls. The estimated effect remains similar across these specifications, suggesting that
+          historical voting patterns are not driving the results.</li>
+        <li><strong>Instrument strength:</strong> A reliable instrumental variable should strongly predict VK adoption. The
+          first-stage Kleibergen–Paap F-statistic is 6.55, which is below the commonly used rule of thumb of 10. The paper
+          also reports the effective F-statistic of Montiel Olea and Pflueger (2013), which is designed for clustered
+          standard errors: it is about 11–12, just above 10 but below the stricter threshold of 23. Instrument strength
+          therefore remains a concern, which motivates the next check.</li>
+        <li><strong>Weak-instrument-robust confidence intervals:</strong> To address these concerns, the paper reports
+          confidence intervals that remain statistically valid even when the instrument is weak, provided the other
+          identifying assumptions hold. These intervals exclude zero for both protest outcomes, supporting the finding of
+          a positive effect of VK on protest participation.</li>
+      </ul>
       <h3>What could go wrong</h3>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): write "What could go wrong"</p><p>Threats to the exclusion restriction and other limitations, in plain language.</p></div>
-      <p>[Text.]</p>
-      <h3>Our verdict</h3>
-      <div class="team-note" role="note"><p class="team-note-title">To do (team): write "Our verdict"</p><p>Our overall judgement: how convincing is the causal claim?</p></div>
-      <p>[Text.]</p>
+      <p>Despite the robustness checks, several limitations remain.</p>
+      <p><strong>Violation of the exclusion restriction.</strong> Students from Durov's university cohort may have
+        facilitated political information exchange and protest coordination through personal networks, independently of
+        VK. If these networks directly increased protest participation, the IV estimates could overstate the causal
+        effect of social media.</p>
+      <p><strong>Omitted variable bias.</strong> Although the researchers control for many city characteristics,
+        unobserved factors such as political motivation or civic engagement may still influence both VK adoption and
+        protest participation.</p>
+      <p><strong>Weak instruments.</strong> The relatively low first-stage F-statistic raises concerns about how reliably
+        the instrument identifies the causal effect of VK. Although weak-instrument-robust confidence intervals support
+        the positive effect, considerable uncertainty remains about its magnitude.</p>
+      <p><strong>Generalizability.</strong> The study focuses on a specific social media platform, country and political
+        event. Its findings may not necessarily apply to other platforms, countries or periods.</p>
+      <p>Overall, the results provide evidence that social media increased protest participation in Russia in 2011.
+        However, the causal interpretation ultimately depends on the validity of the identifying assumptions.</p>
+      <h3>Verdict</h3>
+      <p>Overall, the authors' causal claim is reasonably convincing. The instrumental variable approach provides a more
+        credible identification strategy than a simple comparison of cities with different levels of VK adoption. The
+        results support the main finding that VK penetration positively affected protest participation in Russia in 2011.
+        The stability of the estimates across different specifications and the weak-instrument-robust confidence
+        intervals further strengthen this conclusion.</p>
+      <p>Nevertheless, concerns about instrument strength and potential violations of the exclusion restriction remain.
+        In particular, it cannot be completely ruled out that Durov's university network influenced protest participation
+        independently of VK.</p>
+      <p>The study therefore provides convincing, but not definitive, evidence of a positive causal effect of social
+        media on protest participation. The direction of the effect is fairly clear, while its exact magnitude remains
+        uncertain.</p>
       <div class="study-q" data-answer="C">
         <p class="study-q-label">Question: Placebo test</p>
         <p class="study-q-text">Suppose the researchers find that their instrument also predicts protests that took place before VK existed. What would this imply?</p>
@@ -896,16 +963,16 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
         <article class="curious-card" id="extension">
           <div class="curious-head" role="button" tabindex="0" aria-expanded="false" aria-controls="extension-body">
             <span class="curious-title">Putting it to the test</span>
-            <span class="curious-desc">Our own extension: is the effect of VK larger in bigger cities?</span>
+            <span class="curious-desc">An extension beyond the paper: is the effect of VK larger in bigger cities?</span>
             <span class="curious-toggle">Click to expand</span>
           </div>
           <div class="curious-body" id="extension-body">
 
       <p class="subtitle">Is the effect of VK larger in bigger cities?</p>
       <p>The paper's model gives every city the same effect of VK. But protests in 2011 happened almost only in
-        big cities, so it is natural to ask whether VK mattered more there. To find out, we let the effect of VK
-        users vary with city size. We use the same natural experiment and the same controls as above (all
-        controls except the electoral ones), and instrument the city-size interaction with the founder's-cohort instrument times
+        big cities, so it is natural to ask whether VK mattered more there. To find out, the effect of VK
+        users is allowed to vary with city size, using the same natural experiment and the same controls as above (all
+        controls except the electoral ones), and instrumenting the city-size interaction with the founder's-cohort instrument times
         city size. The line shows the estimated effect of 10% more VK users at each city size, with its 95% confidence
         band; the two dots are separate estimates for the smaller and the bigger half of the cities.</p>
       <div class="effect-panel" id="extension-chart"></div>
@@ -915,7 +982,7 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
           53,000 people), and the difference between the two groups is statistically significant. Three caveats:
           almost no small city protested at all, so part of the gap may be a floor effect; city size also stands for
           income, education and universities, so the interaction may pick up any of these rather than size itself;
-          and this is our own extension with one specification, not a result of the paper.</p>
+          and this extension uses a single specification and is not a result of the paper.</p>
       </div>
     
           </div>
@@ -941,8 +1008,8 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
           </div>
           <div class="curious-body" id="results-body">
       <p>The regression tables, re-estimated in R with the authors' data. The coefficients match the paper;
-        the weak-instrument-robust confidence intervals and some test statistics differ slightly because of software
-        differences. Columns marked <strong class="c-iv">IV</strong> use the natural
+        standard errors, weak-instrument-robust confidence intervals and some test statistics differ slightly because of
+        software differences. Columns marked <strong class="c-iv">IV</strong> use the natural
         experiment; columns marked <strong class="c-ols">OLS</strong> are the simple comparison.</p>
       <div class="table-tabs" id="table-tabs"></div>
       <div id="table-container" class="table-container"></div>

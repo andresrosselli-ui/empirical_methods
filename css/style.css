@@ -642,3 +642,8 @@ body.editing .study-q.js .study-q-answer { display: block; }          /* edit mo
 .hero .team-note.small { position: relative; z-index: 2; }
 .site-footer .team-note.small { display: block; width: fit-content; }
 .team-note:target { box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.25); }
+
+/* ---------- Method story and robustness checks ---------- */
+.story-steps, .robustness-list { padding-left: 1.4rem; }
+.story-steps li, .robustness-list li { margin: 0.6rem 0; }
+.story-steps li strong, .robustness-list li > strong:first-child { color: var(--text); }
